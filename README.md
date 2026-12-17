@@ -1,6 +1,8 @@
 # 知识图谱集
 
-打开 index.html 或在仓库根目录运行 `python3 -m http.server 8000`。离线打开时保留 data 目录和两个页面对应的脚本。
+[通过 GitHub Pages 在线预览知识图谱集](https://tulongzikun.github.io/information_webs/)，点击「进入图谱」即可浏览哲学史网络图谱。
+
+本地预览时，可打开 `index.html` 或在仓库根目录运行 `python3 -m http.server 8000`。离线打开时保留 data 目录和两个页面对应的脚本。
 
 ## 数据与构建
 

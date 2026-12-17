@@ -180,12 +180,43 @@ function distribution(n){
    Object.entries(n.schoolShares).map(([label,p])=>
    '<div class="share"><span>'+esc(label)+'</span><b>'+(100*p).toFixed(2)+'%</b></div>').join('')+'</details>';
 }
+// Reading notes are independent of network metrics and relation filters.
+function readingPanel(n){
+ const profile=window.PROFILES?.[n.id]||{};
+ const {idea,reading=[],fields=[],movements=[],works=[],other=[]}=profile;
+ const wd=([id,title])=>'<a target="_blank" rel="noopener" href="https://www.wikidata.org/wiki/'+encodeURIComponent(id)+'">'+esc(title)+'</a>';
+ const item=w=>'<li>'+wd(w)+(w[2]?'<p>'+esc(w[2])+'</p>':'')+'</li>';
+ const fold=(title,html)=>'<details><summary>'+title+'</summary>'+html+'</details>';
+ const topics=(title,list)=>list.length?'<p class="topics">'+title+' · '+list.map(wd).join('、')+'</p>':'';
+ const concepts=idea?'<p>'+esc(idea)+'</p>':'<p class="hint">暂未收录思想导读。</p>'+
+   topics('研究领域',fields)+topics('相关思潮',movements);
+ let books=reading.map(([title,note])=>'<li><b>'+esc(title)+'</b><p>'+esc(note)+'</p></li>').join('');
+ if(works.length){
+   books='<li class="hint">Wikidata 收录的代表作品</li>'+works.slice(0,3).map(item).join('');
+ }
+ let supplement='';
+ if(works.length>3)supplement+=fold('其余代表作品（'+(works.length-3)+'）','<ul>'+works.slice(3).map(item).join('')+'</ul>');
+ if(other.length)supplement+=fold('其他书目 · Wikidata 作者记录','<ul>'+other.map(item).join('')+'</ul>');
+ if(n.ideas?.length||n.books?.length){
+   const ideas=(n.ideas||[]).map(i=>'<span class="pill">'+esc(i)+'</span>').join('');
+   const titles=(n.books||[]).map(([name,year])=>'<div class="book">'+esc(name)+' <span class="small">'+esc(year<0?'公元前'+(-year):year||'')+'</span></div>').join('');
+   supplement+=fold('原始概念与书目',ideas+titles);
+ }
+ if(!idea||!books){
+   const q=encodeURIComponent(n.name+' philosophy');
+   supplement+='<div class="topics"><a target="_blank" rel="noopener" href="https://plato.stanford.edu/search/searcher.py?query='+q+'">检索哲学百科 ↗</a> · <a target="_blank" rel="noopener" href="https://search.worldcat.org/search?q=au%3A'+encodeURIComponent(n.name)+'">检索馆藏书目 ↗</a></div>';
+ }
+ return '<section class="reading" aria-label="思想与著作"><h3>核心思想</h3>'+concepts+
+  '<h3>核心著作</h3>'+(books?'<ul>'+books+'</ul>':'<p class="hint">暂未收录代表作。</p>')+
+  supplement+'</section>';
+}
+
 function details(){const n=selectedNode();
 if(!n||!activeNode(n)){$("details").textContent="没有符合条件的人物，请放宽筛选条件。";return}
 const rankVal=position(listSorted(),n);const incoming=edges.filter(e=>e[2]==="i"&&e[1]===n.id);const outgoing=edges.filter(e=>e[2]==="i"&&e[0]===n.id);const other=edges.filter(e=>e[2]!=="i"&&(e[0]===n.id||e[1]===n.id));
 const relRow=(id,label)=>'<button class="relation" data-id="'+id+'"><span>'+esc(byId.get(id).zh)+'</span><small>'+label+'</small></button>';
 const group=(title,rows)=>'<h3>'+title+'</h3>'+(rows.length?rows.join(""):'<p class="hint">此数据集未记录</p>');
-$("details").innerHTML='<h2>人物档案</h2><div class="selected-name">'+esc(n.zh)+'</div><p class="eng">'+esc(n.name)+'</p><div class="small">'+esc([n.born||'生年未知',n.died].filter(Boolean).join(' — '))+(n.nationality?' · '+esc(n.nationality):'')+'</div><span class="pill" style="color:'+color(n)+'">'+esc(eraNames[n.era]||n.era)+'</span><div class="metrics"><div class="metric"><b>'+ (rankVal||"—")+'</b><span>当前指标排名'+(" / "+listSorted().length)+'</span></div><div class="metric"><b>'+format(n)+'</b><span>'+esc(metricName().split(" · ")[0])+'</span></div><div class="metric"><b>'+n.inDegree+'</b><span>思想来源</span></div><div class="metric"><b>'+n.outDegree+'</b><span>受其影响</span></div><div class="metric"><b>'+(n.rank?"#"+n.rank:"—")+'</b><span>2017百科排名 / '+scoreSource.length+'</span></div><div class="metric"><b>'+n.bridge.toFixed(3)+'</b><span>介数中心性</span></div><div class="metric"><b>'+format(n,"entropy")+'</b><span>后继者流派熵 · 比特</span></div><div class="metric"><b>'+Object.keys(n.schoolShares).length+'</b><span>后继者流派标签数</span></div></div>'+communityInfo(n)+distribution(n)+'<div class="actions"><button id="focusBtn">定位人物</button><button id="egoBtn">仅看关系</button></div>'+group('<span style="color:'+incomingColor+'">思想来源 → 本人 · '+incoming.length+'</span>',incoming.map(e=>relRow(e[0],origin(e))))+group('<span style="color:'+outgoingColor+'">思想传承 · 后继者 '+outgoing.length+'</span>',outgoing.map(e=>relRow(e[1],origin(e))))+(other.length?group("批判与回应",other.map(e=>relRow(e[0]===n.id?e[1]:e[0],(e[2]==="c"?"批判":"回应")+" · Philosophy Web"))):"")+(n.ideas?.length?'<h3>核心概念（原始条目）</h3>'+n.ideas.map(i=>'<span class="pill">'+esc(i)+'</span>').join(""):"")+(n.books?.length?'<h3>代表作</h3>'+n.books.map(b=>'<div class="book">'+esc(b[0])+' <span class="small">'+esc(b[1])+'</span></div>').join(""):"")+'<div class="source-note">'+profileLinks(n)+''+ (n.id==="deleuze"?'<a href="https://plato.stanford.edu/entries/deleuze/" target="_blank" rel="noopener">斯坦福哲学百科 · 德勒兹</a><br>':'')+'关系来自公开数据集，不代表已逐条核验的历史结论。</div>';
+$("details").innerHTML='<h2>人物档案</h2><div class="selected-name">'+esc(n.zh)+'</div><p class="eng">'+esc(n.name)+'</p><div class="small">'+esc([n.born||'生年未知',n.died].filter(Boolean).join(' — '))+(n.nationality?' · '+esc(n.nationality):'')+'</div><span class="pill" style="color:'+color(n)+'">'+esc(eraNames[n.era]||n.era)+'</span>'+readingPanel(n)+'<div class="metrics"><div class="metric"><b>'+ (rankVal||"—")+'</b><span>当前指标排名'+(" / "+listSorted().length)+'</span></div><div class="metric"><b>'+format(n)+'</b><span>'+esc(metricName().split(" · ")[0])+'</span></div><div class="metric"><b>'+n.inDegree+'</b><span>思想来源</span></div><div class="metric"><b>'+n.outDegree+'</b><span>受其影响</span></div><div class="metric"><b>'+(n.rank?"#"+n.rank:"—")+'</b><span>2017百科排名 / '+scoreSource.length+'</span></div><div class="metric"><b>'+n.bridge.toFixed(3)+'</b><span>介数中心性</span></div><div class="metric"><b>'+format(n,"entropy")+'</b><span>后继者流派熵 · 比特</span></div><div class="metric"><b>'+Object.keys(n.schoolShares).length+'</b><span>后继者流派标签数</span></div></div>'+communityInfo(n)+distribution(n)+'<div class="actions"><button id="focusBtn">定位人物</button><button id="egoBtn">仅看关系</button></div>'+group('<span style="color:'+incomingColor+'">思想来源 → 本人 · '+incoming.length+'</span>',incoming.map(e=>relRow(e[0],origin(e))))+group('<span style="color:'+outgoingColor+'">思想传承 · 后继者 '+outgoing.length+'</span>',outgoing.map(e=>relRow(e[1],origin(e))))+(other.length?group("批判与回应",other.map(e=>relRow(e[0]===n.id?e[1]:e[0],(e[2]==="c"?"批判":"回应")+" · Philosophy Web"))):"")+'<div class="source-note">'+profileLinks(n)+''+ (n.id==="deleuze"?'<a href="https://plato.stanford.edu/entries/deleuze/" target="_blank" rel="noopener">斯坦福哲学百科 · 德勒兹</a><br>':'')+'关系来自公开数据集，不代表已逐条核验的历史结论。</div>';
 $("details").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>choose(b.dataset.id,true));$("focusBtn").onclick=()=>locate(n);$("egoBtn").onclick=()=>setView("ego");}
 function choose(id,focus=false){selected=id;$("details").scrollTop=0;
  if(byId.get(id).degree<minimum){minimum=0;$("minimum").value=0;$("minValue").textContent=0}

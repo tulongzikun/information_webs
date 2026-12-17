@@ -1,5 +1,6 @@
-"""Rebuild the offline browser payload with Python 3.9+ (standard library)."""
+"""Rebuild the offline browser payload with NetworkX and Graphviz."""
 import json
+from expand import merge, communities, layout
 from collections import Counter, deque
 from math import log2
 from pathlib import Path
@@ -77,8 +78,12 @@ def build(data):
             inc[b].add(a)
             out[a].add(b)
     bridge = betweenness({v: inc[v] | out[v] for v in nodes})
+    groups = communities({v:inc[v] | out[v] for v in nodes})
     pr = pagerank(inc)
     for v, n in nodes.items():
+        mix = diversity(str(groups[w]) for w in sorted(out[v]) if w in groups)
+        n.update(community=groups.get(v), communityEntropy=mix['entropy'],
+                 communityShares=mix['schoolShares'])
         n.update(inDegree=len(inc[v]), outDegree=len(out[v]),
                  degree=len(inc[v])+len(out[v]), bridge=bridge[v],
                  pagerank=round(pr[v], 10),
@@ -87,6 +92,7 @@ def build(data):
 
 
 if __name__ == '__main__':
-    atlas = build(json.loads((DATA / 'source.json').read_text(encoding='utf8')))
+    atlas = build(merge(json.loads((DATA / 'source.json').read_text(encoding='utf8'))))
+    layout(atlas)
     payload = json.dumps(atlas, ensure_ascii=False, separators=(',', ':'))
     (DATA / 'atlas.js').write_text('window.ATLAS=' + payload + ';\n', encoding='utf8')

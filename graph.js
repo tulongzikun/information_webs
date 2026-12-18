@@ -69,6 +69,23 @@ $("keyToggle").onclick=()=>{
  keyPanel.showModal();
  $("keyRows").scrollTop=0;
 };
+for(const id of ["moreKey","headerKey"])if($(id))$(id).onclick=$("keyToggle").onclick;
+if($("moreKey"))$("moreKey").textContent="全部 "+groupIds.length+" ›";
+const mainGroups=groupIds.filter(id=>titles.has(id)).slice(0,5);
+let lastGroup;
+function refreshMiniKey(){
+ if(!$("miniRows")||lastGroup===community)return;
+ lastGroup=community;
+ const ids=mainGroups.slice();
+ if(community&&!ids.includes(community))ids[ids.length-1]=community;
+ $("miniRows").innerHTML=ids.map(id=>`<button data-mini="${id}" aria-pressed="${community===id}" title="再次点击可取消筛选">${swatch(id)}${esc(groupName(id))}</button>`).join("");
+}
+if($("miniRows"))$("miniRows").onclick=e=>{
+ const row=e.target.closest("[data-mini]");
+ if(!row)return;
+ $("community").value=community===Number(row.dataset.mini)?"":row.dataset.mini;
+ filterGraph();
+};
 keyPanel.onclick=e=>{
  const row=e.target.closest("[data-group]");
  if(row){
@@ -130,6 +147,7 @@ if(view==="ego"){
  $("edgeCount").textContent=rel.filter(([a,b])=>show(byId.get(a))&&show(byId.get(b))).length;
 }const pos=new Map(nodes.map(n=>[n.id,point(n)]));const ss=byId.get(selected);const emphasis=!!search||view==="ego";ctx.lineWidth=1;
 if(view==="timeline"){ctx.font="11px system-ui";ctx.fillStyle="#91a5a0";ctx.strokeStyle="#334642";for(let y=-500;y<=2000;y+=500){const x=W/2+panX+(-420+(y+700)/2726*840)*fit*zoom;ctx.beginPath();ctx.moveTo(x,72);ctx.lineTo(x,H-62);ctx.stroke();ctx.fillText(y<0?Math.abs(y)+" BCE":String(y),x+3,84)}}
+refreshMiniKey();
 $("keyToggle").innerHTML=swatch(community||selectedNode()?.community)+(community?"筛选中 · "+community+" · 图例":"社区颜色图例");
 zoomLevel.textContent=Number(zoom.toFixed(2))+"×";
 const incomingIds=new Set(),outgoingIds=new Set(),highlighted=[];

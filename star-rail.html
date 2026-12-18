@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>崩坏：星穹铁道 · 人物关系图</title>
+<link rel="stylesheet" href="atlas.css">
+<style>
+:root{--bg:#101522;--panel:#151d2b;--border:#2c394e;--accent:#f4d290;--muted:#a6b5ca;--text:#eef2fc}
+header{background:#121925}
+h1{font-size:clamp(17px,1.8vw,24px)}
+button,select,input,.glass,.legend,.metric,.dialog{background:#1c273a;border-color:#33435e}
+a{color:var(--accent)}
+.graph{background:radial-gradient(ellipse at 50% 45%,#222e47,#0b101e 80%)}
+canvas{background-image:radial-gradient(#c6dbff50 .7px,transparent 1px),radial-gradient(#fbeed939 .7px,transparent 1px);background-size:61px 83px,107px 79px;background-position:7px 15px,29px -5px}
+.glass button.active,.rankRow.selected{background:#394661;color:#ffdb97}
+.legend{background:#101726e8;justify-content:center;gap:12px}
+.legend button,.types button{pointer-events:auto;padding:4px;border:0;font-size:12px;background:none}
+.legend button[aria-pressed=false],.types button[aria-pressed=false]{opacity:.5;text-decoration:line-through}
+.types{display:flex;flex-wrap:wrap;gap:6px}
+.dot{border-radius:50%}
+.rankRow,.relation{border-color:var(--border)}
+.rankRow:hover,.relation:hover,.choice:hover,.choice[aria-pressed=true]{background:#26354e}
+.choice{display:flex;align-items:center;width:100%;padding:6px;font-size:13px;background:none;border:0;text-align:left}
+.choice small{margin-left:auto;color:var(--muted)}
+.relation{display:block;padding:11px 3px}
+.relation b{float:right;font-size:12px}
+.relation small{display:block;text-align:left;font-size:12px;line-height:1.65;margin-top:5px;color:#b4bfd1}
+.note{font-size:13px;line-height:1.8;color:#ccd7e8}
+.person{border-left:3px solid;padding-left:12px;margin:16px 0}
+.person p{margin:4px 0;color:#afbed5;font-size:13px}
+#facts{font-size:12px;color:var(--muted);margin:10px 0}
+#sources{max-width:min(500px,95vw);background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:24px;line-height:1.8}
+#sources::backdrop{background:#050915aa}
+#sources button{float:right}
+#sources a{display:block}
+#types button{border:1px solid #41516a;border-radius:15px;padding:5px 8px}
+#search{background:#111928}
+#groups{margin-top:8px}
+@media(max-width:1050px){.graphbar{flex-wrap:wrap;gap:3px}.glass button{padding:5px;font-size:12px}.legend{gap:4px}}
+@media(max-width:700px){.graph{height:60dvh}.head-meta{justify-content:start}.layout .left{grid-row:2;max-height:none}.layout .right{grid-row:3;max-height:none}#options:not([open]){margin-top:8px}#ranking{max-height:200px;overflow:auto}.legend button{font-size:11px;padding:2px}.legend .types{gap:3px;justify-content:center}header{height:auto}.layout .left h2{display:none}}
+@media(max-width:700px){
+.left:has(#options:not([open])):not(.searching) :is(#rankTitle,#ranking){display:none}
+.layout .left{padding-bottom:8px}
+.graph{height:54dvh;min-height:355px}
+.layout .right{padding-top:12px}
+.person{margin:8px 0}
+}
+</style></head>
+<body>
+<header><div><h1>崩坏：星穹铁道 · 人物关系图</h1><p><a class="backHome" href="./index.html">‹ 图谱集</a>同人整理 · 含剧情剧透</p></div>
+<div class="head-meta"><div class="stat"><strong id="nodeCount"></strong><span>人物</span></div><div class="stat"><strong id="edgeCount"></strong><span>关系</span></div><button id="about">资料与范围</button></div></header>
+<main class="layout">
+<aside class="left"><h2>探索人物</h2>
+<input id="search" type="search" aria-label="搜索角色" placeholder="搜索角色、别名或英文名" autocomplete="off">
+<details id="options" open><summary>筛选与图例</summary>
+<h3>节点大小</h3><select id="metric" aria-label="节点大小"><option value="bridge">介数中心性（默认）</option><option value="degree">直接关系人数</option></select>
+<p class="hint" id="metricHint"></p>
+<h3>连线 · 关系类型</h3><div id="types" class="types"></div>
+<h3>圆点 · 阵营与剧情地区</h3><div id="groups"></div></details>
+<h3 id="rankTitle"></h3><div id="ranking"></div></aside>
+<section class="graph"><canvas id="canvas" aria-label="人物关系图，可拖动、缩放或点击角色"></canvas>
+<div class="graphbar"><div class="glass"><button class="active" id="network">全图</button><button id="ego">关系圈</button></div>
+<div class="glass"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="reset">复位</button><button id="export">PNG</button></div></div>
+<div class="legend"><strong id="zoomLevel"></strong><div id="key" class="types"></div></div>
+<div class="tooltip" id="tooltip"></div></section>
+<aside id="details" class="right"></aside>
+</main>
+<dialog id="sources"><button id="close">关闭</button><h2>资料与范围</h2>
+<p>本图选取从空间站到翁法罗斯的部分角色与剧情，含身份和事件剧透。不同形态通常合并为同一人物。颜色按主要阵营或出场地区归组，访客未必隶属当地组织。</p>
+<p>每对人物选取一段有代表性的互动。亲友包括家人和密友，职务表示上下级或任务安排，对立也包括比试或阶段性冲突。点选人物可读具体事件。未连线不代表没有交集。</p>
+<p>介数按收录的无向关系网络计算，筛选不改变数值。位置按阵营分区排布。资料为非官方整理，参考游戏剧情、角色故事和以下资料，未逐条独立核验。</p>
+<a href="https://hsr.hoyoverse.com/zh-tw/character" target="_blank" rel="noopener">官方角色介绍 ↗</a>
+<a href="https://wiki.biligame.com/sr/过场提示/人物" target="_blank" rel="noopener">星穹铁道 BWIKI · 人物资料 ↗</a>
+<a href="https://zh.wikipedia.org/wiki/崩坏：星穹铁道角色列表" target="_blank" rel="noopener">角色列表与分组参考 ↗</a>
+</dialog>
+<script src="data/rail.js"></script><script src="atlas-view.js"></script><script src="rail.js"></script>
+</body></html>

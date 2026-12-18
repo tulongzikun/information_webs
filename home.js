@@ -2,8 +2,7 @@
 const {nodes,edges,asof}=window.ATLAS;
 document.getElementById("people").textContent=nodes.length;
 document.getElementById("links").textContent=edges.length;
-document.getElementById("date").textContent=asof;
-const svg=document.querySelector(".graph");
+let svg=document.querySelector(".graph");
 function draw(tag,attrs,label=""){
   const el=document.createElementNS(svg.namespaceURI,tag);
   for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);
@@ -20,4 +19,18 @@ for(const n of nodes){
 for(const n of [...nodes].sort((a,b)=>b.bridge-a.bridge).slice(0,4)){
   draw("text",{x:n.x,y:n.y-21,"text-anchor":"middle",fill:"#eef6ec","font-size":21,
     stroke:"#102021","stroke-width":6,"paint-order":"stroke"},n.zh);
+}
+svg=document.getElementById("stars");
+const rail=window.RAIL;
+document.getElementById("cast").textContent=rail.nodes.length;
+document.getElementById("ties").textContent=rail.edges.length;
+const cast=new Map(rail.nodes.map(n=>[n.id,n]));
+for(const [a,b,t] of rail.edges){
+ const u=cast.get(a),v=cast.get(b);
+ draw("line",{x1:u.x,y1:u.y,x2:v.x,y2:v.y,stroke:rail.colors[t],"stroke-width":2,opacity:.5});
+}
+for(const n of rail.nodes)draw("circle",{cx:n.x,cy:n.y,r:6+24*Math.sqrt(n.bridge),fill:rail.groups[n.community]});
+for(const id of ["开拓者","景元","星期日","卡芙卡","布洛妮娅","白厄","砂金","黑塔"]){
+ const n=cast.get(id);
+ draw("text",{x:n.x,y:n.y-27,"text-anchor":"middle",fill:"#f6eddc","font-size":30,stroke:"#152139","stroke-width":7,"paint-order":"stroke"},id);
 }

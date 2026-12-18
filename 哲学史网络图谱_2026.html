@@ -1,51 +1,5 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>哲学史网络图谱 · 2026</title><style>
-:root{color-scheme:dark;--bg:#101718;--panel:#182122;--border:#303c3c;--muted:#9caeab;--text:#e9eeeb;--accent:#b8e0be}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;font-size:14px}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;background:#243030;border:1px solid #40504f;border-radius:6px;padding:9px 12px}button:hover,button:focus-visible{border-color:#b8e0be}button.active{background:var(--accent);color:#14231c;border-color:var(--accent);font-weight:650}a{color:#b8e0be}header{height:86px;border-bottom:1px solid var(--border);padding:16px 26px;display:flex;align-items:center;gap:24px;justify-content:space-between}h1{font-size:24px;font-weight:650;letter-spacing:.06em;margin:0 0 3px}header p{color:var(--muted);margin:0;font-size:13px}.head-meta{display:flex;align-items:center;gap:23px;color:var(--muted)}.stat strong{font-size:20px;color:var(--text);display:block;font-weight:550}.stat span{font-size:12px}.layout{display:grid;grid-template-columns:270px minmax(0,1fr) 310px;height:calc(100dvh - 86px);min-height:550px}.left,.right{background:var(--panel);overflow:auto;padding:20px 17px}.left{border-right:1px solid var(--border)}.right{border-left:1px solid var(--border)}h2{font-size:15px;margin:0 0 14px;font-weight:650;letter-spacing:.03em}h3{font-size:13px;color:var(--muted);margin:21px 0 9px;font-weight:550}input[type=search]{width:100%;padding:11px 10px;background:#101818;border:1px solid #40504f;border-radius:6px;outline:none}input[type=search]:focus{border-color:var(--accent)}select{width:100%}.hint{color:var(--muted);line-height:1.65;font-size:12px;margin:7px 0 12px}.toggle{display:flex;gap:5px}.toggle button{flex:1;padding:7px 4px;font-size:13px}.filters{display:flex;flex-wrap:wrap;gap:8px}.filters label{display:flex;gap:4px;align-items:center;font-size:12px}.rankRow{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:6px;width:100%;padding:8px 6px;border:0;border-bottom:1px solid #2b3635;border-radius:0;background:none;text-align:left}.rankRow:hover,.rankRow.selected{background:#2b3c35}.rankRow span:first-child{color:var(--muted);font-size:12px}.rankRow .value{font-variant-numeric:tabular-nums;color:var(--accent);font-size:12px}.graph{position:relative;min-width:0;overflow:hidden;background:radial-gradient(ellipse at center,#1e292a 0,#111919 72%)}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas.dragging{cursor:grabbing}.graphbar{position:absolute;z-index:2;top:16px;left:18px;right:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}.graphbar>*{pointer-events:auto}.glass{background:#172222ed;border:1px solid #3a4847;border-radius:7px;padding:5px;display:flex;gap:4px;box-shadow:0 5px 17px #0002}.glass button{background:transparent;border-color:transparent;padding:7px 10px;font-size:13px}.glass button.active{background:#b8e0be;color:#14231c}.legend{position:absolute;bottom:18px;left:18px;right:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;pointer-events:none;background:#111919dd;padding:12px;border-radius:6px}.legend span{font-size:12px;color:#c4d2cf;white-space:nowrap}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.selected-name{font-size:26px;font-weight:620;margin:0}.eng{color:var(--muted);margin:4px 0 15px;font-size:14px}.small{color:var(--muted);font-size:12px}.pill{font-size:12px;border:1px solid #40504f;padding:5px 7px;border-radius:4px;display:inline-block;margin:2px 3px 2px 0}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:16px 0}.metric{background:#101918;border:1px solid #303d3b;border-radius:6px;padding:10px}.metric b{display:block;font-size:20px;font-weight:550;color:#d5e9d9}.metric span{font-size:11px;color:var(--muted)}.relation{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;text-align:left;border:0;border-bottom:1px solid #2e3938;border-radius:0;background:none;padding:8px 2px}.relation span:last-child{font-size:11px;color:var(--muted)}.book{font-size:12px;line-height:1.5;padding:6px 0;border-bottom:1px solid #2e3938}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:15px}.actions button{font-size:12px}.overlay{display:none;position:fixed;z-index:10;inset:0;background:#0008;align-items:center;justify-content:center;padding:20px}.overlay.open{display:flex}.dialog{background:#182425;border:1px solid #53635e;border-radius:12px;padding:25px;max-height:85vh;overflow:auto;max-width:650px;line-height:1.7}.dialog h2{font-size:20px}.dialog p,.dialog li{color:#c8d5d0}.dialog .close{float:right}.tooltip{display:none;position:absolute;pointer-events:none;padding:7px 9px;background:#101a18;border:1px solid #64746d;border-radius:5px;font-size:12px;z-index:5}.source-note{margin-top:13px;color:#9caeab;font-size:12px;line-height:1.6}.badge{font-size:12px;border:1px solid #53665b;color:#b8e0be;border-radius:20px;padding:5px 9px;white-space:nowrap}@media(max-width:950px){.layout{grid-template-columns:205px minmax(0,1fr) 245px}.left,.right{padding:14px 11px}.head-meta{gap:12px}.stat strong{font-size:16px}.graphbar{left:8px;right:8px}.glass button{padding:6px 5px}}@media(max-width:700px){header{padding:14px;height:auto;gap:8px;flex-wrap:wrap}h1{font-size:19px}.head-meta{font-size:12px}.layout{height:auto;grid-template-columns:1fr 1fr}.graph{grid-column:1/-1;grid-row:1;height:65vh;min-height:410px}.left,.right{max-height:65vh;border:1px solid var(--border)}.legend{bottom:8px;left:8px;right:8px;padding:7px;gap:6px}.legend span{font-size:10px}.graphbar{top:8px}.badge{display:none}}
-summary{cursor:pointer;color:var(--accent)}.share{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:7px 0;overflow-wrap:anywhere}.share b{color:var(--accent)}#reference{max-height:40vh;overflow:auto}.rankRow span{overflow-wrap:anywhere}.relation,.selected-name{overflow-wrap:anywhere}.relation small{color:var(--muted);font-size:11px;text-align:right}.hint{line-height:1.6}#ranking{content-visibility:auto}.rankRow{content-visibility:auto;contain-intrinsic-size:auto 36px}output{color:var(--accent)}
-.reading{margin-top:14px;padding:14px 0;border-block:1px solid var(--border);overflow-wrap:anywhere}
-.reading h3{display:flex;align-items:center;gap:7px;margin:17px 0 8px;font-size:14px;font-weight:650;color:var(--accent)}
-.reading h3:first-child{margin-top:0}
-.reading h3:before{content:"";width:3px;height:13px;border-radius:2px;background:currentColor}
-.reading p,.reading li,.reading summary,.reading .topics{margin:0;font-size:13px;line-height:1.75}
-.reading ul{padding:0;margin:0;list-style:none}
-.reading li+li{margin-top:10px}
-.reading li p{color:#bacbc6;margin-top:2px}
-.reading .topics,.reading summary{font-size:12px;margin-top:8px;color:#a4bcb4}
-.reading a{text-decoration:underline;text-underline-offset:3px}
-.reading summary:hover{color:var(--accent)}
-@media(max-width:700px){.layout .right,.layout .left{grid-column:1/-1;max-height:65vh}.layout .right{grid-row:2}.layout .left{grid-row:3}}
-
-#keyToggle{pointer-events:auto;margin-left:auto;font-size:12px;padding:5px 8px}
-.groupName{font-size:13px;color:#cfdfdd;margin-top:10px}
-.tooltip{white-space:pre-line;overflow-wrap:anywhere;max-width:min(280px,95%);line-height:1.6}
-#colorKey{background:#152020;color:var(--text);border:1px solid #435953;border-radius:14px;padding:20px;width:min(700px,94vw);max-height:90dvh}
-#colorKey::backdrop{background:#060e10aa}
-#colorKey p{font-size:13px;line-height:1.7;color:#b6c9c4}
-.keyHead{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.keyHead h2{margin:0}
-#keyRows{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:6px;max-height:55dvh;overflow-y:auto}
-#keyRows h3{grid-column:1/-1}
-#keyRows button{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left;background:#1d2a29;padding:12px;font-size:13px;overflow-wrap:anywhere}
-#keyRows button:is(:hover,[aria-pressed=true]){background:#293e37;border-color:var(--accent)}
-#keyRows b,#keyRows small{font-size:12px;font-weight:400;color:#afc2bb}
-#keyRows small{grid-column:1/-1;padding-left:14px}
-#keyRows .dot,.groupName .dot,#keyToggle .dot{border-radius:50%}
-
-#headerKey{display:inline-flex;align-items:center;gap:8px;background:#294237;border-color:#7cac8d;color:#dcf8df;font-weight:600}
-#headerKey i{width:13px;height:13px;border-radius:50%;background:conic-gradient(#80dfcf 0 33%,#fdad72 33% 66%,#ae9afd 66%)}
-.head-meta button{white-space:nowrap}
-.miniKey{margin:15px 0;padding:12px 0;border-block:1px solid var(--border)}
-.miniKey>div:first-child{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.miniKey h3{margin:0;color:var(--text)}
-.miniKey button{border:0;background:transparent;font-size:12px;text-align:left;padding:5px 0}
-#moreKey{color:var(--accent)}
-#miniRows button{display:block;width:100%;padding:5px 4px}
-#miniRows button:hover,#miniRows button[aria-pressed="true"]{background:#30453f;color:white}
-#miniRows .dot{margin-right:9px;border-radius:50%}
-@media(max-width:1120px){.head-meta .badge{display:none}.head-meta{gap:10px}}
-@media(max-width:850px){header{padding:10px;gap:6px}header h1{font-size:19px}.head-meta button{font-size:12px;padding:8px}.head-meta{gap:7px;flex-wrap:wrap}}
-@media(max-width:700px){.head-meta{width:100%;justify-content:space-between}.head-meta .stat{min-width:0}#headerKey{gap:4px}}
-</style></head><body>
-<header><div><h1>哲学史网络图谱 <span style="color:#a1b8a7;font-size:16px;letter-spacing:0">2026</span></h1><p>思想影响、传承与跨流派联系</p></div><div class="head-meta"><div class="stat"><strong id="nodeCount">—</strong><span>思想家</span></div><div class="stat"><strong id="edgeCount">—</strong><span>所选关系</span></div><span class="badge"><span id="snapshot"></span> 数据快照</span><button id="headerKey" aria-haspopup="dialog"><i aria-hidden="true"></i>颜色图例</button><button id="methodBtn">数据与方法</button></div></header>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>哲学史网络图谱 · 2026</title><link rel="stylesheet" href="atlas.css"></head><body>
+<header><div><h1>哲学史网络图谱 <span style="color:#a1b8a7;font-size:16px;letter-spacing:0">2026</span></h1><p><a class="backHome" href="index.html">‹ 图谱集</a>思想影响、传承与跨流派联系</p></div><div class="head-meta"><div class="stat"><strong id="nodeCount">—</strong><span>思想家</span></div><div class="stat"><strong id="edgeCount">—</strong><span>所选关系</span></div><span class="badge"><span id="snapshot"></span> 数据快照</span><button id="headerKey" aria-haspopup="dialog"><i aria-hidden="true"></i>颜色图例</button><button id="methodBtn">数据与方法</button></div></header>
 <main class="layout"><aside class="left"><h2>探索图谱</h2><input id="search" type="search" placeholder="搜索哲学家 / 英文名" autocomplete="off"><section class="miniKey"><div><h3>社区颜色图例</h3><button id="moreKey" aria-haspopup="dialog">查看全部</button></div><div id="miniRows"></div></section><h3>节点大小</h3><select id="metric"><option value="bridge" selected>介数中心性（默认）</option><option value="entropy">后继者流派熵 · 多样性</option><option value="pagerank">PageRank · 传承影响</option><option value="outDegree">影响后人 · 出度</option><option value="inDegree">思想来源 · 入度</option><option value="degree">直接关系 · 总度数</option><option value="communityEntropy">后继者社区熵 · 跨社区</option><option value="score">百科排名 · 2017数据</option></select><p class="hint" id="metricHint"></p><h3>最低连接数 <output id="minValue">0</output></h3>
 <input id="minimum" aria-label="最低连接数" type="range" min="0" max="30" value="0" style="width:100%;accent-color:#b8e0be">
 <div class="actions"><button id="allNodes">完整网络</button><button id="core">核心网络 ≥ 4</button></div>
@@ -85,5 +39,6 @@ THE SOFTWARE.
 <div id="keyRows"></div>
 </dialog>
 <script src="data/communities.js"></script>
-<script src="graph.js?v=legend2"></script>
+<script src="atlas-view.js"></script>
+<script src="graph.js?v=shared1"></script>
 </body></html>

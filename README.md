@@ -1,10 +1,23 @@
 # 知识图谱集
 
-[通过 GitHub Pages 在线预览知识图谱集](https://tulongzikun.github.io/information_webs/)，点击「进入图谱」即可浏览哲学史网络图谱。
+[通过 GitHub Pages 在线预览知识图谱集](https://tulongzikun.github.io/information_webs/)
 
-本地预览时，可打开 `index.html` 或在仓库根目录运行 `python3 -m http.server 8000`。离线打开时保留 data 目录和两个页面对应的脚本。
+- [哲学史网络图谱](https://tulongzikun.github.io/information_webs/哲学史网络图谱_2026.html)
+- [崩坏：星穹铁道 · 人物关系图](https://tulongzikun.github.io/information_webs/star-rail.html)（含剧情剧透）
 
-## 数据与构建
+本地预览时，可打开 `index.html` 或在仓库根目录运行 `python3 -m http.server 8000`。离线打开时保留 data 目录、atlas.css、atlas-view.js 和各页面对应的脚本。
+
+## 共用组件
+
+两张图使用 atlas.css 和 atlas-view.js。mountAtlas 接收当前视图状态、节点和连线、筛选与选中回调，共用画布缩放、拖动、标签避让、悬停提示、局部视图和 PNG 导出。graph.js 与 rail.js 分别实现各自的筛选和人物档案。
+
+## 星穹铁道人物关系图
+
+首版选取从空间站至翁法罗斯的 85 位角色、179 段互动。内容由剧情和角色故事整理，参考[官方角色介绍](https://hsr.hoyoverse.com/zh-tw/character)、[BWIKI 人物](https://wiki.biligame.com/sr/过场提示/人物)及[角色列表](https://zh.wikipedia.org/wiki/崩坏：星穹铁道角色列表)。非官方作品，未收录所有人物和剧情，亦未逐条核验。点选人物可查看关联事件，关系圈只显示本人和直接相关者。
+
+修改 data/rail.txt 后运行 `python3 tools/build_rail.py`，一并提交生成的 data/rail.js。该命令只依赖 Python 标准库。分组行指定阵营或剧情地区、颜色、坐标与半径。人物行使用竖线分隔显示名、检索别名、简介，关系行依次填写两个人物名、类别和说明，用空格分隔。同一对只保留一条代表性关系，按无向图计算介数。颜色代表编辑分组，人物大小仅反映本图的连接结构。
+
+## 哲学史图谱数据与构建
 
 - data/source.json 保留原版的 234 位人物、478 条关系和独立的百科对照表。人物属性和分期优先沿用原版。
 - data/expansion.json 保存 2026-12-17 采集整理的扩展快照。people 以 Wikidata QID 或本地 D 编号为键，每行依次为英文名、中文名、英文维基标题、出生年、去世年和流派数组。mapping 将已匹配的人物映射到原版 ID。links 每行保存来源、后继者及来源代码列表。

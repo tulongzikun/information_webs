@@ -2,7 +2,7 @@
 
 [通过 GitHub Pages 在线预览知识图谱集](https://tulongzikun.github.io/information_webs/)
 
-- [哲学史网络图谱](https://tulongzikun.github.io/information_webs/哲学史网络图谱_2026.html)
+- [哲学史网络图谱](https://tulongzikun.github.io/information_webs/philosophy.html)
 - [崩坏：星穹铁道 · 人物关系图](https://tulongzikun.github.io/information_webs/star-rail.html)（含剧情剧透）
 
 本地预览时，可打开 `index.html` 或在仓库根目录运行 `python3 -m http.server 8000`。离线打开时保留 data 目录、atlas.css、atlas-view.js 和各页面对应的脚本。

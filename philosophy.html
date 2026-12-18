@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>History of Philosophy Network · 2026</title><link rel="stylesheet" href="atlas.css"></head><body>
+<header><div><h1>哲学史网络图谱 <span style="color:#a1b8a7;font-size:16px;letter-spacing:0">2026</span></h1><p><a class="backHome" href="index.html">‹ 图谱集</a>思想影响、传承与跨流派联系</p></div><div class="head-meta"><div class="stat"><strong id="nodeCount">—</strong><span>思想家</span></div><div class="stat"><strong id="edgeCount">—</strong><span>所选关系</span></div><span class="badge"><span id="snapshot"></span> 数据快照</span><button id="headerKey" aria-haspopup="dialog"><i aria-hidden="true"></i>颜色图例</button><button id="methodBtn">数据与方法</button></div></header>
+<main class="layout"><aside class="left"><h2>探索图谱</h2><input id="search" type="search" placeholder="搜索哲学家 / 英文名" autocomplete="off"><section class="miniKey"><div><h3>社区颜色图例</h3><button id="moreKey" aria-haspopup="dialog">查看全部</button></div><div id="miniRows"></div></section><h3>节点大小</h3><select id="metric"><option value="bridge" selected>介数中心性（默认）</option><option value="entropy">后继者流派熵 · 多样性</option><option value="pagerank">PageRank · 传承影响</option><option value="outDegree">影响后人 · 出度</option><option value="inDegree">思想来源 · 入度</option><option value="degree">直接关系 · 总度数</option><option value="communityEntropy">后继者社区熵 · 跨社区</option><option value="score">百科排名 · 2017数据</option></select><p class="hint" id="metricHint"></p><h3>最低连接数 <output id="minValue">0</output></h3>
+<input id="minimum" aria-label="最低连接数" type="range" min="0" max="30" value="0" style="width:100%;accent-color:#b8e0be">
+<div class="actions"><button id="allNodes">完整网络</button><button id="core">核心网络 ≥ 4</button></div>
+<p class="hint">按全图影响入度与出度之和筛选，排名仍以全图为准。</p>
+<h3>网络社区</h3><select id="community" aria-label="网络社区"><option value="">全部社区</option></select>
+<h3>关系类型</h3><div class="filters"><label><input type="checkbox" id="inf" checked>影响</label><label><input type="checkbox" id="crit">批判</label><label><input type="checkbox" id="resp">回应</label></div><h3>原始时期分类</h3><select id="era"><option value="">全部时期</option></select><h3 id="rankTitle">中心性排序</h3><div id="ranking"></div><div class="source-note">排名仅反映所选数据与指标，不等于哲学史的客观价值判断。</div></aside>
+<section class="graph" id="graph"><canvas id="canvas" aria-label="可缩放的哲学思想网络图"></canvas><div class="graphbar"><div class="glass"><button id="network" class="active">关系网络</button><button id="timeline">时间轴</button><button id="ego">局部关系</button></div><div class="glass"><button id="minus" title="缩小">−</button><button id="plus" title="放大">＋</button><button id="reset">重置</button><button id="export">PNG</button></div></div><div class="legend" id="legend"></div><div id="tooltip" class="tooltip"></div></section>
+<aside class="right" id="details"></aside></main>
+<div class="overlay" id="modal"><div class="dialog"><button class="close" id="close">关闭</button><h2>数据与计算方法</h2><p>本图谱是 <span id="date"></span> 整理的可复现原型，不是覆盖全哲学史的权威数据库。</p><h3>关系数据</h3><p><span id="totals"></span>。原始图谱来自 <a href="https://github.com/MichaelMillerman/philosophyweb" target="_blank" rel="noopener">The Philosophy Web / MIT</a> 的公开源码 data.js。扩展数据来自 <a href="https://www.wikidata.org/wiki/Property:P737">Wikidata P737</a>（CC0）和 <a href="https://www.dbpedia.org/">DBpedia</a>（维基百科贡献者，<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>）。同方向的影响关系合并计数，人物档案标注来源。关系类型沿用其原始标注，未逐条进行史料核验；项目本身也尚未为每条边提供独立引用。<details><summary>MIT 许可</summary><pre style="white-space:pre-wrap;font-size:11px">MIT License
+
+Copyright (c) 2026 Jakub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+</pre></details>。</p><h3>思想与著作</h3><p>中文导读选取代表性问题和阅读材料，古代文献会注明后人记述或残篇。译名因版本而异。扩展档案引用 <a href="https://www.wikidata.org/wiki/Property:P800">Wikidata</a> 的代表作品、研究领域、思潮和作者记录（CC0），可点击查看条目。未收录不代表没有著作。</p><h3>百科对照数据</h3><p>Rollin 与 Lages，<a href="https://doi.org/10.1140/epjds/s13688-025-00570-w" target="_blank" rel="noopener">EPJ Data Science（2025）表2</a>，<span id="refCount"></span> 位思想家在9种语言的维基百科中的综合排序。底层数据截至2017年5月，与本图的<span id="matched"></span>位人物匹配。未匹配人物标记为无数据，不按零分处理。</p><details><summary>查看完整百科对照表（含未匹配条目）</summary><div id="reference"></div></details><h3>如何理解指标</h3><ul><li>影响箭头：思想来源 → 受到影响者。批判和回应与影响分别展示。</li><li>PageRank：在反向影响图上计算，阻尼系数0.85；被许多有影响力的后继者继承的人获得更高分。</li><li>入度、出度仅使用影响边；介数使用无向影响网络，按全部节点规模归一化。</li><li>后继者流派熵 H = −Σ p log₂ p。只统计直接受影响者，每人权重为 1，按原始 school 字段的逗号拆分并均分给各标签，缺失者跳过。无有效后继者时不排名。多标签可能让单个后继者产生正熵，标签粒度和样本量都会影响结果。</li><li>所有指标基于全图，筛选仅影响展示。节点颜色代表 Louvain 社区（无向影响图，种子 42），编号按规模排列，孤立点未分组。后继者社区熵按每人一个社区计算；流派熵仅使用有标签者，新增人物标签来自 Wikidata P135，词表尚未统一。布局仅使用影响关系，位置不代表年代或绝对影响力。</li><li>时间轴不显示出生年未知的人物。没有2012年完整原始边清单，也没有当代学术引用的统一可靠数据，因而不能据此声称某人过去14年排名上升或下降。</li></ul><p>2012年灵感来源：<a href="https://drunksandlampposts.wordpress.com/2012/06/13/graphing-the-history-of-philosophy/" target="_blank" rel="noopener">Simon Raper 原图和方法</a>。本图未复制其原图。</p><button id="csv">导出节点与全部指标 CSV</button> <button id="json">导出关系 JSON</button></div></div>
+<script src="data/atlas.js"></script>
+<script src="data/profiles.js"></script>
+<dialog id="colorKey" aria-labelledby="keyTitle">
+<div class="keyHead"><h2 id="keyTitle">社区颜色图例</h2><button type="button" id="keyClose">关闭</button></div>
+<p>圆点填色表示影响网络中的社区。名称根据代表人物概括，同组人物可能持有不同观点。点击一行即可筛选。</p>
+<div class="keyHead"><span><i class="dot" style="background:#99aaaa"></i>未分组</span><button data-group="" type="button">全部社区</button></div>
+<div id="keyRows"></div>
+</dialog>
+<script src="data/communities.js"></script>
+<script src="atlas-view.js"></script>
+<script src="graph.js?v=shared1"></script>
+</body></html>

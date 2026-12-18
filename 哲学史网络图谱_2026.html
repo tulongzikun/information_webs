@@ -13,9 +13,25 @@ summary{cursor:pointer;color:var(--accent)}.share{display:flex;justify-content:s
 .reading a{text-decoration:underline;text-underline-offset:3px}
 .reading summary:hover{color:var(--accent)}
 @media(max-width:700px){.layout .right,.layout .left{grid-column:1/-1;max-height:65vh}.layout .right{grid-row:2}.layout .left{grid-row:3}}
+
+#keyToggle{pointer-events:auto;margin-left:auto;font-size:12px;padding:5px 8px}
+.groupName{font-size:13px;color:#cfdfdd;margin-top:10px}
+.tooltip{white-space:pre-line;overflow-wrap:anywhere;max-width:min(280px,95%);line-height:1.6}
+#colorKey{background:#152020;color:var(--text);border:1px solid #435953;border-radius:14px;padding:20px;width:min(700px,94vw);max-height:90dvh}
+#colorKey::backdrop{background:#060e10aa}
+#colorKey p{font-size:13px;line-height:1.7;color:#b6c9c4}
+.keyHead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.keyHead h2{margin:0}
+#keyRows{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:6px;max-height:55dvh;overflow-y:auto}
+#keyRows h3{grid-column:1/-1}
+#keyRows button{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left;background:#1d2a29;padding:12px;font-size:13px;overflow-wrap:anywhere}
+#keyRows button:is(:hover,[aria-pressed=true]){background:#293e37;border-color:var(--accent)}
+#keyRows b,#keyRows small{font-size:12px;font-weight:400;color:#afc2bb}
+#keyRows small{grid-column:1/-1;padding-left:14px}
+#keyRows .dot,.groupName .dot,#keyToggle .dot{border-radius:50%}
 </style></head><body>
 <header><div><h1>哲学史网络图谱 <span style="color:#a1b8a7;font-size:16px;letter-spacing:0">2026</span></h1><p>思想影响、传承与跨流派联系</p></div><div class="head-meta"><div class="stat"><strong id="nodeCount">—</strong><span>思想家</span></div><div class="stat"><strong id="edgeCount">—</strong><span>所选关系</span></div><span class="badge"><span id="snapshot"></span> 数据快照</span><button id="methodBtn">数据与方法</button></div></header>
-<main class="layout"><aside class="left"><h2>探索图谱</h2><input id="search" type="search" placeholder="搜索哲学家 / 英文名" autocomplete="off"><h3>节点大小</h3><select id="metric"><option value="bridge">介数中心性 · 桥接</option><option value="entropy">后继者流派熵 · 多样性</option><option value="pagerank">PageRank · 传承影响</option><option value="outDegree">影响后人 · 出度</option><option value="inDegree">思想来源 · 入度</option><option value="degree">直接关系 · 总度数</option><option value="communityEntropy">后继者社区熵 · 跨社区</option><option value="score">百科排名 · 2017数据</option></select><p class="hint" id="metricHint"></p><h3>最低连接数 <output id="minValue">0</output></h3>
+<main class="layout"><aside class="left"><h2>探索图谱</h2><input id="search" type="search" placeholder="搜索哲学家 / 英文名" autocomplete="off"><h3>节点大小</h3><select id="metric"><option value="bridge" selected>介数中心性（默认）</option><option value="entropy">后继者流派熵 · 多样性</option><option value="pagerank">PageRank · 传承影响</option><option value="outDegree">影响后人 · 出度</option><option value="inDegree">思想来源 · 入度</option><option value="degree">直接关系 · 总度数</option><option value="communityEntropy">后继者社区熵 · 跨社区</option><option value="score">百科排名 · 2017数据</option></select><p class="hint" id="metricHint"></p><h3>最低连接数 <output id="minValue">0</output></h3>
 <input id="minimum" aria-label="最低连接数" type="range" min="0" max="30" value="0" style="width:100%;accent-color:#b8e0be">
 <div class="actions"><button id="allNodes">完整网络</button><button id="core">核心网络 ≥ 4</button></div>
 <p class="hint">按全图影响入度与出度之和筛选，排名仍以全图为准。</p>
@@ -47,5 +63,12 @@ THE SOFTWARE.
 </pre></details>。</p><h3>思想与著作</h3><p>中文导读选取代表性问题和阅读材料，古代文献会注明后人记述或残篇。译名因版本而异。扩展档案引用 <a href="https://www.wikidata.org/wiki/Property:P800">Wikidata</a> 的代表作品、研究领域、思潮和作者记录（CC0），可点击查看条目。未收录不代表没有著作。</p><h3>百科对照数据</h3><p>Rollin 与 Lages，<a href="https://doi.org/10.1140/epjds/s13688-025-00570-w" target="_blank" rel="noopener">EPJ Data Science（2025）表2</a>，<span id="refCount"></span> 位思想家在9种语言的维基百科中的综合排序。底层数据截至2017年5月，与本图的<span id="matched"></span>位人物匹配。未匹配人物标记为无数据，不按零分处理。</p><details><summary>查看完整百科对照表（含未匹配条目）</summary><div id="reference"></div></details><h3>如何理解指标</h3><ul><li>影响箭头：思想来源 → 受到影响者。批判和回应与影响分别展示。</li><li>PageRank：在反向影响图上计算，阻尼系数0.85；被许多有影响力的后继者继承的人获得更高分。</li><li>入度、出度仅使用影响边；介数使用无向影响网络，按全部节点规模归一化。</li><li>后继者流派熵 H = −Σ p log₂ p。只统计直接受影响者，每人权重为 1，按原始 school 字段的逗号拆分并均分给各标签，缺失者跳过。无有效后继者时不排名。多标签可能让单个后继者产生正熵，标签粒度和样本量都会影响结果。</li><li>所有指标基于全图，筛选仅影响展示。节点颜色代表 Louvain 社区（无向影响图，种子 42），编号按规模排列，孤立点未分组。后继者社区熵按每人一个社区计算；流派熵仅使用有标签者，新增人物标签来自 Wikidata P135，词表尚未统一。布局仅使用影响关系，位置不代表年代或绝对影响力。</li><li>时间轴不显示出生年未知的人物。没有2012年完整原始边清单，也没有当代学术引用的统一可靠数据，因而不能据此声称某人过去14年排名上升或下降。</li></ul><p>2012年灵感来源：<a href="https://drunksandlampposts.wordpress.com/2012/06/13/graphing-the-history-of-philosophy/" target="_blank" rel="noopener">Simon Raper 原图和方法</a>。本图未复制其原图。</p><button id="csv">导出节点与全部指标 CSV</button> <button id="json">导出关系 JSON</button></div></div>
 <script src="data/atlas.js"></script>
 <script src="data/profiles.js"></script>
+<dialog id="colorKey" aria-labelledby="keyTitle">
+<div class="keyHead"><h2 id="keyTitle">社区颜色图例</h2><button type="button" id="keyClose">关闭</button></div>
+<p>圆点填色表示影响网络中的社区。名称根据代表人物概括，同组人物可能持有不同观点。点击一行即可筛选。</p>
+<div class="keyHead"><span><i class="dot" style="background:#99aaaa"></i>未分组</span><button data-group="" type="button">全部社区</button></div>
+<div id="keyRows"></div>
+</dialog>
+<script src="data/communities.js"></script>
 <script src="graph.js"></script>
 </body></html>

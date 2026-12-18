@@ -8,13 +8,23 @@ for(const n of nodes){
   if(!groups.has(n.community))groups.set(n.community,[]);
   groups.get(n.community).push(n);
 }
-for(const id of [...groups.keys()].sort((a,b)=>a-b)){
-  const members=groups.get(id).sort((a,b)=>b.degree-a.degree);
-  $("community").add(new Option("社区 "+id+" · "+members[0].zh+" 等 "+members.length+" 人",id));
+const titles=new Map();
+for(const [title,...ids] of window.COMMUNITY_LABELS||[]){
+ const groupId=byId.get(ids[0])?.community;
+ if(groupId&&ids.every(id=>byId.get(id)?.community===groupId))titles.set(groupId,title);
+}
+const groupIds=[...groups.keys()].sort((a,b)=>a-b);
+for(const id of groupIds)groups.get(id).sort((a,b)=>b.degree-a.degree);
+const groupName=id=>!id?"未分组":titles.get(id)||groups.get(id)[0].zh+" 等";
+const caption=id=>id?"社区 "+id+" · "+groupName(id):"未分组";
+const swatch=id=>'<i class="dot" aria-hidden="true" style="background:'+color({community:id})+'"></i>';
+for(const id of groupIds){
+ $("community").add(new Option(caption(id)+"（"+groups.get(id).length+" 人）",id));
 }
 const hints={communityEntropy:"按直接后继者所属的网络社区计算熵（比特）。社区由影响连线自动识别，编号不代表学派名称。",pagerank:"反向影响图 PageRank；越受重要后继者的继承，分数越高。",outDegree:"数据中受到该人物影响的不同思想家数量。",inDegree:"该人物所继承的不同思想来源数量。",degree:"入度 + 出度，类似2012原图。",bridge:"在无向影响网络中，有多少最短路径经过此人。数值越高，桥接作用越强。",entropy:"直接后继者的流派标签分布越多样、越均衡，熵越高（比特）。无样本者不排名。",score:"2025论文的综合排名，底层百科数据采集于2017年5月；缺失值不参与排序。"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const metricName=()=> $("metric").selectedOptions[0].textContent;
+$("metric").value="bridge";
 let metric=$("metric").value, selected=byId.has("deleuze")?"deleuze":nodes[0].id, view="network", era="", search="", W=0,H=0,DPR=1, zoom=1,panX=0,panY=0,drag=null,hover=null,drawn=[],fit=1;
 let maxMetric=1;
 const relevant=()=>edges.filter(e=>e[2]==="i"?$("inf").checked:e[2]==="c"?$("crit").checked:$("resp").checked);
@@ -45,7 +55,29 @@ const matches=n=>!search||(n.name+" "+n.zh+" "+n.id+" "+(n.qid||"")).toLowerCase
 const selectedNode=()=>byId.get(selected);
 Object.entries(eraNames).forEach(([v,label])=>{const o=document.createElement("option");o.value=v;o.textContent=label;$("era").append(o)});
 const incomingColor="#65caff", outgoingColor="#ffab58";
-$("legend").innerHTML=`<strong id="zoomLevel"></strong><span style="color:${incomingColor}">思想来源 → 本人</span><span style="color:${outgoingColor}">本人 → 后继者</span><span>圆点填色表示社区</span>`;
+$("legend").innerHTML=`<strong id="zoomLevel"></strong><span style="color:${incomingColor}">思想来源 → 本人</span><span style="color:${outgoingColor}">本人 → 后继者</span><button id="keyToggle" aria-haspopup="dialog">● 社区颜色图例</button>`;
+const keyPanel=$("colorKey");
+function keyRow(id){
+ const members=groups.get(id);
+ return `<button type="button" data-group="${id}" aria-pressed="${community===id}">
+ <span>${swatch(id)}${esc(caption(id))}</span><b>${members.length} 人</b>
+ <small>${esc(members.slice(0,3).map(n=>n.zh).join("、"))}</small></button>`;
+}
+$("keyToggle").onclick=()=>{
+ $("keyRows").innerHTML=groupIds.filter(id=>titles.has(id)).map(keyRow).join("")+
+ '<h3>其他社区</h3>'+groupIds.filter(id=>!titles.has(id)).map(keyRow).join("");
+ keyPanel.showModal();
+ $("keyRows").scrollTop=0;
+};
+keyPanel.onclick=e=>{
+ const row=e.target.closest("[data-group]");
+ if(row){
+  $("community").value=row.dataset.group;
+  filterGraph();
+ }
+ if(row||e.target===keyPanel||e.target.id==="keyClose")keyPanel.close();
+};
+
 const zoomLevel=$("zoomLevel");
 function resize(){const r=cnv.getBoundingClientRect();W=r.width;H=r.height;DPR=Math.min(devicePixelRatio||1,2);cnv.width=W*DPR;cnv.height=H*DPR;fit=Math.min(W/960,(H-125)/900);render()}
 new ResizeObserver(resize).observe(cnv);
@@ -98,6 +130,7 @@ if(view==="ego"){
  $("edgeCount").textContent=rel.filter(([a,b])=>show(byId.get(a))&&show(byId.get(b))).length;
 }const pos=new Map(nodes.map(n=>[n.id,point(n)]));const ss=byId.get(selected);const emphasis=!!search||view==="ego";ctx.lineWidth=1;
 if(view==="timeline"){ctx.font="11px system-ui";ctx.fillStyle="#91a5a0";ctx.strokeStyle="#334642";for(let y=-500;y<=2000;y+=500){const x=W/2+panX+(-420+(y+700)/2726*840)*fit*zoom;ctx.beginPath();ctx.moveTo(x,72);ctx.lineTo(x,H-62);ctx.stroke();ctx.fillText(y<0?Math.abs(y)+" BCE":String(y),x+3,84)}}
+$("keyToggle").innerHTML=swatch(community||selectedNode()?.community)+(community?"筛选中 · "+community+" · 图例":"社区颜色图例");
 zoomLevel.textContent=Number(zoom.toFixed(2))+"×";
 const incomingIds=new Set(),outgoingIds=new Set(),highlighted=[];
 for(const [a,b,t] of rel){
@@ -172,7 +205,7 @@ function communityInfo(n){
  const entries=Object.entries(n.communityShares).sort((a,b)=>b[1]-a[1]);
  return '<div class="metrics"><div class="metric"><b>'+format(n,"communityEntropy")+'</b><span>社区熵 · 比特</span></div><div class="metric"><b>'+(n.community||"—")+'</b><span>所属社区</span></div></div>'+
  (entries.length?'<details><summary>后继者社区分布 · '+n.outDegree+' 人</summary>'+
- entries.map(([id,p])=>'<div class="share"><span>社区 '+id+' · '+esc(groups.get(+id)[0].zh)+' 等</span><b>'+(p*100).toFixed(1)+'%</b></div>').join("")+'</details>':"");
+ entries.map(([id,p])=>'<div class="share"><span>'+swatch(+id)+esc(caption(+id))+'</span><b>'+(p*100).toFixed(1)+'%</b></div>').join("")+'</details>':"");
 }
 function distribution(n){
  if(!n.schoolSample)return '<p class="hint">暂无带流派标签的直接后继者</p>';
@@ -216,7 +249,7 @@ if(!n||!activeNode(n)){$("details").textContent="没有符合条件的人物，�
 const rankVal=position(listSorted(),n);const incoming=edges.filter(e=>e[2]==="i"&&e[1]===n.id);const outgoing=edges.filter(e=>e[2]==="i"&&e[0]===n.id);const other=edges.filter(e=>e[2]!=="i"&&(e[0]===n.id||e[1]===n.id));
 const relRow=(id,label)=>'<button class="relation" data-id="'+id+'"><span>'+esc(byId.get(id).zh)+'</span><small>'+label+'</small></button>';
 const group=(title,rows)=>'<h3>'+title+'</h3>'+(rows.length?rows.join(""):'<p class="hint">此数据集未记录</p>');
-$("details").innerHTML='<h2>人物档案</h2><div class="selected-name">'+esc(n.zh)+'</div><p class="eng">'+esc(n.name)+'</p><div class="small">'+esc([n.born||'生年未知',n.died].filter(Boolean).join(' — '))+(n.nationality?' · '+esc(n.nationality):'')+'</div><span class="pill" style="color:'+color(n)+'">'+esc(eraNames[n.era]||n.era)+'</span>'+readingPanel(n)+'<div class="metrics"><div class="metric"><b>'+ (rankVal||"—")+'</b><span>当前指标排名'+(" / "+listSorted().length)+'</span></div><div class="metric"><b>'+format(n)+'</b><span>'+esc(metricName().split(" · ")[0])+'</span></div><div class="metric"><b>'+n.inDegree+'</b><span>思想来源</span></div><div class="metric"><b>'+n.outDegree+'</b><span>受其影响</span></div><div class="metric"><b>'+(n.rank?"#"+n.rank:"—")+'</b><span>2017百科排名 / '+scoreSource.length+'</span></div><div class="metric"><b>'+n.bridge.toFixed(3)+'</b><span>介数中心性</span></div><div class="metric"><b>'+format(n,"entropy")+'</b><span>后继者流派熵 · 比特</span></div><div class="metric"><b>'+Object.keys(n.schoolShares).length+'</b><span>后继者流派标签数</span></div></div>'+communityInfo(n)+distribution(n)+'<div class="actions"><button id="focusBtn">定位人物</button><button id="egoBtn">仅看关系</button></div>'+group('<span style="color:'+incomingColor+'">思想来源 → 本人 · '+incoming.length+'</span>',incoming.map(e=>relRow(e[0],origin(e))))+group('<span style="color:'+outgoingColor+'">思想传承 · 后继者 '+outgoing.length+'</span>',outgoing.map(e=>relRow(e[1],origin(e))))+(other.length?group("批判与回应",other.map(e=>relRow(e[0]===n.id?e[1]:e[0],(e[2]==="c"?"批判":"回应")+" · Philosophy Web"))):"")+'<div class="source-note">'+profileLinks(n)+''+ (n.id==="deleuze"?'<a href="https://plato.stanford.edu/entries/deleuze/" target="_blank" rel="noopener">斯坦福哲学百科 · 德勒兹</a><br>':'')+'关系来自公开数据集，不代表已逐条核验的历史结论。</div>';
+$("details").innerHTML='<h2>人物档案</h2><div class="selected-name">'+esc(n.zh)+'</div><p class="eng">'+esc(n.name)+'</p><div class="small">'+esc([n.born||'生年未知',n.died].filter(Boolean).join(' — '))+(n.nationality?' · '+esc(n.nationality):'')+'</div><span class="pill" style="color:'+color(n)+'">'+esc(eraNames[n.era]||n.era)+'</span><div class="groupName">'+swatch(n.community)+esc(caption(n.community))+'</div>'+readingPanel(n)+'<div class="metrics"><div class="metric"><b>'+ (rankVal||"—")+'</b><span>当前指标排名'+(" / "+listSorted().length)+'</span></div><div class="metric"><b>'+format(n)+'</b><span>'+esc(metricName().split(" · ")[0])+'</span></div><div class="metric"><b>'+n.inDegree+'</b><span>思想来源</span></div><div class="metric"><b>'+n.outDegree+'</b><span>受其影响</span></div><div class="metric"><b>'+(n.rank?"#"+n.rank:"—")+'</b><span>2017百科排名 / '+scoreSource.length+'</span></div><div class="metric"><b>'+n.bridge.toFixed(3)+'</b><span>介数中心性</span></div><div class="metric"><b>'+format(n,"entropy")+'</b><span>后继者流派熵 · 比特</span></div><div class="metric"><b>'+Object.keys(n.schoolShares).length+'</b><span>后继者流派标签数</span></div></div>'+communityInfo(n)+distribution(n)+'<div class="actions"><button id="focusBtn">定位人物</button><button id="egoBtn">仅看关系</button></div>'+group('<span style="color:'+incomingColor+'">思想来源 → 本人 · '+incoming.length+'</span>',incoming.map(e=>relRow(e[0],origin(e))))+group('<span style="color:'+outgoingColor+'">思想传承 · 后继者 '+outgoing.length+'</span>',outgoing.map(e=>relRow(e[1],origin(e))))+(other.length?group("批判与回应",other.map(e=>relRow(e[0]===n.id?e[1]:e[0],(e[2]==="c"?"批判":"回应")+" · Philosophy Web"))):"")+'<div class="source-note">'+profileLinks(n)+''+ (n.id==="deleuze"?'<a href="https://plato.stanford.edu/entries/deleuze/" target="_blank" rel="noopener">斯坦福哲学百科 · 德勒兹</a><br>':'')+'关系来自公开数据集，不代表已逐条核验的历史结论。</div>';
 $("details").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>choose(b.dataset.id,true));$("focusBtn").onclick=()=>locate(n);$("egoBtn").onclick=()=>setView("ego");}
 function choose(id,focus=false){selected=id;$("details").scrollTop=0;
  if(byId.get(id).degree<minimum){minimum=0;$("minimum").value=0;$("minValue").textContent=0}
@@ -238,7 +271,7 @@ function coords(e){const r=cnv.getBoundingClientRect();return[e.clientX-r.left,e
 function hit(x,y){return [...drawn].reverse().find(d=>Math.hypot(d.x-x,d.y-y)<=d.r+3)?.n}
 cnv.addEventListener("wheel",e=>{e.preventDefault();const [x,y]=coords(e);scale(Math.exp(-e.deltaY*.0014),x,y)},{passive:false});
 cnv.onpointerdown=e=>{const [x,y]=coords(e);drag={x,y,px:panX,py:panY,moved:false};cnv.setPointerCapture(e.pointerId);cnv.classList.add("dragging")};
-cnv.onpointermove=e=>{const[x,y]=coords(e);if(drag){if(Math.hypot(x-drag.x,y-drag.y)>3)drag.moved=true;if(drag.moved){panX=drag.px+x-drag.x;panY=drag.py+y-drag.y;render()}return}const n=hit(x,y);const tt=$("tooltip");tt.style.display=n?"block":"none";if(n){tt.textContent=n.zh+" · "+format(n);tt.style.left=Math.min(x+12,W-145)+"px";tt.style.top=Math.min(y+12,H-45)+"px"}};
+cnv.onpointermove=e=>{const[x,y]=coords(e);if(drag){if(Math.hypot(x-drag.x,y-drag.y)>3)drag.moved=true;if(drag.moved){panX=drag.px+x-drag.x;panY=drag.py+y-drag.y;render()}return}const n=hit(x,y);const tt=$("tooltip");tt.style.display=n?"block":"none";if(n){tt.textContent=n.zh+" · "+format(n)+"\n"+caption(n.community);tt.style.left=Math.max(0,Math.min(x+12,W-tt.offsetWidth-6))+"px";tt.style.top=Math.max(0,Math.min(y+12,H-tt.offsetHeight-6))+"px"}};
 cnv.onpointerup=e=>{if(drag&&!drag.moved){const n=hit(...coords(e));if(n)choose(n.id,false)}drag=null;cnv.classList.remove("dragging")};cnv.onpointercancel=()=>{drag=null;cnv.classList.remove("dragging")};cnv.onpointerleave=()=>$("tooltip").style.display="none";
 const download=(name,url)=>{const a=document.createElement("a");a.href=url;a.download=name;a.click()};$("export").onclick=()=>{const c=document.createElement("canvas");c.width=cnv.width;c.height=cnv.height;const x=c.getContext("2d");x.fillStyle="#142020";x.fillRect(0,0,c.width,c.height);x.drawImage(cnv,0,0);x.fillStyle="#e5eee5";x.font=(14*DPR)+"px system-ui";x.fillText("哲学史网络图谱 · 2026 / "+metricName(),18*DPR,24*DPR);download("philosophy-atlas.png",c.toDataURL("image/png"))};
 $("methodBtn").onclick=()=>$("modal").classList.add("open");$("close").onclick=()=>$("modal").classList.remove("open");$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("open")};window.onkeydown=e=>{if(e.key==="Escape")$("modal").classList.remove("open")};

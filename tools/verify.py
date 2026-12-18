@@ -7,8 +7,8 @@ import networkx as nx
 from build import diversity
 
 data = Path(__file__).resolve().parents[1] / 'data'
-atlas = json.loads((data/'atlas.js').read_text(encoding='utf8').removeprefix('window.ATLAS=').strip()[:-1])
-seed = json.loads((data/'source.json').read_text(encoding='utf8'))
+atlas = json.loads((data/'philosophy-atlas.js').read_text(encoding='utf8').removeprefix('window.ATLAS=').strip()[:-1])
+seed = json.loads((data/'philosophy-source.json').read_text(encoding='utf8'))
 nodes = {n['id']:n for n in atlas['nodes']}
 edges = set(map(tuple,atlas['edges']))
 assert len(nodes)==len(atlas['nodes']) and len(edges)==len(atlas['edges'])

@@ -65,7 +65,7 @@ def build(data):
 
 
 if __name__ == '__main__':
-    atlas = build(merge(json.loads((DATA / 'source.json').read_text(encoding='utf8'))))
+    atlas = build(merge(json.loads((DATA / 'philosophy-source.json').read_text(encoding='utf8'))))
     layout(atlas)
     payload = json.dumps(atlas, ensure_ascii=False, separators=(',', ':'))
-    (DATA / 'atlas.js').write_text('window.ATLAS=' + payload + ';\n', encoding='utf8')
+    (DATA / 'philosophy-atlas.js').write_text('window.ATLAS=' + payload + ';\n', encoding='utf8')

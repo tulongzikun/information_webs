@@ -9,7 +9,7 @@ DATA = Path(__file__).resolve().parents[1] / 'data'
 
 
 def merge(data):
-    ext = json.loads((DATA / 'expansion.json').read_text(encoding='utf8'))
+    ext = json.loads((DATA / 'philosophy-expansion.json').read_text(encoding='utf8'))
     ids = ext['mapping']
     nodes = {n['id']: n for n in data['nodes']}
     for key, uid in ids.items():

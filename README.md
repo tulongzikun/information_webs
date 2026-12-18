@@ -2,7 +2,7 @@
 
 [通过 GitHub Pages 在线预览知识图谱集](https://tulongzikun.github.io/information_webs/)
 
-- [哲学史网络图谱](https://tulongzikun.github.io/information_webs/PhilosophyHistory.html)
+- [哲学史网络图谱](https://tulongzikun.github.io/information_webs/philosophy-history.html)
 - [崩坏：星穹铁道 · 人物关系图](https://tulongzikun.github.io/information_webs/star-rail.html)（含剧情剧透）
 
 本地预览时，可打开 `index.html` 或在仓库根目录运行 `python3 -m http.server 8000`。离线打开时保留 data 目录、atlas.css、atlas-view.js 和各页面对应的脚本。
@@ -19,9 +19,9 @@
 
 ## 哲学史图谱数据与构建
 
-- data/source.json 保留原版的 234 位人物、478 条关系和独立的百科对照表。人物属性和分期优先沿用原版。
-- data/expansion.json 保存 2026-12-17 采集整理的扩展快照。people 只保存新增人物，以 Wikidata QID 或本地 D 编号为键，每行依次为英文名、中文名、英文维基标题、出生年、去世年和流派数组。mapping 将已匹配的人物映射到原版 ID，直接复用原版档案。links 每行保存来源、后继者及来源代码列表。
-- tools/expand.py 合并人物和影响边，执行 Louvain 社区划分及 Graphviz sfdp 布局。tools/build.py 离线计算全部指标，生成 data/atlas.js。前端只读取这个数据文件。home.js 绘制预览，graph.js 负责浏览、筛选及导出。
+- data/philosophy-source.json 保留原版的 234 位人物、478 条关系和独立的百科对照表。人物属性和分期优先沿用原版。
+- data/philosophy-expansion.json 保存 2026-12-17 采集整理的扩展快照。people 只保存新增人物，以 Wikidata QID 或本地 D 编号为键，每行依次为英文名、中文名、英文维基标题、出生年、去世年和流派数组。mapping 将已匹配的人物映射到原版 ID，直接复用原版档案。links 每行保存来源、后继者及来源代码列表。
+- tools/expand.py 合并人物和影响边，执行 Louvain 社区划分及 Graphviz sfdp 布局。tools/build.py 离线计算全部指标，生成 data/philosophy-atlas.js。前端还会读取 data/philosophy-profiles.js 和 data/philosophy-communities.js。home.js 绘制预览，graph.js 负责浏览、筛选及导出。
 - 在已安装 Graphviz（含 sfdp）的环境下依次运行下列命令。当前构建使用 Python 3.12、NetworkX 3.7 和 Graphviz 2.42.4。更换版本或数据可能改变社区编号和布局。构建直接使用仓库内的快照，无需联网。
 
 ```sh

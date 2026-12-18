@@ -45,4 +45,10 @@ summary{cursor:pointer;color:var(--accent)}.share{display:flex;justify-content:s
 @media(max-width:850px){header{padding:10px;gap:6px}header h1{font-size:19px}.head-meta button{font-size:12px;padding:8px}.head-meta{gap:7px;flex-wrap:wrap}}
 @media(max-width:700px){.head-meta{width:100%;justify-content:space-between}.head-meta .stat{min-width:0}#headerKey{gap:4px}}
 
-.backHome{font-size:12px;color:var(--accent);text-decoration:none;margin-right:10px}
+
+.pageIntro{display:flex;align-items:center;gap:20px}
+.backHome{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--accent);background:var(--panel);text-decoration:none}
+.backHome:hover,.backHome:focus-visible{border-color:currentColor}
+@media(max-width:950px){.pageIntro{gap:10px}.backHome{font-size:13px;padding:9px 8px}}
+@media(max-width:480px){.pageIntro{flex-wrap:wrap;gap:6px 10px}.pageIntro h1{font-size:16px;letter-spacing:0}.pageIntro p{font-size:12px}}
+

@@ -37,6 +37,12 @@ canvas{background-image:radial-gradient(#c6dbff50 .7px,transparent 1px),radial-g
 #types button{border:1px solid #41516a;border-radius:15px;padding:5px 8px}
 #search{background:#111928}
 #groups{margin-top:8px}
+#groups [data-group="星神"] i{clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%);border-radius:0;width:12px;height:12px}
+#key{justify-content:center;gap:3px}
+#key button{white-space:nowrap}
+#groups{display:flex;flex-direction:column}
+#groups :is([data-group=""],[data-group="星神"],[data-group="二相乐园"],[data-group="背景人物与往事"]){order:-1}
+
 @media(max-width:1050px){.graphbar{flex-wrap:wrap;gap:3px}.glass button{padding:5px;font-size:12px}.legend{gap:4px}}
 @media(max-width:700px){.graph{height:60dvh}.head-meta{justify-content:start}.layout .left{grid-row:2;max-height:none}.layout .right{grid-row:3;max-height:none}#options:not([open]){margin-top:8px}#ranking{max-height:200px;overflow:auto}.legend button{font-size:11px;padding:2px}.legend .types{gap:3px;justify-content:center}header{height:auto}.layout .left h2{display:none}}
 @media(max-width:700px){
@@ -49,15 +55,15 @@ canvas{background-image:radial-gradient(#c6dbff50 .7px,transparent 1px),radial-g
 </style></head>
 <body>
 <header><div><h1>崩坏：星穹铁道 · 人物关系图</h1><p><a class="backHome" href="./index.html">‹ 图谱集</a>同人整理 · 含剧情剧透</p></div>
-<div class="head-meta"><div class="stat"><strong id="nodeCount"></strong><span>人物</span></div><div class="stat"><strong id="edgeCount"></strong><span>关系</span></div><button id="about">资料与范围</button></div></header>
+<div class="head-meta"><div class="stat"><strong id="nodeCount"></strong><span>节点</span></div><div class="stat"><strong id="edgeCount"></strong><span>关系</span></div><button id="about">资料与范围</button></div></header>
 <main class="layout">
 <aside class="left"><h2>探索人物</h2>
-<input id="search" type="search" aria-label="搜索角色" placeholder="搜索角色、别名或英文名" autocomplete="off">
+<input id="search" type="search" aria-label="搜索角色" placeholder="搜索人物、别名、命途或分组" autocomplete="off">
 <details id="options" open><summary>筛选与图例</summary>
-<h3>节点大小</h3><select id="metric" aria-label="节点大小"><option value="bridge">介数中心性（默认）</option><option value="degree">直接关系人数</option></select>
+<h3>节点大小</h3><select id="metric" aria-label="节点大小"><option value="bridge">介数中心性（默认）</option><option value="degree">直接关系数</option></select>
 <p class="hint" id="metricHint"></p>
 <h3>连线 · 关系类型</h3><div id="types" class="types"></div>
-<h3>圆点 · 阵营与剧情地区</h3><div id="groups"></div></details>
+<h3>分组 · 圆点为人物，✦ 为星神</h3><p class="hint">选择分组可同时查看与外组的直接关系。</p><div id="groups"></div></details>
 <h3 id="rankTitle"></h3><div id="ranking"></div></aside>
 <section class="graph"><canvas id="canvas" aria-label="人物关系图，可拖动、缩放或点击角色"></canvas>
 <div class="graphbar"><div class="glass"><button class="active" id="network">全图</button><button id="ego">关系圈</button></div>
@@ -67,12 +73,19 @@ canvas{background-image:radial-gradient(#c6dbff50 .7px,transparent 1px),radial-g
 <aside id="details" class="right"></aside>
 </main>
 <dialog id="sources"><button id="close">关闭</button><h2>资料与范围</h2>
-<p>本图选取从空间站到翁法罗斯的部分角色与剧情，含身份和事件剧透。不同形态通常合并为同一人物。颜色按主要阵营或出场地区归组，访客未必隶属当地组织。</p>
+<p>本图选取从空间站到二相乐园的部分角色、幕后人物与星神，含身份和事件剧透。不同形态通常合并为同一人物。颜色按主要阵营或出场地区归组，访客未必隶属当地组织。</p>
+<p>「命途」标记信仰、传承或命途关联，不按战斗职业推断。「神迹」标记星神瞥视、赐能或令使身份。星形表示星神，含已失踪或陨落者。</p>
 <p>每对人物选取一段有代表性的互动。亲友包括家人和密友，职务表示上下级或任务安排，对立也包括比试或阶段性冲突。点选人物可读具体事件。未连线不代表没有交集。</p>
 <p>介数按收录的无向关系网络计算，筛选不改变数值。位置按阵营分区排布。资料为非官方整理，参考游戏剧情、角色故事和以下资料，未逐条独立核验。</p>
 <a href="https://hsr.hoyoverse.com/zh-tw/character" target="_blank" rel="noopener">官方角色介绍 ↗</a>
 <a href="https://wiki.biligame.com/sr/过场提示/人物" target="_blank" rel="noopener">星穹铁道 BWIKI · 人物资料 ↗</a>
+<a href="https://wiki.biligame.com/sr/星神" target="_blank" rel="noopener">BWIKI · 星神 ↗</a>
+<a href="https://wiki.biligame.com/sr/二相乐园" target="_blank" rel="noopener">BWIKI · 二相乐园 ↗</a>
+<a href="https://wiki.biligame.com/sr/一位中年艺术家的肖像" target="_blank" rel="noopener">BWIKI · 一位中年艺术家的肖像 ↗</a>
+<a href="https://wiki.biligame.com/sr/不存在的国度" target="_blank" rel="noopener">BWIKI · 不存在的国度 ↗</a>
+<a href="https://wiki.biligame.com/sr/愚者们的片尾" target="_blank" rel="noopener">BWIKI · 愚者们的片尾 ↗</a>
+<a href="https://wiki.biligame.com/sr/来古士" target="_blank" rel="noopener">BWIKI · 来古士 ↗</a>
 <a href="https://zh.wikipedia.org/wiki/崩坏：星穹铁道角色列表" target="_blank" rel="noopener">角色列表与分组参考 ↗</a>
 </dialog>
-<script src="data/rail.js"></script><script src="atlas-view.js"></script><script src="rail.js"></script>
+<script src="data/rail.js?v=3"></script><script src="atlas-view.js?v=3"></script><script src="rail.js?v=3"></script>
 </body></html>

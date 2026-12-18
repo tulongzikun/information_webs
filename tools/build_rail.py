@@ -1,13 +1,13 @@
 """Build a static payload from the curated cast and undirected links."""
 import json
 from pathlib import Path
-from math import cos, sin, sqrt
+from math import cos, sin, sqrt, tau
 from collections import Counter
 from centrality import betweenness
 
 root = Path(__file__).resolve().parents[1] / 'data'
 groups, nodes, edges, adj = {}, {}, [], {}
-colors = dict(同伴='#73deca',亲友='#ff98bd',师承='#eac16b',职务='#89bbff',对立='#ff815e',往事='#afa0ff')
+colors = dict(同伴='#73deca',亲友='#ff98bd',师承='#eac16b',职务='#89bbff',对立='#ff815e',往事='#afa0ff',命途='#ffe797',神迹='#52e4ff')
 lines=(root/'rail.txt').read_text(encoding='utf8').splitlines()
 sizes=Counter()
 for line in lines:
@@ -24,12 +24,18 @@ for line in lines:
         groups[group] = color
         i = 0
     elif '|' in line:
-        name, aliases, bio = line.split('|')
+        name, aliases, bio, *path = line.split('|')
+        assert len(path) == int(group == '星神'), line
         assert name not in nodes
         r = int(size)*sqrt(i/max(1,sizes[group]-1))
         a = i*2.39996
+        if path:
+            r = int(size)
+            a = tau * (i/sizes[group] - .25)
         nodes[name] = dict(id=name, zh=name, name=aliases, community=group, bio=bio,
                            x=round(cx+r*cos(a)),y=round(cy+r*sin(a)))
+        if path:
+            nodes[name]['path'] = path[0]
         adj[name] = set()
         i += 1
     else:

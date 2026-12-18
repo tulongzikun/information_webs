@@ -13,9 +13,9 @@
 
 ## 星穹铁道人物关系图
 
-首版选取从空间站至翁法罗斯的 85 位角色、179 段互动。内容由剧情和角色故事整理，参考[官方角色介绍](https://hsr.hoyoverse.com/zh-tw/character)、[BWIKI 人物](https://wiki.biligame.com/sr/过场提示/人物)及[角色列表](https://zh.wikipedia.org/wiki/崩坏：星穹铁道角色列表)。非官方作品，未收录所有人物和剧情，亦未逐条核验。点选人物可查看关联事件，关系圈只显示本人和直接相关者。
+收录 117 个人物节点、18 位星神、310 条关系。可直接查看[二相乐园](https://tulongzikun.github.io/information_webs/star-rail.html?group=二相乐园)、[背景人物与往事](https://tulongzikun.github.io/information_webs/star-rail.html?group=背景人物与往事)或[星神](https://tulongzikun.github.io/information_webs/star-rail.html?group=星神)。分组视图保留跨组关系，左侧索引只列组内成员。星形节点支持按命途搜索。「命途」包括信仰、传承和剧情关联，「神迹」包括瞥视、赐能与令使身份。另参考 [BWIKI 星神](https://wiki.biligame.com/sr/星神)和[二相乐园](https://wiki.biligame.com/sr/二相乐园)。内容由剧情和角色故事整理，参考[官方角色介绍](https://hsr.hoyoverse.com/zh-tw/character)、[BWIKI 人物](https://wiki.biligame.com/sr/过场提示/人物)及[角色列表](https://zh.wikipedia.org/wiki/崩坏：星穹铁道角色列表)。非官方作品，未收录所有人物和剧情，亦未逐条核验。点选人物可查看关联事件，关系圈只显示本人和直接相关者。
 
-修改 data/rail.txt 后运行 `python3 tools/build_rail.py`，一并提交生成的 data/rail.js。该命令只依赖 Python 标准库。分组行指定阵营或剧情地区、颜色、坐标与半径。人物行使用竖线分隔显示名、检索别名、简介，关系行依次填写两个人物名、类别和说明，用空格分隔。同一对只保留一条代表性关系，按无向图计算介数。颜色代表编辑分组，人物大小仅反映本图的连接结构。
+修改 data/rail.txt 后运行 `python3 tools/build_rail.py`，一并提交生成的 data/rail.js。该命令只依赖 Python 标准库。分组行指定阵营或剧情地区、颜色、坐标与半径。人物行使用竖线分隔显示名、检索别名、简介，星神行追加命途作为第四列并在外圈排列。关系行依次填写两个人物名、类别和说明，用空格分隔。同一对只保留一条代表性关系，按无向图计算介数。颜色代表编辑分组，人物大小仅反映本图的连接结构。
 
 ## 哲学史图谱数据与构建
 

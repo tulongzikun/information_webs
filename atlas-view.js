@@ -14,7 +14,7 @@ function resize(){const r=cnv.getBoundingClientRect();W=r.width;H=r.height;DPR=M
 new ResizeObserver(resize).observe(cnv);
 // Use the variable part of the radius, independent of pixels and canvas scale.
 const relativeRadius=n=>Math.sqrt(Math.max(0,n[metric]??0)/maxMetric);
-function radius(n){if(relationColors)return 4+9*relativeRadius(n);return n[metric]==null?1.4:1.5+10*relativeRadius(n)}
+function radius(n){if(relationColors)return ((n.path?7:4)+9*relativeRadius(n))*Math.min(1,Math.max(.65,fit*1.5));return n[metric]==null?1.4:1.5+10*relativeRadius(n)}
 const threshold=z=>.05*Math.pow(2/z,Math.log2(5));
 const clamp01=v=>Math.max(0,Math.min(1,v));
 function labelOpacity(n,index){
@@ -38,7 +38,7 @@ function drawLink(a,b,t,pos,highlight,reciprocal){
  const dim=search&&!matches(na)&&!matches(nb);
  ctx.globalAlpha=highlight?.95:dim?.035:view==="ego"?.4:relationColors?.33:.12;
  ctx.strokeStyle=stroke;
- ctx.lineWidth=highlight?1.8:.75;
+ ctx.lineWidth=highlight?(relationColors && W<500?1.2:1.8):.75;
  ctx.setLineDash(relationColors||t==="i"?[]:[4,4]);
  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
  ctx.setLineDash([]);
@@ -79,7 +79,15 @@ for(const [a,b,t] of highlighted){
 }
 const accent=id=>relationColors?highlights.get(id):incomingIds.has(id)?incomingColor:outgoingIds.has(id)?outgoingColor:"#d4e9cb";
 ctx.globalAlpha=1;drawn=[];let ns=nodes.filter(show).sort((a,b)=>(a[metric]??-1)-(b[metric]??-1));if(ss&&show(ss)){ns=ns.filter(n=>n.id!==selected);ns.push(ss)}
-for(const n of ns){const [x,y]=pos.get(n.id);let r=radius(n)*Math.min(zoom,1.7);const focus=n.id===selected,near=neighborhood.has(n.id),match=matches(n);if(x<-50||y<-50||x>W+50||y>H+50)continue;drawn.push({n,x,y,r:Math.max(7,r)});ctx.globalAlpha=focus||near?1:!match?.14:.8;ctx.fillStyle=color(n);ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();if(focus){ctx.strokeStyle="#f0f6e5";ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r+5,0,Math.PI*2);ctx.stroke()}else if(near){ctx.strokeStyle=accent(n.id);ctx.lineWidth=1.7;ctx.stroke();
+for(const n of ns){const [x,y]=pos.get(n.id);let r=radius(n)*Math.min(zoom,1.7);const focus=n.id===selected,near=neighborhood.has(n.id),match=matches(n);if(x<-50||y<-50||x>W+50||y>H+50)continue;drawn.push({n,x,y,r:Math.max(7,r)});ctx.globalAlpha=focus||near?1:!match?.14:.8;ctx.fillStyle=color(n);ctx.beginPath();
+ if(relationColors && n.path){
+  for(let i=0;i<8;i++){
+   const angle=i*Math.PI/4, length=i%2?r*.38:r;
+   ctx.lineTo(x+length*Math.cos(angle),y+length*Math.sin(angle));
+  }
+  ctx.closePath();
+ }else ctx.arc(x,y,r,0,Math.PI*2);
+ ctx.fill();if(focus){ctx.strokeStyle="#f0f6e5";ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r+5,0,Math.PI*2);ctx.stroke()}else if(near){ctx.strokeStyle=accent(n.id);ctx.lineWidth=1.7;ctx.stroke();
  if(mutual(n.id)){ctx.strokeStyle=outgoingColor;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI);ctx.stroke()}}}
 const occupied=[];
 ctx.textBaseline="middle";

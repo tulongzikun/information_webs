@@ -12,9 +12,12 @@ def merge(data):
     ext = json.loads((DATA / 'expansion.json').read_text(encoding='utf8'))
     ids = ext['mapping']
     nodes = {n['id']: n for n in data['nodes']}
+    for key, uid in ids.items():
+        if key.startswith('Q'):
+            nodes[uid]['qid'] = key
     scores = {name:(r,s) for r,s,name in data['scoreSource']}
     for key, (name, zh, wiki, birth, death, schools) in ext['people'].items():
-        uid = ids.get(key, key)
+        uid = key
         if uid not in nodes:
             rank,score = scores.get(name,(None,None))
             nodes[uid] = dict(id=uid, name=name, zh=zh or name, wiki=wiki,

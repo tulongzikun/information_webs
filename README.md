@@ -20,7 +20,7 @@
 ## 哲学史图谱数据与构建
 
 - data/source.json 保留原版的 234 位人物、478 条关系和独立的百科对照表。人物属性和分期优先沿用原版。
-- data/expansion.json 保存 2026-12-17 采集整理的扩展快照。people 以 Wikidata QID 或本地 D 编号为键，每行依次为英文名、中文名、英文维基标题、出生年、去世年和流派数组。mapping 将已匹配的人物映射到原版 ID。links 每行保存来源、后继者及来源代码列表。
+- data/expansion.json 保存 2026-12-17 采集整理的扩展快照。people 只保存新增人物，以 Wikidata QID 或本地 D 编号为键，每行依次为英文名、中文名、英文维基标题、出生年、去世年和流派数组。mapping 将已匹配的人物映射到原版 ID，直接复用原版档案。links 每行保存来源、后继者及来源代码列表。
 - tools/expand.py 合并人物和影响边，执行 Louvain 社区划分及 Graphviz sfdp 布局。tools/build.py 离线计算全部指标，生成 data/atlas.js。前端只读取这个数据文件。home.js 绘制预览，graph.js 负责浏览、筛选及导出。
 - 在已安装 Graphviz（含 sfdp）的环境下依次运行下列命令。当前构建使用 Python 3.12、NetworkX 3.7 和 Graphviz 2.42.4。更换版本或数据可能改变社区编号和布局。构建直接使用仓库内的快照，无需联网。
 

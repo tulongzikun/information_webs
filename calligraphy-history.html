@@ -4,31 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>中国书法传承图谱</title>
-<link rel="stylesheet" href="atlas.css?v=nav1">
-<link rel="stylesheet" href="relations.css"><style>
-:root{--panel:#232422;--text:#f5efde;--muted:#c2bcae;--border:#48443b;--accent:#edbd87;--bg:#171916}
-header,.legend,#search{background:#191b19}
-.graph{background:radial-gradient(ellipse,#30342e,#151816)}
-canvas{background:none}
-h1,.selected-name{font-family:"Songti SC","Noto Serif CJK SC",serif}
-button,select,.glass,#types button{background:#2c2d29;border-color:#524f45}
-.glass button.active,.rankRow.selected,.choice:hover,.choice[aria-pressed=true],.relation:hover,.rankRow:hover{background:#50372d;color:#ffe4b9}
-.note,.relation small,.person p{color:#d1cabb}
-.cite{font-size:12px;display:block;padding:2px 0 11px;text-decoration:none;border-bottom:1px solid var(--border)}
-.cite:hover{text-decoration:underline}
-.relation{border:0;background:transparent}
-#routes{display:flex;gap:5px;margin:9px 0}
-#routes button{font-size:12px;padding:6px;color:var(--accent);flex:1}
-#lineage{width:100%;font-size:13px;margin-bottom:10px;color:var(--accent)}
-#lineage[aria-pressed=true]{background:#50372d;border-color:var(--accent)}
-#groups [data-group="作品"] i{border-radius:0}
-.work{padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
-.work small{color:var(--muted);float:right}
-#archiveDialog{background:var(--panel);color:var(--text);width:min(420px,95vw);border:1px solid var(--border);border-radius:12px;padding:22px}
-#archiveDialog::backdrop{background:#0009}
-#archiveDialog form{float:right}
-.left.searching #options{display:none}
-</style></head>
+<link rel="stylesheet" href="frontend/shared/graph-base.css">
+<link rel="stylesheet" href="frontend/shared/relation-explorer.css">
+<link rel="stylesheet" href="frontend/calligraphy/calligraphy-theme.css"></head>
 <body>
 <header><div class="pageIntro">
 <nav aria-label="主导航"><a class="backHome" href="./index.html"><span aria-hidden="true">←</span> 返回首页</a></nav>
@@ -57,5 +35,5 @@ button,select,.glass,#types button{background:#2c2d29;border-color:#524f45}
 <p>师承含当面请益，取法可跨越时代。亲属、论书和鉴赏单列，不计入直接传承。虚线为传称或风格评析，可单独关闭。传称含归属或传法存疑的记载。《书史会要》及补遗收录历代说法，部分记载有争议。馆藏说明和史传是不同性质的材料，均可点击核查。</p>
 <p>介数按图中保留的关系组成的无向图计算，包含争议边和题藏，不随筛选变化。直接传承数只统计人物之间的师承和取法出边。这些指标均受选例影响，不能据此评价艺术成就。</p>
 </dialog>
-<script src="data/calligraphy.js?v=7"></script><script src="atlas-view.js?v=6"></script><script src="rail.js?v=7"></script>
+<script src="data/calligraphy/calligraphy-atlas.js"></script><script src="frontend/shared/graph-canvas.js"></script><script src="frontend/shared/relation-explorer.js"></script>
 </body></html>

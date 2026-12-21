@@ -5,7 +5,7 @@ from pathlib import Path
 from collections import defaultdict
 import networkx as nx
 
-DATA = Path(__file__).resolve().parents[1] / 'data'
+DATA = Path(__file__).resolve().parents[1] / 'data' / 'philosophy'
 
 
 def merge(data):

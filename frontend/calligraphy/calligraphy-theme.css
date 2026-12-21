@@ -1,0 +1,23 @@
+/* 书法图谱专用样式：暖色主题与档案/作品面板。 */
+:root{--panel:#232422;--text:#f5efde;--muted:#c2bcae;--border:#48443b;--accent:#edbd87;--bg:#171916}
+header,.legend,#search{background:#191b19}
+.graph{background:radial-gradient(ellipse,#30342e,#151816)}
+canvas{background:none}
+h1,.selected-name{font-family:"Songti SC","Noto Serif CJK SC",serif}
+button,select,.glass,#types button{background:#2c2d29;border-color:#524f45}
+.glass button.active,.rankRow.selected,.choice:hover,.choice[aria-pressed=true],.relation:hover,.rankRow:hover{background:#50372d;color:#ffe4b9}
+.note,.relation small,.person p{color:#d1cabb}
+.cite{font-size:12px;display:block;padding:2px 0 11px;text-decoration:none;border-bottom:1px solid var(--border)}
+.cite:hover{text-decoration:underline}
+.relation{border:0;background:transparent}
+#routes{display:flex;gap:5px;margin:9px 0}
+#routes button{font-size:12px;padding:6px;color:var(--accent);flex:1}
+#lineage{width:100%;font-size:13px;margin-bottom:10px;color:var(--accent)}
+#lineage[aria-pressed=true]{background:#50372d;border-color:var(--accent)}
+#groups [data-group="作品"] i{border-radius:0}
+.work{padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.work small{color:var(--muted);float:right}
+#archiveDialog{background:var(--panel);color:var(--text);width:min(420px,95vw);border:1px solid var(--border);border-radius:12px;padding:22px}
+#archiveDialog::backdrop{background:#0009}
+#archiveDialog form{float:right}
+.left.searching #options{display:none}

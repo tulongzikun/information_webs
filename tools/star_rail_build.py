@@ -3,12 +3,12 @@ import json
 from pathlib import Path
 from math import cos, sin, sqrt, tau
 from collections import Counter
-from centrality import betweenness
+from graph_metrics import betweenness
 
-root = Path(__file__).resolve().parents[1] / 'data'
+root = Path(__file__).resolve().parents[1] / 'data' / 'star-rail'
 groups, nodes, edges, adj = {}, {}, [], {}
 colors = dict(同伴='#73deca',亲友='#ff98bd',师承='#eac16b',职务='#89bbff',对立='#ff815e',往事='#afa0ff',命途='#ffe797',神迹='#52e4ff')
-lines=(root/'rail.txt').read_text(encoding='utf8').splitlines()
+lines=(root/'star-rail-source.txt').read_text(encoding='utf8').splitlines()
 sizes=Counter()
 for line in lines:
     if line.startswith('@'):
@@ -49,5 +49,5 @@ for k,n in nodes.items():
     assert adj[k],k
     n.update(bridge=scores[k],degree=len(adj[k]))
 payload=dict(groups=groups,colors=colors,nodes=list(nodes.values()),edges=edges)
-(root/'rail.js').write_text('window.RAIL='+json.dumps(payload,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf8')
+(root/'star-rail-atlas.js').write_text('window.STAR_RAIL_ATLAS='+json.dumps(payload,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf8')
 print(len(nodes),len(edges))

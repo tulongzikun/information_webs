@@ -1,5 +1,5 @@
 "use strict";
-const {nodes,edges}=window.ATLAS, byId=new Map(nodes.map(n=>[n.id,n])), $=id=>document.getElementById(id);
+const {nodes,edges}=window.PHILOSOPHY_ATLAS, byId=new Map(nodes.map(n=>[n.id,n])), $=id=>document.getElementById(id);
 const eraNames={"Presocratic":"前苏格拉底","Classical Greek":"古典希腊","Hellenistic & Roman":"希腊化与罗马","Eastern":"东方思想","Medieval":"中世纪","Renaissance & Early Modern":"文艺复兴与近代早期","Enlightenment":"启蒙时代","German Idealism":"德国观念论","19th Century":"19世纪","Phenomenology & Existentialism":"现象学与存在主义","Analytic":"分析哲学","Political & Conservative":"政治与保守思想","Critical Theory & Postwar":"批判理论与战后","Post-structuralism":"后结构主义","Additional":"扩展人物（未分期）"};
 const color=n=>n.community?'hsl('+((n.community*137.508+37)%360)+' 58% 69%)':'#99aaaa';
 const groups=new Map();
@@ -9,7 +9,7 @@ for(const n of nodes){
   groups.get(n.community).push(n);
 }
 const titles=new Map();
-for(const [title,...ids] of window.COMMUNITY_LABELS||[]){
+for(const [title,...ids] of window.PHILOSOPHY_COMMUNITIES||[]){
  const groupId=byId.get(ids[0])?.community;
  if(groupId&&ids.every(id=>byId.get(id)?.community===groupId))titles.set(groupId,title);
 }
@@ -97,7 +97,7 @@ keyPanel.onclick=e=>{
 
 const everyone=()=>listSorted().concat(nodes.filter(n=>n[metric]==null));
 const position=(sorted,n)=>n[metric]==null?"—":sorted.findIndex(x=>x[metric]===n[metric])+1;
-const {asof,scoreSource}=window.ATLAS;
+const {asof,scoreSource}=window.PHILOSOPHY_ATLAS;
 $("snapshot").textContent=$("date").textContent=asof;
 $("refCount").textContent=scoreSource.length;
 $("matched").textContent=nodes.filter(n=>n.score!=null).length;
@@ -113,7 +113,7 @@ function rank(){
 $("ranking").innerHTML=subset.map(n=>'<button class="rankRow '+(n.id===selected?"selected":"")+'" data-id="'+n.id+'"><span>'+(positions.get(n[metric])??'—')+'</span><span>'+esc(n.zh)+'</span><span class="value">'+format(n)+'</span></button>').join("")||'<p class="hint">没有匹配的人物</p>';$("ranking").querySelectorAll("button").forEach(b=>b.onclick=()=>choose(b.dataset.id,true));$("metricHint").textContent=hints[metric];$("nodeCount").textContent=nodes.filter(activeNode).length;$("edgeCount").textContent=relevant().filter(e=>activeNode(byId.get(e[0]))&&activeNode(byId.get(e[1]))).length;}
 const sources={wd:"Wikidata",web:"Philosophy Web",db:"DBpedia influenced",db2:"DBpedia influencedBy"};
 function origin(e){
- return (window.ATLAS.sources[e[0]+"|"+e[1]]||[]).map(k=>sources[k]).join(" · ");
+ return (window.PHILOSOPHY_ATLAS.sources[e[0]+"|"+e[1]]||[]).map(k=>sources[k]).join(" · ");
 }
 function profileLinks(n){
  let links="";
@@ -135,7 +135,7 @@ function distribution(n){
 }
 // Reading notes are independent of network metrics and relation filters.
 function readingPanel(n){
- const profile=window.PROFILES?.[n.id]||{};
+ const profile=window.PHILOSOPHY_PROFILES?.[n.id]||{};
  const {idea,reading=[],fields=[],movements=[],works=[],other=[]}=profile;
  const wd=([id,title])=>'<a target="_blank" rel="noopener" href="https://www.wikidata.org/wiki/'+encodeURIComponent(id)+'">'+esc(title)+'</a>';
  const item=w=>'<li>'+wd(w)+(w[2]?'<p>'+esc(w[2])+'</p>':'')+'</li>';
@@ -184,7 +184,7 @@ $("era").onchange=e=>{era=e.target.value;filterGraph()};
 ["inf","crit","resp"].forEach(id=>$(id).onchange=()=>{rank();if(view==="ego")fitEgo();render()});
 $("methodBtn").onclick=()=>$("modal").classList.add("open");$("close").onclick=()=>$("modal").classList.remove("open");$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("open")};window.onkeydown=e=>{if(e.key==="Escape")$("modal").classList.remove("open")};
 function file(name,body,type){const u=URL.createObjectURL(new Blob([body],{type}));download(name,u);setTimeout(()=>URL.revokeObjectURL(u),1000)}
-$("csv").onclick=()=>{const cols=["id","name","zh","era","born","inDegree","outDegree","degree","pagerank","bridge","school","entropy","schoolSample","community","communityEntropy","qid","rank","score"];file("philosophers-2026.csv","\ufeff"+cols.join(",")+"\n"+nodes.map(n=>cols.map(k=>'"'+String(n[k]??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv;charset=utf-8")};$("json").onclick=()=>file("philosophy-relations-2026.json",JSON.stringify({asof:ATLAS.asof,sources:ATLAS.sources,legend:sources,otherSource:"web",edges},null,2),"application/json");
+$("csv").onclick=()=>{const cols=["id","name","zh","era","born","inDegree","outDegree","degree","pagerank","bridge","school","entropy","schoolSample","community","communityEntropy","qid","rank","score"];file("philosophers-2026.csv","\ufeff"+cols.join(",")+"\n"+nodes.map(n=>cols.map(k=>'"'+String(n[k]??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv;charset=utf-8")};$("json").onclick=()=>file("philosophy-relations-2026.json",JSON.stringify({asof:window.PHILOSOPHY_ATLAS.asof,sources:window.PHILOSOPHY_ATLAS.sources,legend:sources,otherSource:"web",edges},null,2),"application/json");
 $("minimum").value=0;$("community").value="";$("era").value="";$("search").value="";
 const {resize,render,resetTransform,locate,fitEgo,download}=mountAtlas({
  nodes, color, activeNode, relevant, matches, choose, caption, format, metricName, eraNames,

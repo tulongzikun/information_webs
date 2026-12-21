@@ -1,13 +1,13 @@
-"""Run from the repository root after building the atlas."""
+"""Run after building the philosophy atlas to verify its metrics."""
 import json
 from math import isclose
 from pathlib import Path
 from collections import Counter
 import networkx as nx
-from build import diversity
+from philosophy_build import diversity
 
-data = Path(__file__).resolve().parents[1] / 'data'
-atlas = json.loads((data/'philosophy-atlas.js').read_text(encoding='utf8').removeprefix('window.ATLAS=').strip()[:-1])
+data = Path(__file__).resolve().parents[1] / 'data' / 'philosophy'
+atlas = json.loads((data/'philosophy-atlas.js').read_text(encoding='utf8').removeprefix('window.PHILOSOPHY_ATLAS=').strip()[:-1])
 seed = json.loads((data/'philosophy-source.json').read_text(encoding='utf8'))
 nodes = {n['id']:n for n in atlas['nodes']}
 edges = set(map(tuple,atlas['edges']))

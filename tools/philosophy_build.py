@@ -1,12 +1,12 @@
 """Rebuild the offline browser payload with NetworkX and Graphviz."""
 import json
-from centrality import betweenness
-from expand import merge, communities, layout
+from graph_metrics import betweenness
+from philosophy_expand import merge, communities, layout
 from collections import Counter
 from math import log2
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parents[1] / 'data'
+DATA = Path(__file__).resolve().parents[1] / 'data' / 'philosophy'
 
 
 def pagerank(incoming):
@@ -68,4 +68,4 @@ if __name__ == '__main__':
     atlas = build(merge(json.loads((DATA / 'philosophy-source.json').read_text(encoding='utf8'))))
     layout(atlas)
     payload = json.dumps(atlas, ensure_ascii=False, separators=(',', ':'))
-    (DATA / 'philosophy-atlas.js').write_text('window.ATLAS=' + payload + ';\n', encoding='utf8')
+    (DATA / 'philosophy-atlas.js').write_text('window.PHILOSOPHY_ATLAS=' + payload + ';\n', encoding='utf8')

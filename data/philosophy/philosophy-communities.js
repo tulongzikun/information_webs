@@ -1,5 +1,5 @@
 // Editorial guides. Only apply a name while all its anchors still belong together.
-window.COMMUNITY_LABELS = [
+window.PHILOSOPHY_COMMUNITIES = [
   ["分析哲学与实用主义", "wittgenstein", "russell", "dewey"],
   ["古希腊哲学与经院传统", "plato", "aristotle", "aquinas"],
   ["现象学与存在主义", "husserl", "heidegger", "sartre"],

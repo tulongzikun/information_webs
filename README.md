@@ -6,11 +6,55 @@
 - [崩坏：星穹铁道 · 人物关系图](https://tulongzikun.github.io/information_webs/star-rail.html)（含剧情剧透）
 - [中国书法传承图谱](https://tulongzikun.github.io/information_webs/calligraphy-history.html)
 
-本地预览时，可打开 `index.html` 或在仓库根目录运行 `python3 -m http.server 8000`。离线打开时保留 data 目录、atlas.css、atlas-view.js 和各页面对应的脚本。
+## 目录约定
+
+页面入口保留在仓库根目录，静态资源的归属由目录和文件名共同表达，规则如下：
+
+```text
+.
+├── index.html / philosophy-history.html / star-rail.html / calligraphy-history.html
+├── frontend/
+│   ├── shared/                       # 多张图共用，按作用命名
+│   │   ├── graph-base.css             # 页面框架、面板与控件基础样式
+│   │   ├── graph-canvas.js            # 画布视口引擎（mountAtlas）
+│   │   ├── relation-explorer.css      # 星穹铁道与书法共用的关系图主题
+│   │   └── relation-explorer.js       # 两张关系图共用的筛选、索引与人物档案控制
+│   ├── home/                          # 首页专用
+│   │   ├── home.css
+│   │   └── home-preview.js            # 首页三张预览图
+│   ├── philosophy/philosophy-graph.js # 仅哲学史使用，以图谱名开头
+│   └── calligraphy/calligraphy-theme.css
+├── data/                              # 数据层，按图谱分目录
+│   ├── philosophy/
+│   │   ├── philosophy-source.json     # 原始源数据
+│   │   ├── philosophy-expansion.json  # 扩展快照
+│   │   ├── philosophy-profiles.js     # 供前端读取的人物档案数据
+│   │   ├── philosophy-communities.js  # 供前端读取的社区名称数据
+│   │   └── philosophy-atlas.js        # 构建生成、供前端读取的图谱载荷
+│   ├── star-rail/
+│   │   ├── star-rail-source.txt       # 人工维护的源数据
+│   │   └── star-rail-atlas.js         # 构建生成、供前端读取的图谱载荷
+│   └── calligraphy/
+│       ├── calligraphy-source.txt
+│       └── calligraphy-atlas.js
+└── tools/                             # 构建与校验脚本
+    ├── graph_metrics.py               # 共用介数算法
+    ├── philosophy_expand.py           # 以下均为对应图谱专用
+    ├── philosophy_build.py
+    ├── philosophy_verify.py
+    ├── star_rail_build.py
+    └── calligraphy_build.py
+```
+
+- `frontend/shared/` 只放多张图共用的文件，文件名说明作用而不是某一张图；图谱独有的前端文件放进 `frontend/<图谱>/`，并以 `philosophy-`、`star-rail-`、`calligraphy-` 开头。首页不是图谱，它的专属资源集中在 `frontend/home/`。
+- `data/` 与 `frontend/` 分层：`*-source.txt`、`*.json` 是人工维护或冻结的数据源；`*-atlas.js` 是构建产物；`*.js` 数据文件只负责给 `window` 赋值（`PHILOSOPHY_ATLAS`、`STAR_RAIL_ATLAS`、`CALLIGRAPHY_ATLAS` 以及哲学档案/社区数据），前端脚本只读取这些数据并在画布上渲染，不反向写入数据目录。
+- 数据流为：`data/<图谱>/*-source*` → `tools/<图谱>_*.py` → `data/<图谱>/*-atlas.js` → 根目录页面 → `frontend/` 脚本与样式。`tools/` 用下划线连接图谱名，保证 Python 可以直接 import；网页资源与数据用连字符。
+
+本地预览时，可打开 `index.html` 或在仓库根目录运行 `python3 -m http.server 8000`。离线打开时保留 `frontend/` 与 `data/` 两个目录及根目录页面。
 
 ## 共用组件
 
-三张图使用 atlas.css 和 atlas-view.js。mountAtlas 接收当前视图状态、节点和连线、筛选与选中回调，共用画布缩放、拖动、标签避让、悬停提示、局部视图和 PNG 导出。graph.js 与 rail.js 分别实现各自的筛选和人物档案。
+三张图都使用 `frontend/shared/graph-base.css` 和 `frontend/shared/graph-canvas.js`。`mountAtlas` 接收当前视图状态、节点和连线、筛选与选中回调，共用画布缩放、拖动、标签避让、悬停提示、局部视图和 PNG 导出。`frontend/philosophy/philosophy-graph.js` 实现哲学史的筛选、指标与人物档案；星穹铁道与书法则共用 `frontend/shared/relation-explorer.js` 实现关系筛选和档案。
 
 ## 中国书法传承图谱
 
@@ -18,25 +62,25 @@
 
 跨代取法按直接师承或取法者的不同年代标签统计，排除与本人相同的时期。
 
-编辑 data/calligraphy.txt 内的节点、关系和来源表，安装 Graphviz（含 sfdp）后运行 `python3 tools/build_calligraphy.py` 生成 data/calligraphy.js。页面与星穹铁道共用 relations.css 和 rail.js。
+编辑 `data/calligraphy/calligraphy-source.txt` 内的节点、关系和来源表，安装 Graphviz（含 sfdp）后运行 `python3 tools/calligraphy_build.py` 生成 `data/calligraphy/calligraphy-atlas.js`。页面与星穹铁道共用 `frontend/shared/relation-explorer.css` 和 `frontend/shared/relation-explorer.js`。
 
 ## 星穹铁道人物关系图
 
 收录 117 个人物节点、18 位星神、310 条关系。可直接查看[二相乐园](https://tulongzikun.github.io/information_webs/star-rail.html?group=二相乐园)、[背景人物与往事](https://tulongzikun.github.io/information_webs/star-rail.html?group=背景人物与往事)或[星神](https://tulongzikun.github.io/information_webs/star-rail.html?group=星神)。分组视图保留跨组关系，左侧索引只列组内成员。星形节点支持按命途搜索。「命途」包括信仰、传承和剧情关联，「神迹」包括瞥视、赐能与令使身份。另参考 [BWIKI 星神](https://wiki.biligame.com/sr/星神)和[二相乐园](https://wiki.biligame.com/sr/二相乐园)。内容由剧情和角色故事整理，参考[官方角色介绍](https://hsr.hoyoverse.com/zh-tw/character)、[BWIKI 人物](https://wiki.biligame.com/sr/过场提示/人物)及[角色列表](https://zh.wikipedia.org/wiki/崩坏：星穹铁道角色列表)。非官方作品，未收录所有人物和剧情，亦未逐条核验。点选人物可查看关联事件，关系圈只显示本人和直接相关者。
 
-修改 data/rail.txt 后运行 `python3 tools/build_rail.py`，一并提交生成的 data/rail.js。该命令只依赖 Python 标准库。分组行指定阵营或剧情地区、颜色、坐标与半径。人物行使用竖线分隔显示名、检索别名、简介，星神行追加命途作为第四列并在外圈排列。关系行依次填写两个人物名、类别和说明，用空格分隔。同一对只保留一条代表性关系，按无向图计算介数。颜色代表编辑分组，人物大小仅反映本图的连接结构。
+修改 `data/star-rail/star-rail-source.txt` 后运行 `python3 tools/star_rail_build.py`，一并提交生成的 `data/star-rail/star-rail-atlas.js`。该命令只依赖 Python 标准库。分组行指定阵营或剧情地区、颜色、坐标与半径。人物行使用竖线分隔显示名、检索别名、简介，星神行追加命途作为第四列并在外圈排列。关系行依次填写两个人物名、类别和说明，用空格分隔。同一对只保留一条代表性关系，按无向图计算介数。颜色代表编辑分组，人物大小仅反映本图的连接结构。
 
 ## 哲学史图谱数据与构建
 
-- data/philosophy-source.json 保留原版的 234 位人物、478 条关系和独立的百科对照表。人物属性和分期优先沿用原版。
-- data/philosophy-expansion.json 保存 2026-12-17 采集整理的扩展快照。people 只保存新增人物，以 Wikidata QID 或本地 D 编号为键，每行依次为英文名、中文名、英文维基标题、出生年、去世年和流派数组。mapping 将已匹配的人物映射到原版 ID，直接复用原版档案。links 每行保存来源、后继者及来源代码列表。
-- tools/expand.py 合并人物和影响边，执行 Louvain 社区划分及 Graphviz sfdp 布局。tools/build.py 离线计算全部指标，生成 data/philosophy-atlas.js。前端还会读取 data/philosophy-profiles.js 和 data/philosophy-communities.js。home.js 绘制预览，graph.js 负责浏览、筛选及导出。
+- data/philosophy/philosophy-source.json 保留原版的 234 位人物、478 条关系和独立的百科对照表。人物属性和分期优先沿用原版。
+- data/philosophy/philosophy-expansion.json 保存 2026-12-17 采集整理的扩展快照。people 只保存新增人物，以 Wikidata QID 或本地 D 编号为键，每行依次为英文名、中文名、英文维基标题、出生年、去世年和流派数组。mapping 将已匹配的人物映射到原版 ID，直接复用原版档案。links 每行保存来源、后继者及来源代码列表。
+- tools/philosophy_expand.py 合并人物和影响边，执行 Louvain 社区划分及 Graphviz sfdp 布局。tools/philosophy_build.py 离线计算全部指标，生成 data/philosophy/philosophy-atlas.js。前端还会读取 data/philosophy/philosophy-profiles.js 和 data/philosophy/philosophy-communities.js。frontend/home/home-preview.js 绘制首页预览，frontend/philosophy/philosophy-graph.js 负责浏览、筛选及导出。
 - 在已安装 Graphviz（含 sfdp）的环境下依次运行下列命令。当前构建使用 Python 3.12、NetworkX 3.7 和 Graphviz 2.42.4。更换版本或数据可能改变社区编号和布局。构建直接使用仓库内的快照，无需联网。
 
 ```sh
 python3 -m pip install networkx==3.7
-python3 tools/build.py
-python3 tools/verify.py
+python3 tools/philosophy_build.py
+python3 tools/philosophy_verify.py
 ```
 
 ## 采集口径

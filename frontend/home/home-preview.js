@@ -1,5 +1,5 @@
 "use strict";
-const {nodes,edges,asof}=window.ATLAS;
+const {nodes,edges,asof}=window.PHILOSOPHY_ATLAS;
 document.getElementById("people").textContent=nodes.length;
 document.getElementById("links").textContent=edges.length;
 let svg=document.querySelector(".graph");
@@ -21,37 +21,37 @@ for(const n of [...nodes].sort((a,b)=>b.bridge-a.bridge).slice(0,4)){
     stroke:"#102021","stroke-width":6,"paint-order":"stroke"},n.zh);
 }
 svg=document.getElementById("stars");
-const rail=window.RAIL;
-document.getElementById("cast").textContent=rail.nodes.length;
-document.getElementById("ties").textContent=rail.edges.length;
-const cast=new Map(rail.nodes.map(n=>[n.id,n]));
-for(const [a,b,t] of rail.edges){
+const starRail=window.STAR_RAIL_ATLAS;
+document.getElementById("cast").textContent=starRail.nodes.length;
+document.getElementById("ties").textContent=starRail.edges.length;
+const cast=new Map(starRail.nodes.map(n=>[n.id,n]));
+for(const [a,b,t] of starRail.edges){
  const u=cast.get(a),v=cast.get(b);
- draw("line",{x1:u.x,y1:u.y,x2:v.x,y2:v.y,stroke:rail.colors[t],"stroke-width":2,opacity:.5});
+ draw("line",{x1:u.x,y1:u.y,x2:v.x,y2:v.y,stroke:starRail.colors[t],"stroke-width":2,opacity:.5});
 }
-for(const n of rail.nodes)if(n.path)draw("path",{d:"M0 -15L4 -4 15 0 4 4 0 15 -4 4 -15 0 -4 -4Z",transform:"translate("+n.x+" "+n.y+")",fill:rail.groups[n.community]});else draw("circle",{cx:n.x,cy:n.y,r:6+24*Math.sqrt(n.bridge),fill:rail.groups[n.community]});
+for(const n of starRail.nodes)if(n.path)draw("path",{d:"M0 -15L4 -4 15 0 4 4 0 15 -4 4 -15 0 -4 -4Z",transform:"translate("+n.x+" "+n.y+")",fill:starRail.groups[n.community]});else draw("circle",{cx:n.x,cy:n.y,r:6+24*Math.sqrt(n.bridge),fill:starRail.groups[n.community]});
 for(const id of ["开拓者","景元","星期日","卡芙卡","布洛妮娅","白厄","砂金","黑塔","绯英","阿哈","钟表匠"]){
  const n=cast.get(id);
  draw("text",{x:n.x,y:n.y-27,"text-anchor":"middle",fill:"#f6eddc","font-size":30,stroke:"#152139","stroke-width":7,"paint-order":"stroke"},id);
 }
 
 svg=document.getElementById("ink");
-const inkNodes=new Map(window.INK.nodes.map(n=>[n.id,n]));
-const works=window.INK.nodes.filter(n=>n.community==="作品").length;
-const peopleIndex=[...inkNodes.values(),...window.INK.archive];
+const calligraphyNodes=new Map(window.CALLIGRAPHY_ATLAS.nodes.map(n=>[n.id,n]));
+const works=window.CALLIGRAPHY_ATLAS.nodes.filter(n=>n.community==="作品").length;
+const peopleIndex=[...calligraphyNodes.values(),...window.CALLIGRAPHY_ATLAS.archive];
 document.getElementById("works").textContent=works+peopleIndex.reduce((sum,n)=>sum+(n.works?.length||0),0);
 document.getElementById("writers").textContent=peopleIndex.length-works;
-for(const [a,b,t] of window.INK.edges){
- const u=inkNodes.get(a),v=inkNodes.get(b);
- draw("line",{x1:u.x,y1:u.y,x2:v.x,y2:v.y,stroke:window.INK.colors[t],"stroke-width":3,opacity:.52});
+for(const [a,b,t] of window.CALLIGRAPHY_ATLAS.edges){
+ const u=calligraphyNodes.get(a),v=calligraphyNodes.get(b);
+ draw("line",{x1:u.x,y1:u.y,x2:v.x,y2:v.y,stroke:window.CALLIGRAPHY_ATLAS.colors[t],"stroke-width":3,opacity:.52});
 }
-for(const n of inkNodes.values()){
- const fill=window.INK.groups[n.community],r=5+35*Math.sqrt(n.bridge);
+for(const n of calligraphyNodes.values()){
+ const fill=window.CALLIGRAPHY_ATLAS.groups[n.community],r=5+35*Math.sqrt(n.bridge);
  if(n.community==="作品")draw("rect",{x:n.x-r,y:n.y-r,width:r*2,height:r*2,fill});
  else draw("circle",{cx:n.x,cy:n.y,r,fill});
 }
 const inkLabels=[];
-for(const n of [...inkNodes.values()].sort((a,b)=>b.bridge-a.bridge)){
+for(const n of [...calligraphyNodes.values()].sort((a,b)=>b.bridge-a.bridge)){
  if(inkLabels.length>=7)break;
  if(Math.abs(n.x)>350||inkLabels.some(m=>Math.abs(m.x-n.x)<165&&Math.abs(m.y-n.y)<72))continue;
  inkLabels.push(n);

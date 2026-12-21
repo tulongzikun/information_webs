@@ -1,4 +1,4 @@
-window.PROFILES={
+window.PHILOSOPHY_PROFILES={
 "Q101732":{"fields":[["Q11190","医学"],["Q5891","哲學"]]},
 "Q102289":{"fields":[["Q81096","工程师"],["Q42973","建筑师"],["Q82604","设计"]],"works":[["Q92795658","戴美克森","术语"],["Q581192","戴美克森氏地圖","地图投影"],["Q1391769","科學世界",""],["Q2497291","能源住宅",""],["Q864789","蒙特婁生物圈","加拿大魁北克省蒙特利尔博物馆"],["Q5186647","Critical Path",""],["Q7038284","Nine Chains to the Moon",""],["Q7096686","Operating Manual for Spaceship Earth",""],["Q7273507","R. Buckminster Fuller and Anne Hewlett Dome Home",""],["Q16608101","Spoletosfera",""]],"movements":[["Q845318","高技建筑"]]},
 "Q1035":{"idea":"种群中可遗传的差异会影响繁殖成功。在许多世代里，自然选择由此改变种群。","reading":[["《物种起源》","以人工选择、地理分布和生物结构等证据论证共同祖先与自然选择。"]]},

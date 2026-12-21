@@ -2,10 +2,10 @@
 import json
 import subprocess
 from pathlib import Path
-from centrality import betweenness
+from graph_metrics import betweenness
 
-data=Path(__file__).resolve().parents[1]/'data'
-refs,people,links=(part.splitlines()[1:] for part in (data/'calligraphy.txt').read_text(encoding='utf8').strip().split('\n\n'))
+data=Path(__file__).resolve().parents[1]/'data'/'calligraphy'
+refs,people,links=(part.splitlines()[1:] for part in (data/'calligraphy-source.txt').read_text(encoding='utf8').strip().split('\n\n'))
 sources={}
 for line in refs:
     key,desc=line.split(' ',1)
@@ -85,6 +85,6 @@ for key,n in nodes.items():
     n.update(bridge=scores[key],degree=len(adj[key]))
 payload=dict(archive=archive,nodes=list(nodes.values()),edges=edges,groups=groups,colors=colors,
              sources=sources)
-path=Path(__file__).resolve().parents[1]/'data/calligraphy.js'
-path.write_text('window.INK='+json.dumps(payload,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf8')
+path=data/'calligraphy-atlas.js'
+path.write_text('window.CALLIGRAPHY_ATLAS='+json.dumps(payload,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf8')
 print(len(nodes),len(edges),len(payload['sources']))

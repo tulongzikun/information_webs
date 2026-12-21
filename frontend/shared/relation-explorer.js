@@ -1,7 +1,7 @@
 "use strict";
-const ink=window.INK;
-const {nodes,edges,groups,colors}=ink||window.RAIL;
-if(ink){
+const calligraphy=window.CALLIGRAPHY_ATLAS;
+const {nodes,edges,groups,colors}=calligraphy||window.STAR_RAIL_ATLAS;
+if(calligraphy){
  for(const n of nodes){
   if(n.community==="作品")n.shape="square";
  }
@@ -11,13 +11,13 @@ const byId=new Map(nodes.map(n=>[n.id,n]));
 const enabled=new Set(Object.keys(colors));
 const dot=c=>`<i class="dot" style="background:${c}"></i>`;
 const mobile=matchMedia("(max-width:700px)");
-let selected=ink?"兰亭序":"开拓者", view="network", metric="bridge", search="", group="";
+let selected=calligraphy?"兰亭序":"开拓者", view="network", metric="bridge", search="", group="";
 const norm=s=>s.toLowerCase().replace(/[\s·.《》]/g,"");
-const archive=new Map((ink?.archive||[]).map(n=>[n.id,n]));
+const archive=new Map((calligraphy?.archive||[]).map(n=>[n.id,n]));
 const workMatches=(w,q)=>norm(w.title+w.name).includes(q);
 const lineageIds=new Set();
 const isLearning=([a,b,t])=>["师承","取法"].includes(t)&&!byId.get(a).shape&&!byId.get(b).shape;
-if(ink)for(const edge of edges){
+if(calligraphy)for(const edge of edges){
  if(isLearning(edge)){lineageIds.add(edge[0]);lineageIds.add(edge[1])}
  const [a,b,type,note]=edge;
  const work=[a,b].map(id=>byId.get(id)).find(n=>n.shape);
@@ -58,29 +58,29 @@ const graph=mountAtlas({
  color:n=>groups[n.community],relationColors:colors,
  nearLabel:n=>neighbors.has(n.id)||!!n.path||!!group&&inGroup(n),
  position:n=>view==="ego"?(positions.get(n.id)||[0,0]):lineage?[n.studyx??0,n.studyy??0]:[n.x,n.y],
- directed:!!ink, dashed:t=>["传称","评析"].includes(t),
- title:document.title,filename:ink?"calligraphy.png":"star-rail.png",
+ directed:!!calligraphy, dashed:t=>["传称","评析"].includes(t),
+ title:document.title,filename:calligraphy?"calligraphy.png":"star-rail.png",
  state:()=>({metric,selected,view,search})
 });
 function list(){
  $("search").parentElement.classList.toggle("searching",!!search);
  const sorted=[...nodes].sort((a,b)=>b[metric]-a[metric]);
  const shown=sorted.filter(n=>inGroup(n)&&matches(n));
- if(ink&&search)shown.sort((a,b)=>Number(norm(b.zh)===search)-Number(norm(a.zh)===search));
- const extra=ink&&!group&&!lineage?[...archive.values()].filter(matches):[];
+ if(calligraphy&&search)shown.sort((a,b)=>Number(norm(b.zh)===search)-Number(norm(a.zh)===search));
+ const extra=calligraphy&&!group&&!lineage?[...archive.values()].filter(matches):[];
  $("rankTitle").textContent=(search?"搜索结果":"节点索引")+" · "+(shown.length+(search?extra.length:0));
  $("ranking").innerHTML=shown.map(n=>`<button class="rankRow ${n.id===selected?'selected':''}" data-id="${n.id}"><span>${sorted.findIndex(x=>x[metric]===n[metric])+1}</span><span>${dot(groups[n.community])}${n.zh}</span><span class="value">${format(n)}</span></button>`).join("")+(!search&&extra.length?'<h3>仅有档案 · '+extra.length+'</h3>':'')+
  extra.map(n=>`<button class="rankRow" data-archive="${n.id}"><span>—</span><span>${dot(groups[n.community])}${n.zh}</span><span class="value">档案</span></button>`).join("")||'<p class="hint">没有匹配的节点</p>';
- if(ink&&search&&extra.length){
+ if(calligraphy&&search&&extra.length){
   const exact=[...$("ranking").querySelectorAll("[data-archive]")].find(b=>norm(b.dataset.archive)===search);
   if(exact)$("ranking").prepend(exact);
  }
 }
 function relation(e){
  const [a,b,type,note,ref]=e;
- const button=`<button class="relation" data-id="${other(e)}"><b style="color:${colors[type]}">${type}</b>${ink?(a===selected?"→ ":"← "):""}${other(e)}<small>${note}</small></button>`;
- if(!ink)return button;
- const [title,url]=ink.sources[ref];
+ const button=`<button class="relation" data-id="${other(e)}"><b style="color:${colors[type]}">${type}</b>${calligraphy?(a===selected?"→ ":"← "):""}${other(e)}<small>${note}</small></button>`;
+ if(!calligraphy)return button;
+ const [title,url]=calligraphy.sources[ref];
  const label=type==="传称"?"存疑":type==="评析"?"风格判断":ref.startsWith("sh")?"书史":ref==="wb"||ref==="wd"||ref==="wa"?"文献":ref==="40"?"史传":url.includes("npm.edu.tw")?"台北故宫":url.includes("shanghaimuseum")?"上海博物馆":url.includes("colbase")?"东京国立博物馆":"故宫资料";
  return button+`<a class="cite" target="_blank" rel="noopener" href="${url}">${label} · ${title} ↗</a>`;
 }
@@ -88,7 +88,7 @@ function worksPanel(n,query=""){
  if(!n.works?.length)return "";
  const entries=[...n.works].sort((a,b)=>Number(workMatches(b,query))-Number(workMatches(a,query)));
  return `<h3>关联作品 · ${entries.length}</h3>`+entries.map(w=>{
-  const [title,url]=ink.sources[w.ref];
+  const [title,url]=calligraphy.sources[w.ref];
   const hit=query&&workMatches(w,query);
   return `<details class="work" ${hit?"open":""}><summary>${w.title} <small>${w.kind}</small></summary>
    <p class="note">${w.name} · ${w.note}</p>${w.bio.startsWith("故宫博物院藏")?"":`<p class="note">${w.bio}</p>`}
@@ -104,21 +104,21 @@ let workQuery="";
 function profile(){
  const n=byId.get(selected), links=selectedLinks();
  const source=n.path?"星神":n.community==="背景人物与往事"||n.community==="二相乐园"?"特殊:搜索/"+n.zh:n.zh;
- $("details").innerHTML=`<h2>${ink?(n.shape?n.community:"人物")+"档案":n.path?"星神档案":"人物档案"}</h2>
+ $("details").innerHTML=`<h2>${calligraphy?(n.shape?n.community:"人物")+"档案":n.path?"星神档案":"人物档案"}</h2>
  <div class="person" style="border-color:${groups[n.community]}"><div class="selected-name">${n.zh}</div><p>${n.path?"「"+n.path+"」 · ":""}${n.name}</p></div>
  <span>${dot(groups[n.community])}${n.community}</span>
  <p class="note">${n.bio}</p>
  ${worksPanel(n,workQuery)}
- <div id="facts">介数 ${n.bridge.toFixed(3)}　·　全图直接关系 ${n.degree} 条${ink&&!n.shape?`<p>直接传承 ${n.pupils} 人　·　跨代取法 ${n.periods} 个时期</p>`:""}</div>
+ <div id="facts">介数 ${n.bridge.toFixed(3)}　·　全图直接关系 ${n.degree} 条${calligraphy&&!n.shape?`<p>直接传承 ${n.pupils} 人　·　跨代取法 ${n.periods} 个时期</p>`:""}</div>
  <div class="actions"><button id="focus">定位节点</button><button id="toggleView">${view==="ego"?"返回全图":"只看关系圈"}</button></div>
  <h3>当前关系 · ${links.length} 条</h3>
  ${links.map(relation).join("")||'<p class="hint">当前筛选下没有直接关系。</p>'}
- ${ink?"":`<div class="source-note"><a href="https://wiki.biligame.com/sr/${source.split("/").map(encodeURIComponent).join("/")}" target="_blank" rel="noopener">查阅${n.path?"星神":"角色"}资料 ↗</a></div>`}`;
+ ${calligraphy?"":`<div class="source-note"><a href="https://wiki.biligame.com/sr/${source.split("/").map(encodeURIComponent).join("/")}" target="_blank" rel="noopener">查阅${n.path?"星神":"角色"}资料 ↗</a></div>`}`;
  $("toggleView").onclick=()=>switchView(view==="ego"?"network":"ego");
  $("focus").onclick=()=>{graph.locate(n);if(mobile.matches)$("canvas").scrollIntoView({block:"center"})};
 }
 function refresh(){
- if(ink){
+ if(calligraphy){
   $("lineage").setAttribute("aria-pressed",lineage);
   $("lineage").textContent=lineage?"恢复全部人物与作品":"只看师承与取法";
  }
@@ -141,7 +141,7 @@ function choose(id,focus=false){
  if(focus&&view!=="ego")graph.locate(byId.get(id));else graph.render();
 }
 function switchView(v){view=v;graph.resetTransform();refresh()}
-if(ink)$("lineage").onclick=()=>{
+if(calligraphy)$("lineage").onclick=()=>{
  lineage=!lineage;
  group=search=$("search").value="";
  enabled.clear();
@@ -186,7 +186,7 @@ if(Object.hasOwn(groups,initial)){
  selected=nodes.find(inGroup).id;
 }
 const start=new URLSearchParams(location.search).get("node");
-if(ink&&start){
+if(calligraphy&&start){
  const owner=[...nodes,...archive.values()].find(n=>n.works?.some(w=>w.title===start));
  if(owner)workQuery=norm(start);
  const id=owner?.id||start;

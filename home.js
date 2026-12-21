@@ -38,8 +38,9 @@ for(const id of ["开拓者","景元","星期日","卡芙卡","布洛妮娅","�
 svg=document.getElementById("ink");
 const inkNodes=new Map(window.INK.nodes.map(n=>[n.id,n]));
 const works=window.INK.nodes.filter(n=>n.community==="作品").length;
-document.getElementById("works").textContent=works;
-document.getElementById("writers").textContent=inkNodes.size-works;
+const peopleIndex=[...inkNodes.values(),...window.INK.archive];
+document.getElementById("works").textContent=works+peopleIndex.reduce((sum,n)=>sum+(n.works?.length||0),0);
+document.getElementById("writers").textContent=peopleIndex.length-works;
 for(const [a,b,t] of window.INK.edges){
  const u=inkNodes.get(a),v=inkNodes.get(b);
  draw("line",{x1:u.x,y1:u.y,x2:v.x,y2:v.y,stroke:window.INK.colors[t],"stroke-width":3,opacity:.52});

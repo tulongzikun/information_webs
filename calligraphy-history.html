@@ -22,6 +22,12 @@ button,select,.glass,#types button{background:#2c2d29;border-color:#524f45}
 #lineage{width:100%;font-size:13px;margin-bottom:10px;color:var(--accent)}
 #lineage[aria-pressed=true]{background:#50372d;border-color:var(--accent)}
 #groups [data-group="作品"] i{border-radius:0}
+.work{padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.work small{color:var(--muted);float:right}
+#archiveDialog{background:var(--panel);color:var(--text);width:min(420px,95vw);border:1px solid var(--border);border-radius:12px;padding:22px}
+#archiveDialog::backdrop{background:#0009}
+#archiveDialog form{float:right}
+.left.searching #options{display:none}
 </style></head>
 <body>
 <header><div class="pageIntro">
@@ -44,11 +50,12 @@ button,select,.glass,#types button{background:#2c2d29;border-color:#524f45}
 <div class="tooltip" id="tooltip"></div></section>
 <aside id="details" class="right"></aside>
 </main>
+<dialog id="archiveDialog"><form method="dialog"><button>关闭</button></form><div id="archiveBody"></div></dialog>
 <dialog id="sources"><button id="close">关闭</button><h2>资料与范围</h2>
-<p>选读汉魏至清代的书法传播片段。点击节点看每条关系的说明和出处。圆点表示人物，方印表示作品。摹本、拓本和题跋仅在关系中说明。人物颜色按时代区分。</p>
+<p>仅与一人相关的作品列在人物档案内。没有其他关系的人物可通过搜索或索引末尾查阅。点击节点看每条关系的说明和出处。圆点表示人物，方印表示作品。摹本、拓本和题跋仅在关系中说明。人物颜色按时代区分。</p>
 <p>选中节点后，箭头由老师指向学生、范本指向学习者、参与者指向作品。题藏涵盖题跋和鉴藏，具体方向见档案。创作包含撰文、书写、集字与刻石。</p>
 <p>师承含当面请益，取法可跨越时代。虚线为传称或风格评析，可单独关闭。「存疑」针对具体归属。馆藏说明和史传是不同性质的材料，均可点击核查。</p>
-<p>介数按全部关系组成的无向图计算，包含争议边和题藏，不随筛选变化。直接传承数只统计人物之间的师承和取法出边。这些指标均受选例影响，不能据此评价艺术成就。</p>
+<p>介数按图中保留的关系组成的无向图计算，包含争议边和题藏，不随筛选变化。直接传承数只统计人物之间的师承和取法出边。这些指标均受选例影响，不能据此评价艺术成就。</p>
 </dialog>
-<script src="data/calligraphy.js?v=5"></script><script src="atlas-view.js?v=5"></script><script src="rail.js?v=5"></script>
+<script src="data/calligraphy.js?v=6"></script><script src="atlas-view.js?v=6"></script><script src="rail.js?v=6"></script>
 </body></html>

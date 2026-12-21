@@ -30,7 +30,29 @@ for line in links:
     adj[a].add(b)
     adj[b].add(a)
     edges.append([a,b,t,note,ref])
-# Keep disconnected works with their creators and pack the components.
+# Retain single-person works as sourced catalogue entries, including
+# works studied by (rather than authored by) their only linked person.
+catalogue=[]
+for a,b,t,note,ref in edges:
+    if (nodes[a]['community']=='作品') != (nodes[b]['community']=='作品'):
+        work,person=(a,b) if nodes[a]['community']=='作品' else (b,a)
+        if len(adj[work])==1:
+            item=nodes[work]
+            nodes[person].setdefault('works',[]).append(
+                dict(title=work,name=item['name'],bio=item['bio'],kind=t,note=note,ref=ref))
+            adj[person].remove(work)
+            adj[work].clear()
+            continue
+    catalogue.append([a,b,t,note,ref])
+edges=catalogue
+archive=[]
+for key in list(nodes):
+    if not adj[key]:
+        n=nodes.pop(key)
+        del adj[key]
+        if n['community']!='作品':
+            archive.append(n)
+
 def layout(keys, pairs, prefix=''):
     ids={key:i for i,key in enumerate(keys)}
     dot=['strict graph {','node [shape=point,width=.18];']
@@ -61,8 +83,8 @@ for key,n in nodes.items():
     periods.discard(n['name'].split('·')[0])
     n.update(pupils=len(learners),periods=len(periods))
     n.update(bridge=scores[key],degree=len(adj[key]))
-payload=dict(nodes=list(nodes.values()),edges=edges,groups=groups,colors=colors,
-             sources={e[4]:sources[e[4]] for e in edges})
+payload=dict(archive=archive,nodes=list(nodes.values()),edges=edges,groups=groups,colors=colors,
+             sources=sources)
 path=Path(__file__).resolve().parents[1]/'data/calligraphy.js'
 path.write_text('window.INK='+json.dumps(payload,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf8')
 print(len(nodes),len(edges),len(payload['sources']))

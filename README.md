@@ -14,7 +14,7 @@
 
 ## 中国书法传承图谱
 
-收录 141 位人物、268 件作品、403 条关系，逐条附资料入口。可直接查看[兰亭序](https://tulongzikun.github.io/information_webs/calligraphy-history.html?node=兰亭序)与[多宝塔碑](https://tulongzikun.github.io/information_webs/calligraphy-history.html?node=多宝塔碑)。圆点表示人物，方形表示作品。摹本、拓本和题跋记在关系说明里，点击「只看师承与取法」可隐藏作品和其他类型的关系。传称和评析以虚线标记。介数按全部无向关系计算，直接传承只计人物间的师承和取法出边。部分人物仅有作品著录，未找到取法证据，排名仅供探索。
+收录 141 位人物和 268 件作品。图上保留 77 位人物、19 件作品与 154 条关系。249 件只关联一人的作品移入对应档案，64 位没有其他关系的人物仅供检索查阅。可直接查看[兰亭序](https://tulongzikun.github.io/information_webs/calligraphy-history.html?node=兰亭序)与[多宝塔碑](https://tulongzikun.github.io/information_webs/calligraphy-history.html?node=多宝塔碑)。圆点表示人物，方形表示作品。摹本、拓本和题跋记在关系说明里，点击「只看师承与取法」可隐藏作品和其他类型的关系。传称和评析以虚线标记。介数按图上保留的无向关系计算，直接传承只计人物间的师承和取法出边。部分人物仅有作品著录，未找到取法证据，排名仅供探索。
 
 跨代取法按直接师承或取法者的不同年代标签统计，排除与本人相同的时期。
 

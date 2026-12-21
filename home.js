@@ -34,3 +34,19 @@ for(const id of ["开拓者","景元","星期日","卡芙卡","布洛妮娅","�
  const n=cast.get(id);
  draw("text",{x:n.x,y:n.y-27,"text-anchor":"middle",fill:"#f6eddc","font-size":30,stroke:"#152139","stroke-width":7,"paint-order":"stroke"},id);
 }
+
+svg=document.getElementById("ink");
+const inkNodes=new Map(window.INK.nodes.map(n=>[n.id,n]));
+for(const [a,b,t] of window.INK.edges){
+ const u=inkNodes.get(a),v=inkNodes.get(b);
+ draw("line",{x1:u.x,y1:u.y,x2:v.x,y2:v.y,stroke:window.INK.colors[t],"stroke-width":3,opacity:.52});
+}
+for(const n of inkNodes.values()){
+ const fill=window.INK.groups[n.community],r=9+24*Math.sqrt(n.bridge);
+ if(["作品","版本"].includes(n.community))draw("rect",{x:n.x-r,y:n.y-r,width:r*2,height:r*2,fill,transform:"rotate("+(n.community==="版本"?45:0)+" "+n.x+" "+n.y+")"});
+ else draw("circle",{cx:n.x,cy:n.y,r,fill});
+}
+for(const id of ["王羲之","兰亭序","赵孟頫","颜真卿","集王圣教序","米芾","柳公权"]){
+ const n=inkNodes.get(id);
+ draw("text",{x:n.x,y:n.y-34,"text-anchor":"middle",fill:"#fae4ca","font-size":39,stroke:"#281e18","stroke-width":8,"paint-order":"stroke"},id);
+}

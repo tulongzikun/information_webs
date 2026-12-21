@@ -39,10 +39,10 @@ function drawLink(a,b,t,pos,highlight,reciprocal){
  ctx.globalAlpha=highlight?.95:dim?.035:view==="ego"?.4:relationColors?.33:.12;
  ctx.strokeStyle=stroke;
  ctx.lineWidth=highlight?(relationColors && W<500?1.2:1.8):.75;
- ctx.setLineDash(relationColors||t==="i"?[]:[4,4]);
+ ctx.setLineDash(options.dashed?.(t)?[5,4]:relationColors||t==="i"?[]:[4,4]);
  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
  ctx.setLineDash([]);
- if(relationColors||!highlight||t!=="i")return;
+ if(!highlight||(!options.directed&&(relationColors||t!=="i")))return;
  const padding=radius(nb)*Math.min(zoom,1.7)+(b===selected?7:2);
  const length=Math.min(7,Math.hypot(u-x,v-y)-padding-radius(na)*Math.min(zoom,1.7));
  if(length<3)return;
@@ -80,7 +80,10 @@ for(const [a,b,t] of highlighted){
 const accent=id=>relationColors?highlights.get(id):incomingIds.has(id)?incomingColor:outgoingIds.has(id)?outgoingColor:"#d4e9cb";
 ctx.globalAlpha=1;drawn=[];let ns=nodes.filter(show).sort((a,b)=>(a[metric]??-1)-(b[metric]??-1));if(ss&&show(ss)){ns=ns.filter(n=>n.id!==selected);ns.push(ss)}
 for(const n of ns){const [x,y]=pos.get(n.id);let r=radius(n)*Math.min(zoom,1.7);const focus=n.id===selected,near=neighborhood.has(n.id),match=matches(n);if(x<-50||y<-50||x>W+50||y>H+50)continue;drawn.push({n,x,y,r:Math.max(7,r)});ctx.globalAlpha=focus||near?1:!match?.14:.8;ctx.fillStyle=color(n);ctx.beginPath();
- if(relationColors && n.path){
+ if(n.shape==="square"){ctx.rect(x-r,y-r,2*r,2*r)}
+ else if(n.shape==="diamond"){
+  ctx.moveTo(x,y-r*1.25);ctx.lineTo(x+r*1.25,y);ctx.lineTo(x,y+r*1.25);ctx.lineTo(x-r*1.25,y);ctx.closePath();
+ }else if(relationColors && n.path){
   for(let i=0;i<8;i++){
    const angle=i*Math.PI/4, length=i%2?r*.38:r;
    ctx.lineTo(x+length*Math.cos(angle),y+length*Math.sin(angle));

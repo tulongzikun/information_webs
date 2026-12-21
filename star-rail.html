@@ -5,54 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>崩坏：星穹铁道 · 人物关系图</title>
 <link rel="stylesheet" href="atlas.css?v=nav1">
-<style>
-:root{--bg:#101522;--panel:#151d2b;--border:#2c394e;--accent:#f4d290;--muted:#a6b5ca;--text:#eef2fc}
-header{background:#121925}
-h1{font-size:clamp(17px,1.8vw,24px)}
-button,select,input,.glass,.legend,.metric,.dialog{background:#1c273a;border-color:#33435e}
-a{color:var(--accent)}
-.graph{background:radial-gradient(ellipse at 50% 45%,#222e47,#0b101e 80%)}
-canvas{background-image:radial-gradient(#c6dbff50 .7px,transparent 1px),radial-gradient(#fbeed939 .7px,transparent 1px);background-size:61px 83px,107px 79px;background-position:7px 15px,29px -5px}
-.glass button.active,.rankRow.selected{background:#394661;color:#ffdb97}
-.legend{background:#101726e8;justify-content:center;gap:12px}
-.legend button,.types button{pointer-events:auto;padding:4px;border:0;font-size:12px;background:none}
-.legend button[aria-pressed=false],.types button[aria-pressed=false]{opacity:.5;text-decoration:line-through}
-.types{display:flex;flex-wrap:wrap;gap:6px}
-.dot{border-radius:50%}
-.rankRow,.relation{border-color:var(--border)}
-.rankRow:hover,.relation:hover,.choice:hover,.choice[aria-pressed=true]{background:#26354e}
-.choice{display:flex;align-items:center;width:100%;padding:6px;font-size:13px;background:none;border:0;text-align:left}
-.choice small{margin-left:auto;color:var(--muted)}
-.relation{display:block;padding:11px 3px}
-.relation b{float:right;font-size:12px}
-.relation small{display:block;text-align:left;font-size:12px;line-height:1.65;margin-top:5px;color:#b4bfd1}
-.note{font-size:13px;line-height:1.8;color:#ccd7e8}
-.person{border-left:3px solid;padding-left:12px;margin:16px 0}
-.person p{margin:4px 0;color:#afbed5;font-size:13px}
-#facts{font-size:12px;color:var(--muted);margin:10px 0}
-#sources{max-width:min(500px,95vw);background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:24px;line-height:1.8}
-#sources::backdrop{background:#050915aa}
-#sources button{float:right}
-#sources a{display:block}
-#types button{border:1px solid #41516a;border-radius:15px;padding:5px 8px}
-#search{background:#111928}
-#groups{margin-top:8px}
-#groups [data-group="星神"] i{clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%);border-radius:0;width:12px;height:12px}
-#key{justify-content:center;gap:3px}
-#key button{white-space:nowrap}
-#groups{display:flex;flex-direction:column}
-#groups :is([data-group=""],[data-group="星神"],[data-group="二相乐园"],[data-group="背景人物与往事"]){order:-1}
-
-@media(max-width:1050px){.graphbar{flex-wrap:wrap;gap:3px}.glass button{padding:5px;font-size:12px}.legend{gap:4px}}
-@media(max-width:700px){.graph{height:60dvh}.head-meta{justify-content:start}.layout .left{grid-row:2;max-height:none}.layout .right{grid-row:3;max-height:none}#options:not([open]){margin-top:8px}#ranking{max-height:200px;overflow:auto}.legend button{font-size:11px;padding:2px}.legend .types{gap:3px;justify-content:center}header{height:auto}.layout .left h2{display:none}}
-@media(max-width:700px){
-.left:has(#options:not([open])):not(.searching) :is(#rankTitle,#ranking){display:none}
-.layout .left{padding-bottom:8px}
-.graph{height:54dvh;min-height:355px}
-.layout .right{padding-top:12px}
-.person{margin:8px 0}
-}
-</style></head>
+<link rel="stylesheet" href="relations.css"></head>
 <body>
 <header><div class="pageIntro">
 <nav aria-label="主导航"><a class="backHome" href="./index.html"><span aria-hidden="true">←</span> 返回首页</a></nav>
@@ -89,5 +42,5 @@ canvas{background-image:radial-gradient(#c6dbff50 .7px,transparent 1px),radial-g
 <a href="https://wiki.biligame.com/sr/来古士" target="_blank" rel="noopener">BWIKI · 来古士 ↗</a>
 <a href="https://zh.wikipedia.org/wiki/崩坏：星穹铁道角色列表" target="_blank" rel="noopener">角色列表与分组参考 ↗</a>
 </dialog>
-<script src="data/rail.js?v=3"></script><script src="atlas-view.js?v=3"></script><script src="rail.js?v=3"></script>
+<script src="data/rail.js?v=3"></script><script src="atlas-view.js?v=3"></script><script src="rail.js?v=4"></script>
 </body></html>

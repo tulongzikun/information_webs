@@ -4,12 +4,21 @@
 
 - [哲学史网络图谱](https://tulongzikun.github.io/information_webs/philosophy-history.html)
 - [崩坏：星穹铁道 · 人物关系图](https://tulongzikun.github.io/information_webs/star-rail.html)（含剧情剧透）
+- [中国书法传承图谱](https://tulongzikun.github.io/information_webs/calligraphy-history.html)
 
 本地预览时，可打开 `index.html` 或在仓库根目录运行 `python3 -m http.server 8000`。离线打开时保留 data 目录、atlas.css、atlas-view.js 和各页面对应的脚本。
 
 ## 共用组件
 
-两张图使用 atlas.css 和 atlas-view.js。mountAtlas 接收当前视图状态、节点和连线、筛选与选中回调，共用画布缩放、拖动、标签避让、悬停提示、局部视图和 PNG 导出。graph.js 与 rail.js 分别实现各自的筛选和人物档案。
+三张图使用 atlas.css 和 atlas-view.js。mountAtlas 接收当前视图状态、节点和连线、筛选与选中回调，共用画布缩放、拖动、标签避让、悬停提示、局部视图和 PNG 导出。graph.js 与 rail.js 分别实现各自的筛选和人物档案。
+
+## 中国书法传承图谱
+
+首批选例包含 60 个节点、74 条关系，逐条附资料入口。可直接查看[兰亭序](https://tulongzikun.github.io/information_webs/calligraphy-history.html?node=兰亭序)与[多宝塔碑](https://tulongzikun.github.io/information_webs/calligraphy-history.html?node=多宝塔碑)。圆点表示人物，方形表示作品，菱形表示版本。传称和评析以虚线标记。介数按全部无向关系计算，直接传承只计师承和取法出边。样本偏重二王和唐代碑帖，排名仅供探索。
+
+跨代取法按直接师承或取法者的不同年代标签统计，排除与本人相同的时期。
+
+编辑 data/calligraphy.txt 内的节点、关系和来源表，运行 `python3 tools/build_calligraphy.py` 生成 data/calligraphy.js。页面与星穹铁道共用 relations.css 和 rail.js。
 
 ## 星穹铁道人物关系图
 

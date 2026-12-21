@@ -19,20 +19,23 @@ button,select,.glass,#types button{background:#2c2d29;border-color:#524f45}
 .relation{border:0;background:transparent}
 #routes{display:flex;gap:5px;margin:9px 0}
 #routes button{font-size:12px;padding:6px;color:var(--accent);flex:1}
+#lineage{width:100%;font-size:13px;margin-bottom:10px;color:var(--accent)}
+#lineage[aria-pressed=true]{background:#50372d;border-color:var(--accent)}
+#groups [data-group="作品"] i{border-radius:0}
 </style></head>
 <body>
 <header><div class="pageIntro">
 <nav aria-label="主导航"><a class="backHome" href="./index.html"><span aria-hidden="true">←</span> 返回首页</a></nav>
-<div><h1>中国书法传承图谱</h1><p>汉魏至清 · 书家、作品与版本</p></div></div>
+<div><h1>中国书法传承图谱</h1><p>汉魏至清 · 人物与作品</p></div></div>
 <div class="head-meta"><div class="stat"><strong id="nodeCount"></strong><span>节点</span></div><div class="stat"><strong id="edgeCount"></strong><span>关系</span></div><button id="about">资料与范围</button></div></header>
 <main class="layout">
 <aside class="left"><h2>探索书迹</h2>
-<input id="search" type="search" aria-label="搜索书家或作品" placeholder="搜索书家、作品、别名或朝代" autocomplete="off">
-<nav id="routes"><button data-id="兰亭序">兰亭序</button><button data-id="集王圣教序">集王圣教序</button><button data-id="多宝塔碑">多宝塔碑</button></nav><details id="options" open><summary>筛选与图例</summary>
+<input id="search" type="search" aria-label="搜索书家或作品" placeholder="搜索人物、作品或版本名" autocomplete="off">
+<nav id="routes"><button data-id="兰亭序">兰亭序</button><button data-id="集王圣教序">集王圣教序</button><button data-id="多宝塔碑">多宝塔碑</button></nav><button id="lineage" aria-pressed="false">只看师承与取法</button><details id="options" open><summary>筛选与图例</summary>
 <h3>节点大小</h3><select id="metric" aria-label="节点大小"><option value="bridge">介数中心性（默认）</option><option value="degree">直接关系数</option><option value="pupils">直接传承数</option><option value="periods">跨代取法时期数</option></select>
 <p class="hint" id="metricHint"></p>
 <h3>连线 · 关系类型</h3><div id="types" class="types"></div>
-<h3>● 人物　■ 作品　◆ 版本</h3><p class="hint">选择分组可同时查看与外组的直接关系。</p><div id="groups"></div></details>
+<h3>● 人物　■ 作品</h3><p class="hint">选择分组可同时查看与外组的直接关系。</p><div id="groups"></div></details>
 <h3 id="rankTitle"></h3><div id="ranking"></div></aside>
 <section class="graph"><canvas id="canvas" aria-label="书法传承图，可拖动、缩放或点击书家或作品"></canvas>
 <div class="graphbar"><div class="glass"><button class="active" id="network">全图</button><button id="ego">关系圈</button></div>
@@ -42,10 +45,10 @@ button,select,.glass,#types button{background:#2c2d29;border-color:#524f45}
 <aside id="details" class="right"></aside>
 </main>
 <dialog id="sources"><button id="close">关闭</button><h2>资料与范围</h2>
-<p>选读汉魏至清代的书法传播片段。点击节点看每条关系的说明和出处。圆点表示人物，方印表示作品，菱形表示版本。人物颜色按时代区分。</p>
-<p>选中节点后，箭头由老师指向学生、范本指向学习者、参与者指向作品、早期作品指向后来的版本。题藏涵盖题跋和鉴藏，具体方向见档案。创作包含撰文、书写、集字与刻石。</p>
+<p>选读汉魏至清代的书法传播片段。点击节点看每条关系的说明和出处。圆点表示人物，方印表示作品。摹本、拓本和题跋仅在关系中说明。人物颜色按时代区分。</p>
+<p>选中节点后，箭头由老师指向学生、范本指向学习者、参与者指向作品。题藏涵盖题跋和鉴藏，具体方向见档案。创作包含撰文、书写、集字与刻石。</p>
 <p>师承含当面请益，取法可跨越时代。虚线为传称或风格评析，可单独关闭。「存疑」针对具体归属。馆藏说明和史传是不同性质的材料，均可点击核查。</p>
-<p>介数按全部关系组成的无向图计算，包含争议边和题藏，不随筛选变化。直接传承数只统计师承和取法两类出边。这些指标均受选例影响，不能据此评价艺术成就。</p>
+<p>介数按全部关系组成的无向图计算，包含争议边和题藏，不随筛选变化。直接传承数只统计人物之间的师承和取法出边。这些指标均受选例影响，不能据此评价艺术成就。</p>
 </dialog>
-<script src="data/calligraphy.js"></script><script src="atlas-view.js?v=4"></script><script src="rail.js?v=4"></script>
+<script src="data/calligraphy.js?v=5"></script><script src="atlas-view.js?v=5"></script><script src="rail.js?v=5"></script>
 </body></html>

@@ -81,9 +81,7 @@ const accent=id=>relationColors?highlights.get(id):incomingIds.has(id)?incomingC
 ctx.globalAlpha=1;drawn=[];let ns=nodes.filter(show).sort((a,b)=>(a[metric]??-1)-(b[metric]??-1));if(ss&&show(ss)){ns=ns.filter(n=>n.id!==selected);ns.push(ss)}
 for(const n of ns){const [x,y]=pos.get(n.id);let r=radius(n)*Math.min(zoom,1.7);const focus=n.id===selected,near=neighborhood.has(n.id),match=matches(n);if(x<-50||y<-50||x>W+50||y>H+50)continue;drawn.push({n,x,y,r:Math.max(7,r)});ctx.globalAlpha=focus||near?1:!match?.14:.8;ctx.fillStyle=color(n);ctx.beginPath();
  if(n.shape==="square"){ctx.rect(x-r,y-r,2*r,2*r)}
- else if(n.shape==="diamond"){
-  ctx.moveTo(x,y-r*1.25);ctx.lineTo(x+r*1.25,y);ctx.lineTo(x,y+r*1.25);ctx.lineTo(x-r*1.25,y);ctx.closePath();
- }else if(relationColors && n.path){
+ else if(relationColors && n.path){
   for(let i=0;i<8;i++){
    const angle=i*Math.PI/4, length=i%2?r*.38:r;
    ctx.lineTo(x+length*Math.cos(angle),y+length*Math.sin(angle));

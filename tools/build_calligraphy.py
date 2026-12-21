@@ -1,5 +1,6 @@
-"""Build the curated calligraphy graph. Coordinates are editorial."""
+"""Build the curated calligraphy graph. Layout requires Graphviz."""
 import json
+import subprocess
 from pathlib import Path
 from centrality import betweenness
 
@@ -9,7 +10,7 @@ sources={}
 for line in refs:
     key,desc=line.split(' ',1)
     sources[key]=desc.rsplit(' ',1)
-groups = dict(汉魏两晋='#edbb75',隋唐五代='#7fcfc4',宋元='#abbdf8',明清='#e9a3ac',作品='#f08060',版本='#c4acde')
+groups = dict(汉魏两晋='#edbb75',南北朝='#cab4ee',隋唐五代='#7fcfc4',宋元='#abbdf8',明清='#e9a3ac',作品='#f08060')
 colors = dict(师承='#7be0bd',取法='#efc36c',创作='#fa8974',临摹='#93c1ff',传拓='#c6a8fa',题藏='#c9d69b',传称='#ed94cc',评析='#6cd1e6')
 nodes = {}
 edges = []
@@ -18,9 +19,9 @@ for line in people:
     if line.startswith('@'):
         group=line[1:]
         continue
-    key,x,y,name,bio=line.split(' ',4)
+    key,name,bio=line.split(' ',2)
     assert key not in nodes
-    nodes[key]=dict(id=key,zh=key,x=int(x),y=int(y),name=name,bio=bio,community=group)
+    nodes[key]=dict(id=key,zh=key,name=name,bio=bio,community=group)
     adj[key]=set()
 
 for line in links:
@@ -29,10 +30,33 @@ for line in links:
     adj[a].add(b)
     adj[b].add(a)
     edges.append([a,b,t,note,ref])
+# Keep disconnected works with their creators and pack the components.
+def layout(keys, pairs, prefix=''):
+    ids={key:i for i,key in enumerate(keys)}
+    dot=['strict graph {','node [shape=point,width=.18];']
+    dot.extend(f'{i};' for i in ids.values())
+    dot.extend(f'{ids[a]} -- {ids[b]};' for a,b,*_ in pairs)
+    result=subprocess.run(['sfdp','-Gstart=42','-Goverlap=prism','-Gpack=12','-Tplain'],
+        input='\n'.join(dot+['}']),capture_output=True,check=True,text=True)
+    ordered=[nodes[k] for k in keys]
+    for line in result.stdout.splitlines():
+        fields=line.split()
+        if fields[0]=='graph':
+            width,height=map(float,fields[2:4])
+        if fields[0]=='node':
+            x,y=map(float,fields[2:4])
+            node=ordered[int(fields[1])]
+            node[prefix+'x']=round((x/width-.5)*848,2)
+            node[prefix+'y']=round((y/height-.5)*812,2)
+
+layout(nodes,edges)
+learning=[(a,b) for a,b,t,*_ in edges if t in ('师承','取法')
+          and all(nodes[k]['community']!='作品' for k in (a,b))]
+layout(sorted({key for pair in learning for key in pair}),learning,'study')
 scores=betweenness(adj)
 for key,n in nodes.items():
     assert adj[key],key
-    learners=[b for a,b,t,*_ in edges if a==key and t in ('师承','取法')]
+    learners=[b for a,b in learning if a==key]
     periods={nodes[b]['name'].split('·')[0] for b in learners}
     periods.discard(n['name'].split('·')[0])
     n.update(pupils=len(learners),periods=len(periods))

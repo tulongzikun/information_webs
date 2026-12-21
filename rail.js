@@ -3,7 +3,7 @@ const ink=window.INK;
 const {nodes,edges,groups,colors}=ink||window.RAIL;
 if(ink){
  for(const n of nodes){
-  n.shape=({作品:"square",版本:"diamond"})[n.community];
+  if(n.community==="作品")n.shape="square";
  }
 }
 const $=id=>document.getElementById(id);
@@ -12,13 +12,25 @@ const enabled=new Set(Object.keys(colors));
 const dot=c=>`<i class="dot" style="background:${c}"></i>`;
 const mobile=matchMedia("(max-width:700px)");
 let selected=ink?"兰亭序":"开拓者", view="network", metric="bridge", search="", group="";
-const norm=s=>s.toLowerCase().replace(/[\s·.]/g,"");
-const matches=n=>!search||norm(n.zh+n.name+(n.path||"")+n.community).includes(search);
-const inGroup=n=>!group||n.community===group;
+const norm=s=>s.toLowerCase().replace(/[\s·.《》]/g,"");
+const lineageIds=new Set();
+const isLearning=([a,b,t])=>["师承","取法"].includes(t)&&!byId.get(a).shape&&!byId.get(b).shape;
+if(ink)for(const edge of edges){
+ if(isLearning(edge)){lineageIds.add(edge[0]);lineageIds.add(edge[1])}
+ const [a,b,type,note]=edge;
+ const work=[a,b].map(id=>byId.get(id)).find(n=>n.shape);
+ if(work){
+  work.terms=(work.terms||"")+" "+(note.match(/神龙本|虞摹本|褚摹本|独孤本|定武本|唐摹本/g)||[]).join(" ");
+  if(type==="创作")work.terms+=" "+a;
+ }
+}
+let lineage=false;
+const matches=n=>!search||norm(n.zh+n.name+(n.path||"")+n.community+(n.terms||"")).includes(search);
+const inGroup=n=>lineage?lineageIds.has(n.id):!group||n.community===group;
 const touchesGroup=([a,b])=>inGroup(byId.get(a))||inGroup(byId.get(b));
 let context=new Set();
 const activeNode=n=>inGroup(n)||context.has(n.id);
-const relevant=()=>edges.filter(e=>enabled.has(e[2])&&touchesGroup(e));
+const relevant=()=>edges.filter(e=>enabled.has(e[2])&&(lineage?isLearning(e):touchesGroup(e)));
 const format=n=>metric==="bridge"?n.bridge.toFixed(3):String(n[metric]);
 const metricName=()=>$("metric").selectedOptions[0].textContent;
 const selectedLinks=()=>relevant().filter(([a,b])=>(a===selected||b===selected)&&activeNode(byId.get(a))&&activeNode(byId.get(b)));
@@ -43,7 +55,7 @@ const graph=mountAtlas({
  nodes,activeNode,relevant,matches,choose,caption:g=>g,format,metricName,
  color:n=>groups[n.community],relationColors:colors,
  nearLabel:n=>neighbors.has(n.id)||!!n.path||!!group&&inGroup(n),
- position:n=>view==="ego"?(positions.get(n.id)||[0,0]):[n.x,n.y],
+ position:n=>view==="ego"?(positions.get(n.id)||[0,0]):lineage?[n.studyx??0,n.studyy??0]:[n.x,n.y],
  directed:!!ink, dashed:t=>["传称","评析"].includes(t),
  title:document.title,filename:ink?"calligraphy.png":"star-rail.png",
  state:()=>({metric,selected,view,search})
@@ -52,6 +64,7 @@ function list(){
  $("search").parentElement.classList.toggle("searching",!!search);
  const sorted=[...nodes].sort((a,b)=>b[metric]-a[metric]);
  const shown=sorted.filter(n=>inGroup(n)&&matches(n));
+ if(ink&&search)shown.sort((a,b)=>Number(norm(b.zh)===search)-Number(norm(a.zh)===search));
  $("rankTitle").textContent=(search?"搜索结果":"节点索引")+" · "+shown.length;
  $("ranking").innerHTML=shown.map(n=>`<button class="rankRow ${n.id===selected?'selected':''}" data-id="${n.id}"><span>${sorted.findIndex(x=>x[metric]===n[metric])+1}</span><span>${dot(groups[n.community])}${n.zh}</span><span class="value">${format(n)}</span></button>`).join("")||'<p class="hint">没有匹配的节点</p>';
 }
@@ -60,7 +73,7 @@ function relation(e){
  const button=`<button class="relation" data-id="${other(e)}"><b style="color:${colors[type]}">${type}</b>${ink?(a===selected?"→ ":"← "):""}${other(e)}<small>${note}</small></button>`;
  if(!ink)return button;
  const [title,url]=ink.sources[ref];
- const label=type==="传称"?"存疑":type==="评析"?"风格判断":ref==="40"?"史传":"故宫资料";
+ const label=type==="传称"?"存疑":type==="评析"?"风格判断":ref==="40"?"史传":url.includes("npm.edu.tw")?"台北故宫":url.includes("shanghaimuseum")?"上海博物馆":url.includes("colbase")?"东京国立博物馆":"故宫资料";
  return button+`<a class="cite" target="_blank" rel="noopener" href="${url}">${label} · ${title} ↗</a>`;
 }
 function profile(){
@@ -79,11 +92,15 @@ function profile(){
  $("focus").onclick=()=>{graph.locate(n);if(mobile.matches)$("canvas").scrollIntoView({block:"center"})};
 }
 function refresh(){
+ if(ink){
+  $("lineage").setAttribute("aria-pressed",lineage);
+  $("lineage").textContent=lineage?"恢复全部人物与作品":"只看师承与取法";
+ }
  context=new Set(group?relevant().flatMap(([a,b])=>[a,b]):[]);
  arrange();list();profile();
  $("metricHint").textContent=metric==="periods"?"按直接学习者所处的不同年代标签计数，同一标签只计一次，剔除本人所在时期。":metric==="pupils"?"统计由该人物发出的师承与取法关系。":metric==="bridge"?"越多最短路径经过该节点，节点越大。按全图计算。":"按全图中直接相连的节点数排列。";
  for(const b of document.querySelectorAll("[data-type]"))b.setAttribute("aria-pressed",enabled.has(b.dataset.type));
- for(const b of document.querySelectorAll("[data-group]"))b.setAttribute("aria-pressed",group===b.dataset.group);
+ for(const b of document.querySelectorAll("[data-group]"))b.setAttribute("aria-pressed",!lineage&&group===b.dataset.group);
  for(const v of ["network","ego"])$(v).classList.toggle("active",view===v);
  graph.render();
 }
@@ -97,20 +114,33 @@ function choose(id,focus=false){
  if(focus&&view!=="ego")graph.locate(byId.get(id));else graph.render();
 }
 function switchView(v){view=v;graph.resetTransform();refresh()}
-$("network").onclick=()=>{group=search=$("search").value="";Object.keys(colors).forEach(t=>enabled.add(t));switchView("network")};
+if(ink)$("lineage").onclick=()=>{
+ lineage=!lineage;
+ group=search=$("search").value="";
+ enabled.clear();
+ for(const t of lineage?["师承","取法"]:Object.keys(colors))enabled.add(t);
+ if(!inGroup(byId.get(selected)))selected="王羲之";
+ $("details").scrollTop=0;
+ switchView("network");
+};
+$("network").onclick=()=>{lineage=false;group=search=$("search").value="";Object.keys(colors).forEach(t=>enabled.add(t));switchView("network")};
 $("ego").onclick=()=>switchView("ego");
 $("metric").value=metric;
 $("metric").onchange=e=>{metric=e.target.value;refresh()};
 $("options").open=!mobile.matches;
-$("search").oninput=e=>{search=norm(e.target.value);if(search){group="";view="network";graph.resetTransform();if(mobile.matches)$("options").open=false}refresh()};
+$("search").oninput=e=>{search=norm(e.target.value);if(search){if(lineage){lineage=false;Object.keys(colors).forEach(t=>enabled.add(t))}group="";view="network";graph.resetTransform();if(mobile.matches)$("options").open=false}refresh()};
 $("search").onkeydown=e=>{if(e.key==="Enter")$("ranking").querySelector("button")?.click()};
 $("key").innerHTML=$("types").innerHTML=Object.keys(colors).map(t=>`<button data-type="${t}" title="切换${t}连线">${dot(colors[t])}${t}</button>`).join("");
 $("groups").innerHTML=["",...Object.keys(groups)].map(g=>`<button class="choice" data-group="${g}">${dot(groups[g]||"#fff")}${g||"全部节点"}<small>${nodes.filter(n=>!g||n.community===g).length}</small></button>`).join("");
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  const {id,type,group:g}=b.dataset;
+ if(lineage&&(id&&!lineageIds.has(id)||g!==undefined||type&&!["师承","取法"].includes(type))){
+  lineage=false;
+  if(!type)Object.keys(colors).forEach(t=>enabled.add(t));
+ }
+ if(b.closest("#routes")){graph.resetTransform();Object.keys(colors).forEach(t=>enabled.add(t))}
  if(id)choose(id,!b.closest("#routes"));
- if(b.closest("#routes"))graph.resetTransform();
  if(type){if(enabled.has(type))enabled.delete(type);else enabled.add(type);refresh()}
  if(g!==undefined){
   group=group===g?"":g;search=$("search").value="";

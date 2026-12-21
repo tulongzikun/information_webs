@@ -14,11 +14,11 @@
 
 ## 中国书法传承图谱
 
-首批选例包含 60 个节点、74 条关系，逐条附资料入口。可直接查看[兰亭序](https://tulongzikun.github.io/information_webs/calligraphy-history.html?node=兰亭序)与[多宝塔碑](https://tulongzikun.github.io/information_webs/calligraphy-history.html?node=多宝塔碑)。圆点表示人物，方形表示作品，菱形表示版本。传称和评析以虚线标记。介数按全部无向关系计算，直接传承只计师承和取法出边。样本偏重二王和唐代碑帖，排名仅供探索。
+收录 141 位人物、268 件作品、403 条关系，逐条附资料入口。可直接查看[兰亭序](https://tulongzikun.github.io/information_webs/calligraphy-history.html?node=兰亭序)与[多宝塔碑](https://tulongzikun.github.io/information_webs/calligraphy-history.html?node=多宝塔碑)。圆点表示人物，方形表示作品。摹本、拓本和题跋记在关系说明里，点击「只看师承与取法」可隐藏作品和其他类型的关系。传称和评析以虚线标记。介数按全部无向关系计算，直接传承只计人物间的师承和取法出边。部分人物仅有作品著录，未找到取法证据，排名仅供探索。
 
 跨代取法按直接师承或取法者的不同年代标签统计，排除与本人相同的时期。
 
-编辑 data/calligraphy.txt 内的节点、关系和来源表，运行 `python3 tools/build_calligraphy.py` 生成 data/calligraphy.js。页面与星穹铁道共用 relations.css 和 rail.js。
+编辑 data/calligraphy.txt 内的节点、关系和来源表，安装 Graphviz（含 sfdp）后运行 `python3 tools/build_calligraphy.py` 生成 data/calligraphy.js。页面与星穹铁道共用 relations.css 和 rail.js。
 
 ## 星穹铁道人物关系图
 

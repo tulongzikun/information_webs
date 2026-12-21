@@ -1,0 +1,3 @@
+/* 星穹铁道专属样式：星神节点标记与特色分组排序。 */
+#groups [data-group="星神"] i{clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%);border-radius:0;width:12px;height:12px}
+#groups :is([data-group="星神"],[data-group="二相乐园"],[data-group="背景人物与往事"]){order:-1}

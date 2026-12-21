@@ -1,8 +1,8 @@
-
+/* 星穹铁道与书法共用的关系图主题、布局与控件样式。 */
 :root{--bg:#101522;--panel:#151d2b;--border:#2c394e;--accent:#f4d290;--muted:#a6b5ca;--text:#eef2fc}
 header{background:#121925}
 h1{font-size:clamp(17px,1.8vw,24px)}
-button,select,input,.glass,.legend,.metric,.dialog{background:#1c273a;border-color:#33435e}
+button,select,input,.glass,.legend{background:#1c273a;border-color:#33435e}
 a{color:var(--accent)}
 .graph{background:radial-gradient(ellipse at 50% 45%,#222e47,#0b101e 80%)}
 canvas{background-image:radial-gradient(#c6dbff50 .7px,transparent 1px),radial-gradient(#fbeed939 .7px,transparent 1px);background-size:61px 83px,107px 79px;background-position:7px 15px,29px -5px}
@@ -30,11 +30,10 @@ canvas{background-image:radial-gradient(#c6dbff50 .7px,transparent 1px),radial-g
 #types button{border:1px solid #41516a;border-radius:15px;padding:5px 8px}
 #search{background:#111928}
 #groups{margin-top:8px}
-#groups [data-group="星神"] i{clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%);border-radius:0;width:12px;height:12px}
 #key{justify-content:center;gap:3px}
 #key button{white-space:nowrap}
 #groups{display:flex;flex-direction:column}
-#groups :is([data-group=""],[data-group="星神"],[data-group="二相乐园"],[data-group="背景人物与往事"]){order:-1}
+#groups :is([data-group=""]){order:-1}
 
 @media(max-width:1050px){.graphbar{flex-wrap:wrap;gap:3px}.glass button{padding:5px;font-size:12px}.legend{gap:4px}}
 @media(max-width:700px){.graph{height:60dvh}.head-meta{justify-content:start}.layout .left{grid-row:2;max-height:none}.layout .right{grid-row:3;max-height:none}#options:not([open]){margin-top:8px}#ranking{max-height:200px;overflow:auto}.legend button{font-size:11px;padding:2px}.legend .types{gap:3px;justify-content:center}header{height:auto}.layout .left h2{display:none}}

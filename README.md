@@ -22,7 +22,10 @@
 │   ├── home/                          # 首页专用
 │   │   ├── home.css
 │   │   └── home-preview.js            # 首页三张预览图
-│   ├── philosophy/philosophy-graph.js # 仅哲学史使用，以图谱名开头
+│   ├── philosophy/                    # 仅哲学史使用，以图谱名开头
+│   │   ├── philosophy-graph.js
+│   │   └── philosophy-theme.css
+│   ├── star-rail/star-rail-theme.css
 │   └── calligraphy/calligraphy-theme.css
 ├── data/                              # 数据层，按图谱分目录
 │   ├── philosophy/
@@ -46,7 +49,7 @@
     └── calligraphy_build.py
 ```
 
-- `frontend/shared/` 只放多张图共用的文件，文件名说明作用而不是某一张图；图谱独有的前端文件放进 `frontend/<图谱>/`，并以 `philosophy-`、`star-rail-`、`calligraphy-` 开头。首页不是图谱，它的专属资源集中在 `frontend/home/`。
+- `frontend/shared/` 只放多张图共用的文件，文件名说明作用而不是某一张图；图谱独有的前端文件放进 `frontend/<图谱>/`，并以 `philosophy-`、`star-rail-`、`calligraphy-` 开头。三张图的专属样式分别集中在各自的 `<图谱>-theme.css`，在共用样式之后加载；首页不是图谱，它的专属资源集中在 `frontend/home/`。
 - `data/` 与 `frontend/` 分层：`*-source.txt`、`*.json` 是人工维护或冻结的数据源；`*-atlas.js` 是构建产物；`*.js` 数据文件只负责给 `window` 赋值（`PHILOSOPHY_ATLAS`、`STAR_RAIL_ATLAS`、`CALLIGRAPHY_ATLAS` 以及哲学档案/社区数据），前端脚本只读取这些数据并在画布上渲染，不反向写入数据目录。
 - 数据流为：`data/<图谱>/*-source*` → `tools/<图谱>_*.py` → `data/<图谱>/*-atlas.js` → 根目录页面 → `frontend/` 脚本与样式。`tools/` 用下划线连接图谱名，保证 Python 可以直接 import；网页资源与数据用连字符。
 

@@ -81,7 +81,7 @@ function relation(e){
  const button=`<button class="relation" data-id="${other(e)}"><b style="color:${colors[type]}">${type}</b>${ink?(a===selected?"→ ":"← "):""}${other(e)}<small>${note}</small></button>`;
  if(!ink)return button;
  const [title,url]=ink.sources[ref];
- const label=type==="传称"?"存疑":type==="评析"?"风格判断":ref==="40"?"史传":url.includes("npm.edu.tw")?"台北故宫":url.includes("shanghaimuseum")?"上海博物馆":url.includes("colbase")?"东京国立博物馆":"故宫资料";
+ const label=type==="传称"?"存疑":type==="评析"?"风格判断":ref.startsWith("sh")?"书史":ref==="wb"||ref==="wd"||ref==="wa"?"文献":ref==="40"?"史传":url.includes("npm.edu.tw")?"台北故宫":url.includes("shanghaimuseum")?"上海博物馆":url.includes("colbase")?"东京国立博物馆":"故宫资料";
  return button+`<a class="cite" target="_blank" rel="noopener" href="${url}">${label} · ${title} ↗</a>`;
 }
 function worksPanel(n,query=""){

@@ -284,9 +284,265 @@ t1 赵佶·秾芳诗帖 https://theme.npm.edu.tw/selection/Article.aspx?sNo=0400
 t2 苏轼·前赤壁赋 https://theme.npm.edu.tw/selection/Article.aspx?sNo=04009295
 t9 苏轼·江上帖 https://theme.npm.edu.tw/selection/Article.aspx?sNo=04009307
 t10 四家法书 https://theme.npm.edu.tw/selection/Article.aspx?sNo=04009129
+sh181 书史会要 · 卷二 · 崔瑗相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%B4%94%E7%91%97%E5%AD%97%E5%AD%90%E7%8E%89%E5%AE%89%E5%B9%B3%E4%BA%BA
+sh182 书史会要 · 卷二 · 崔寔相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%B4%94%E5%AF%94%E5%AD%97%E5%AD%90%E7%9C%9F%E7%91%97%E4%B9%8B%E5%AD%90
+sh183 书史会要 · 卷二 · 韦诞相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%9F%A6%E8%AF%9E%E5%AD%97%E4%BB%B2%E5%B0%86%E4%BA%AC%E5%85%86%E4%BA%BA
+sh184 书史会要 · 卷二 · 张芝相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BC%A0%E8%8A%9D%E5%AD%97%E4%BC%AF%E8%8B%B1%E7%82%96%E7%85%8C%E9%85%92
+sh236 书史会要 · 卷二 · 蔡琰相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%94%A1%E7%90%B0%E5%AD%97%E6%96%87%E5%A7%AC%E9%82%95%E4%B9%8B%E5%A5%B3
+sh241 书史会要 · 卷二 · 曹操相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%AD%A6%E5%B8%9D%E6%9B%B9%E6%B0%8F%E8%AE%B3%E6%93%8D%E5%AD%97%E5%AD%9F
+sh245 书史会要 · 卷二 · 钟繇相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%92%9F%E7%B9%87%E5%AD%97%E5%85%83%E5%B8%B8%E9%A2%8D%E5%B7%9D%E9%95%BF
+sh246 书史会要 · 卷二 · 钟会相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%92%9F%E4%BC%9A%E5%AD%97%E5%A3%AB%E5%AD%A3%E7%B9%87%E4%B9%8B%E5%AD%90
+sh247 书史会要 · 卷二 · 梁鹄相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%A2%81%E9%B9%84%E5%AD%97%E5%AD%9F%E7%9A%87%E5%AE%89%E5%AE%9A%E4%B9%8C
+sh248 书史会要 · 卷二 · 胡昭相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%83%A1%E6%98%AD%E5%AD%97%E5%AD%94%E6%98%8E%E9%A2%8D%E5%B7%9D%E4%BA%BA
+sh251 书史会要 · 卷二 · 宋翼相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%AE%8B%E7%BF%BC%E9%92%9F%E7%B9%87%E4%B9%8B%E7%94%A5%E7%B9%87%E5%BE%97
+sh252 书史会要 · 卷二 · 邯郸淳相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%82%AF%E9%83%B8%E6%B7%B3%E5%AD%97%E5%AD%90%E5%8F%94%E9%99%88%E7%95%99
+sh254 书史会要 · 卷二 · 毛弘相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%AF%9B%E5%BC%98%E5%B8%88%E6%A2%81%E9%B9%84%E5%96%84%E5%8F%A4%E6%96%87
+sh276 书史会要 · 卷二 · 皇象相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%9A%87%E8%B1%A1%E5%AD%97%E4%BC%91%E6%98%8E%E5%B9%BF%E9%99%B5%E4%BA%BA
+sh297 书史会要 · 卷三 · 卫瓘相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%8D%AB%E7%93%98%E5%AD%97%E4%BC%AF%E7%8E%89%E9%AD%8F%E5%B0%9A%E4%B9%A6
+sh298 书史会要 · 卷三 · 卫恒相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%8D%AB%E6%81%92%E5%AD%97%E5%B7%A8%E5%B1%B1%E7%93%98%E4%B9%8B%E5%AD%90
+sh324 书史会要 · 卷三 · 王导相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E5%AF%BC%E5%AD%97%E8%8C%82%E5%BC%98%E7%90%85%E9%82%AA%E4%B8%B4
+sh325 书史会要 · 卷三 · 王恬相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E6%81%AC%E5%AD%97%E6%95%AC%E8%B1%AB%E5%AF%BC%E6%AC%A1%E5%AD%90
+sh326 书史会要 · 卷三 · 王洽相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E6%B4%BD%E5%AD%97%E6%95%AC%E5%92%8C%E5%AF%BC%E7%AC%AC%E4%B8%89
+sh327 书史会要 · 卷三 · 王邵相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E9%82%B5%E5%AD%97%E6%95%AC%E4%BC%A6%E5%AF%BC%E7%AC%AC%E4%BA%94
+sh328 书史会要 · 卷三 · 王珣相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E7%8F%A3%E5%AD%97%E5%85%83%E7%90%B3%E6%B4%BD%E5%AD%90%E5%AE%98
+sh329 书史会要 · 卷三 · 王珉相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E7%8F%89%E5%AD%97%E5%AD%A3%E7%90%B0%E6%B4%BD%E5%B0%91%E5%AD%90
+sh330 书史会要 · 卷三 · 王旷相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E6%97%B7%E5%AF%BC%E5%BE%93%E5%BC%9F%E4%B8%8E%E5%8D%AB%E4%B8%96
+sh331 书史会要 · 卷三 · 王玄之相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E7%BE%B2%E4%B9%8B%E5%AD%97%E9%80%B8%E5%B0%91%E6%97%B7%E4%B9%8B
+sh332 书史会要 · 卷三 · 郗昙相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E7%8C%AE%E4%B9%8B%E5%AD%97%E5%AD%90%E6%95%AC%E7%BE%B2%E4%B9%8B
+sh333 书史会要 · 卷三 · 王徽之相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E5%BE%BD%E4%B9%8B%E5%AD%97%E5%AD%90%E7%8C%B7%E7%8C%AE%E4%B9%8B
+sh338 书史会要 · 卷三 · 王廙相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E5%BB%99%E5%AD%97%E4%B8%96%E5%B0%86%E5%AF%BC%E4%BB%8E%E5%BC%9F
+sh339 书史会要 · 卷三 · 王荟相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E8%8D%9F%E5%AD%97%E6%95%AC%E6%96%87%E5%AF%BC%E7%AC%AC%E5%85%AD
+sh350 书史会要 · 卷三 · 郗愔相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%83%97%E6%84%94%E5%AD%97%E6%96%B9%E5%9B%9E%E9%89%B4%E4%B9%8B%E5%AD%90
+sh351 书史会要 · 卷三 · 郗超相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%83%97%E8%B6%85%E5%AD%97%E6%99%AF%E5%85%B4%E4%B8%80%E5%AD%97%E5%98%89
+sh352 书史会要 · 卷三 · 郗昙相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%83%97%E6%98%99%E5%AD%97%E9%87%8D%E7%86%99%E6%84%94%E4%B9%8B%E5%BC%9F
+sh353 书史会要 · 卷三 · 郗俭之相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%83%97%E4%BF%AD%E4%B9%8B%E5%AD%97%E5%A4%84%E7%BA%A6%E6%98%99%E4%B9%8B
+sh354 书史会要 · 卷三 · 庾怿相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BA%BE%E6%80%BF%E5%AD%97%E5%8F%94%E8%B1%AB%E4%BA%AE%E4%B9%8B%E5%BC%9F
+sh355 书史会要 · 卷三 · 庾冰相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BA%BE%E5%86%B0%E4%BA%AE%E4%B9%8B%E5%BC%9F%E5%AE%98%E8%87%B3%E4%BE%8D
+sh356 书史会要 · 卷三 · 庾翼相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BA%BE%E7%BF%BC%E5%AD%97%E7%A8%9A%E6%81%AD%E4%BA%AE%E4%B9%8B%E5%BC%9F
+sh358 书史会要 · 卷三 · 江灌相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%B1%9F%E7%81%8C%E5%AD%97%E9%81%93%E7%BE%A4%E9%99%88%E7%95%99%E4%BA%BA
+sh359 书史会要 · 卷三 · 张翼相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BC%A0%E7%BF%BC%E5%AD%97%E5%90%9B%E7%A5%96%E4%B8%8B%E9%82%B3%E4%BA%BA
+sh362 书史会要 · 卷三 · 桓玄相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%A1%93%E7%8E%84%E5%AD%97%E6%95%AC%E9%80%9A%E6%B8%A9%E4%B9%8B%E5%AD%BD
+sh381 书史会要 · 卷三 · 张翰相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BC%A0%E7%BF%B0%E5%AD%97%E5%AD%A3%E9%B9%B0%E5%90%B4%E9%83%A1%E4%BA%BA
+sh386 书史会要 · 卷三 · 谢藻相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%B0%A2%E8%97%BB%E5%AD%97%E5%8F%94%E6%96%87%E4%BC%9A%E7%A8%BD%E4%BA%BA
+sh400 书史会要 · 卷三 · 范汪相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%8C%83%E6%B1%AA%E5%AD%97%E7%8E%84%E5%B9%B3%E9%A1%BA%E9%98%B3%E4%BA%BA
+sh401 书史会要 · 卷三 · 范宁相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%8C%83%E5%AF%97%E5%AD%97%E6%AD%A6%E5%AD%90%E6%B1%AA%E4%B9%8B%E5%AD%90
+sh478 书史会要 · 卷四 · 萧思话相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%90%A7%E6%80%9D%E8%AF%9D%E5%8D%97%E5%85%B0%E9%99%B5%E4%BA%BA%E5%AE%98
+sh480 书史会要 · 卷四 · 羊欣相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%BE%8A%E6%AC%A3%E5%AD%97%E6%95%AC%E5%85%83%E6%B3%B0%E5%B1%B1%E5%8D%97
+sh481 书史会要 · 卷四 · 谢灵运相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%B0%A2%E7%81%B5%E8%BF%90%E9%99%88%E9%83%A1%E9%98%B3%E5%A4%8F%E4%BA%BA
+sh491 书史会要 · 卷四 · 骆简相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%AA%86%E7%AE%80%E5%AD%97%E6%AD%A3%E7%A5%96%E4%B8%B9%E9%98%B3%E4%BA%BA
+sh492 书史会要 · 卷四 · 庞秀之相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%8E%90%E7%A7%80%E4%B9%8B%E4%B8%8D%E7%9F%A5%E4%BD%95%E8%AE%B8%E4%BA%BA
+sh494 书史会要 · 卷四 · 裴松之相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%A3%B4%E6%9D%BE%E4%B9%8B%E5%AD%97%E4%B8%96%E6%9C%9F%E6%B2%B3%E4%B8%9C
+sh501 书史会要 · 卷四 · 范晔相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%8C%83%E5%AD%97%E8%94%9A%E5%AE%97%E9%A1%BA%E9%98%B3%E4%BA%BA%E6%B3%B0
+sh519 书史会要 · 卷四 · 王僧虔相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%AB%98%E5%B8%9D%E8%90%A7%E6%B0%8F%E8%AE%B3%E9%81%93%E6%88%90%E5%AD%97
+sh526 书史会要 · 卷四 · 王僧虔相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E5%83%A7%E8%99%94%E7%90%85%E9%82%AA%E4%B8%B4%E6%B2%82%E4%BA%BA
+sh527 书史会要 · 卷四 · 王慈相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E6%85%88%E5%AD%97%E4%BC%AF%E5%AE%9D%E5%83%A7%E8%99%94%E5%AD%90
+sh531 书史会要 · 卷四 · 张融相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BC%A0%E8%9E%8D%E5%AD%97%E6%80%9D%E5%85%89%E5%90%B4%E9%83%A1%E4%BA%BA
+sh534 书史会要 · 卷四 · 丘道护相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%88%98%E7%91%B1%E5%AD%97%E4%B8%83%E6%B8%A9%E7%BB%98%E4%B9%8B%E5%BC%9F
+sh539 书史会要 · 卷四 · 顾宝光相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%A1%BE%E5%AE%9D%E5%85%89%E5%90%B4%E9%83%A1%E4%BA%BA%E5%AE%98%E8%87%B3
+sh540 书史会要 · 卷四 · 胡楷之相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%83%A1%E6%A5%B7%E4%B9%8B%E5%8D%97%E6%98%8C%E4%BA%BA%E5%AE%98%E8%87%B3
+sh562 书史会要 · 卷四 · 陶弘景相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%99%B6%E5%BC%98%E6%99%AF%E5%AD%97%E9%80%9A%E6%98%8E%E4%B8%B9%E9%98%B3
+sh564 书史会要 · 卷四 · 萧子云相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%90%A7%E5%AD%90%E4%BA%91%E5%AD%97%E6%99%AF%E4%B9%94%E5%85%B0%E9%99%B5
+sh565 书史会要 · 卷四 · 萧特相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%90%A7%E7%89%B9%E5%AD%97%E4%B8%96%E8%BE%BE%E5%AD%90%E4%BA%91%E5%AD%90
+sh567 书史会要 · 卷四 · 阮研相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%98%AE%E7%A0%94%E5%AD%97%E6%96%87%E6%9C%BA%E9%99%88%E7%95%99%E4%BA%BA
+sh612 书史会要 · 卷四 · 萧乾相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%90%A7%E4%B9%BE%E5%AD%97%E6%80%9D%E6%83%95%E6%A2%81%E4%BE%8D%E4%B8%AD
+sh660 书史会要 · 卷四 · 赵文深相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%B5%B5%E6%96%87%E6%B7%B1%E5%A4%A9%E6%B0%B4%E4%BA%BA%E5%AE%98%E8%87%B3
+sh666 书史会要 · 卷四 · 赵孝逸相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%B5%B5%E5%AD%9D%E9%80%B8%E6%B1%A4%E9%98%B4%E4%BA%BA%E5%AE%98%E8%87%B3
+sh686 书史会要 · 卷五 · 李渊相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%AB%98%E7%A5%96%E6%9D%8E%E6%B0%8F%E8%AE%B3%E6%B8%8A%E9%99%87%E8%A5%BF
+sh687 书史会要 · 卷五 · 唐太宗相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%A4%AA%E5%AE%97%E8%AE%B3%E4%B8%96%E6%B0%91%E9%AB%98%E7%A5%96%E6%AC%A1
+sh694 书史会要 · 卷五 · 李诵相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%A1%BA%E5%AE%97%E8%AE%B3%E8%AF%B5%E5%BE%B7%E5%AE%97%E9%95%BF%E5%AD%90
+sh696 书史会要 · 卷五 · 李元昌相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%B1%89%E7%8E%8B%E5%85%83%E6%98%8C%E9%AB%98%E7%A5%96%E5%AD%90%E5%B0%91
+sh704 书史会要 · 卷五 · 李阳冰相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%9D%8E%E9%98%B3%E5%86%B0%E5%AD%97%E5%B0%91%E6%B8%A9%E8%B5%B5%E9%83%A1
+sh705 书史会要 · 卷五 · 虞世南相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%99%9E%E4%B8%96%E5%8D%97%E5%AD%97%E4%BC%AF%E6%96%BD%E8%B6%8A%E5%B7%9E
+sh707 书史会要 · 卷五 · 褚遂良相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%A4%9A%E9%81%82%E8%89%AF%E5%AD%97%E7%99%BB%E5%96%84%E9%92%B1%E5%A1%98
+sh715 书史会要 · 卷五 · 徐峤之相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BE%90%E5%B3%A4%E4%B9%8B%E5%AD%97%E6%83%9F%E5%B2%B3%E5%B8%88%E9%81%93
+sh716 书史会要 · 卷五 · 徐浩相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BE%90%E6%B5%A9%E5%AD%97%E5%AD%A3%E6%B5%B7%E5%B3%A4%E4%B9%8B%E5%AD%90
+sh729 书史会要 · 卷五 · 陆柬之相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%99%86%E6%99%AF%E8%9E%8D%E5%90%B4%E4%BA%BA%E4%BB%A5%E5%8D%9A%E5%AD%A6
+sh731 书史会要 · 卷五 · 陆希声相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%99%86%E5%B8%8C%E5%A3%B0%E5%90%B4%E4%BA%BA%E5%AE%98%E8%87%B3%E5%8F%B3
+sh734 书史会要 · 卷五 · 赵模相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%B5%B5%E6%A8%A1%E5%96%9C%E4%B9%A6%E5%B7%A5%E4%B8%B4%E4%BB%BF%E5%A7%8B
+sh740 书史会要 · 卷五 · 欧阳通相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%AC%A7%E9%98%B3%E9%80%9A%E8%AF%A2%E4%B9%8B%E5%AD%90%E5%AE%98%E8%87%B3
+sh774 书史会要 · 卷五 · 张稔相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BC%A0%E7%A8%94%E6%B2%B3%E4%B8%9C%E4%BA%BA%E6%9C%89%E4%B9%A6%E5%90%8D
+sh796 书史会要 · 卷五 · 韩滉相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%9F%A9%E6%BB%89%E5%AD%97%E5%A4%AA%E5%86%B2%E4%BA%AC%E5%85%86%E4%BA%BA
+sh800 书史会要 · 卷五 · 张儆相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BC%A0%E5%84%86%E4%B8%9C%E6%B4%9B%E4%BA%BA%E4%B9%A6%E5%AD%A6%E5%BC%A0
+sh804 书史会要 · 卷五 · 崔邈相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%B4%94%E9%82%88%E7%9A%86%E5%B8%88%E5%BC%A0%E6%97%AD
+sh805 书史会要 · 卷五 · 邬彤相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%82%AC%E5%BD%A4%E5%B7%A5%E4%B9%A6%E5%B8%88%E5%BC%A0%E6%97%AD%E4%B8%8E
+sh807 书史会要 · 卷五 · 皇甫闳相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%9A%87%E7%94%AB%E9%97%B3%E5%B8%88%E5%BE%90%E6%B5%A9
+sh837 书史会要 · 卷五 · 张从申相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BC%A0%E4%BB%8E%E7%94%B3%E6%93%A2%E7%AC%AC%E4%BB%95%E9%95%BF%E5%8F%B2
+sh856 书史会要 · 卷五 · 王绍宗相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%AE%B5%E5%AD%A3%E5%B1%95%E5%A4%A7%E5%8E%86%E9%97%B4%E4%B9%A6%E4%BF%AE
+sh857 书史会要 · 卷五 · 唐推相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%9D%8E%E4%BB%8E%E6%9B%AE%E5%B2%90%E7%8E%8B%E8%8C%82%E8%B4%9E%E5%AD%90
+sh874 书史会要 · 卷五 · 张绍先相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%9D%8E%E6%B8%85%E5%96%9C%E7%9C%9F%E8%A1%8C%E4%B9%A6%E5%90%95%E6%80%BB
+sh881 书史会要 · 卷五 · 褚冀相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%A4%9A%E5%86%80%E5%B8%88%E8%99%9E%E4%B8%96%E5%8D%97%E6%A5%B7%E7%B1%BB
+sh977 书史会要 · 卷五 · 张说相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BC%A0%E8%AF%B4%E5%AD%97%E9%81%93%E6%B5%8E%E6%B4%9B%E9%98%B3%E4%BA%BA
+sh986 书史会要 · 卷五 · 李璆相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%9D%8E%E7%92%86%E9%99%87%E8%A5%BF%E4%BA%BA%E6%80%A7%E7%96%8F%E8%BE%BE
+sh988 书史会要 · 卷五 · 贾耽相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%B4%BE%E7%9C%88%E5%AD%97%E6%95%A6%E8%AF%97%E6%B2%A7%E5%B7%9E%E4%BA%BA
+sh1011 书史会要 · 卷五 · 李渐相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%9D%8E%E6%B8%90%E7%9A%86%E5%B8%88%E6%9D%8E%E7%92%86
+sh1046 书史会要 · 卷五 · 薛涛相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%96%9B%E6%B6%9B%E6%88%90%E9%83%BD%E5%80%A1%E5%A6%87%E4%B9%9F%E4%BB%A5
+sh1050 书史会要 · 卷五 · 鱼又玄相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%81%93%E5%A3%AB%E9%B1%BC%E5%8F%88%E7%8E%84%E5%8D%8E%E9%98%B3%E4%BA%BA
+sh1052 书史会要 · 卷五 · 亚栖相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%87%8A%E4%BA%9A%E6%A0%96%E6%B4%9B%E9%98%B3%E4%BA%BA%E5%96%9C%E4%BD%9C
+sh1057 书史会要 · 卷五 · 怀仁相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%87%8A%E6%80%80%E4%BB%81%E7%A7%AF%E5%B9%B4%E5%AD%A6%E7%8E%8B%E7%BE%B2
+sh1060 书史会要 · 卷五 · 景云相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%87%8A%E6%99%AF%E4%BA%91%E5%96%9C%E8%8D%89%E6%B3%95%E5%88%9D%E5%AD%A6
+sh1063 书史会要 · 卷五 · 文楚相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%87%8A%E6%96%87%E6%A5%9A%E5%96%9C%E4%BD%9C%E8%8D%89%E4%B9%A6%E5%AD%A6
+sh1066 书史会要 · 卷五 · 湛然相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%87%8A%E6%B9%9B%E7%84%B6%E5%B8%88%E9%92%9F%E7%B9%87%E5%B7%A5%E7%9C%9F
+sh1101 书史会要 · 卷五 · 晓峦相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%87%8A%E6%99%93%E5%B3%A6%E3%80%88%E6%99%93%E4%B8%80%E4%BD%9C%E6%A5%9A
+sh1111 书史会要 · 卷五 · 应之相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%87%8A%E5%BA%94%E4%B9%8B%E5%8D%97%E5%94%90%E4%BA%BA%E4%BD%9C%E8%A1%8C
+sh1143 书史会要 · 卷六 · 徐铉相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BE%90%E9%93%89%E5%AD%97%E9%BC%8E%E8%87%A3%E6%89%AC%E5%B7%9E%E5%B9%BF
+sh1147 书史会要 · 卷六 · 李建中相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%9D%8E%E5%BB%BA%E4%B8%AD%E5%AD%97%E5%BE%B7%E4%B8%AD%E5%85%B6%E5%85%88
+sh1149 书史会要 · 卷六 · 蔡京相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%94%A1%E4%BA%AC%E5%AD%97%E5%85%83%E9%95%BF%E4%B8%8E%E8%A5%84%E5%90%8C
+sh1150 书史会要 · 卷六 · 蔡卞相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%94%A1%E5%8D%9E%E5%AD%97%E5%85%83%E5%BA%A6%E4%BA%AC%E4%B9%8B%E5%BC%9F
+sh1151 书史会要 · 卷六 · 米芾相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%B1%B3%E8%8A%BE%E5%AD%97%E5%85%83%E7%AB%A0%E5%88%9D%E5%B1%85%E5%A4%AA
+sh1155 书史会要 · 卷六 · 黄庭坚相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%BB%84%E5%BA%AD%E5%9D%9A%E5%AD%97%E9%B2%81%E7%9B%B4%E5%8F%B7%E5%B1%B1
+sh1158 书史会要 · 卷六 · 王子韶相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E5%AD%90%E9%9F%B6%E5%AD%97%E5%9C%A3%E7%BE%8E%E6%B5%99%E5%8F%B3
+sh1166 书史会要 · 卷六 · 钱惟治相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%92%B1%E6%83%9F%E6%B2%BB%E5%AD%97%E5%92%8C%E4%B8%96%E5%90%B4%E8%B6%8A
+sh1171 书史会要 · 卷六 · 钱勰相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%92%B1%E5%8B%B0%E5%AD%97%E7%A9%86%E7%88%B6%E6%98%93%E4%B9%8B%E5%AD%99
+sh1180 书史会要 · 卷六 · 孙思皓相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%AD%99%E6%80%9D%E7%9A%93%E3%80%88%E7%9A%93%E4%B8%80%E4%BD%9C%E9%99%B5
+sh1187 书史会要 · 卷六 · 郑文宝相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%83%91%E6%96%87%E5%AE%9D%E6%B1%9F%E8%A1%A8%E4%BA%BA%E5%AE%98%E8%87%B3
+sh1196 书史会要 · 卷六 · 王寿卿相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E5%A4%80%E5%8D%BF%E5%AD%97%E9%B2%81%E7%BF%81%E9%99%88%E7%95%99
+sh1201 书史会要 · 卷六 · 文彦博相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%96%87%E5%BD%A6%E5%8D%9A%E5%AD%97%E5%AE%BD%E5%A4%AB%E6%B1%BE%E5%B7%9E
+sh1202 书史会要 · 卷六 · 韩琦相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%9F%A9%E7%90%A6%E5%AD%97%E7%A8%9A%E5%9C%AD%E7%9B%B8%E5%B7%9E%E5%AE%89
+sh1212 书史会要 · 卷六 · 范仲淹相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%8C%83%E4%BB%B2%E6%B7%B9%E5%AD%97%E5%B8%8C%E6%96%87%E5%85%B6%E5%85%88
+sh1218 书史会要 · 卷六 · 唐询相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%94%90%E8%AF%A2%E5%AD%97%E5%BD%A6%E7%8C%B7%E6%9D%AD%E5%B7%9E%E9%92%B1
+sh1243 书史会要 · 卷六 · 王安石相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%B2%88%E8%BE%BD%E5%AD%97%E5%8F%A1%E8%BE%BE%E5%8F%B7%E4%BA%91%E5%B7%A2
+sh1259 书史会要 · 卷六 · 雷简夫相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%9B%B7%E5%A4%AA%E7%AE%80%E5%AD%97%E7%AE%80%E5%A4%AB%E5%B7%A5%E4%B9%A6
+sh1265 书史会要 · 卷六 · 黄伯思相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%BB%84%E4%BC%AF%E6%80%9D%E5%AD%97%E9%95%BF%E7%9D%BF%E5%88%AB%E5%AD%97
+sh1267 书史会要 · 卷六 · 陈昱相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%99%88%E6%98%B1%E5%AE%98%E8%87%B3%E5%AF%BA%E4%B8%9E%E5%B0%91%E5%A5%BD
+sh1285 书史会要 · 卷六 · 黄公孝相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%BB%84%E5%85%AC%E5%AD%9D%E4%BB%81%E5%AE%97%E6%9C%9D%E5%AE%98%E8%87%B3
+sh1326 书史会要 · 卷六 · 宗翼相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%AE%97%E7%BF%BC%E8%94%A1%E5%B7%9E%E4%B8%8A%E8%94%A1%E4%BA%BA%E7%AC%83
+sh1330 书史会要 · 卷六 · 任谊相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E4%BB%BB%E8%B0%8A%E5%AD%97%E6%89%8D%E4%BB%B2%E6%B4%9B%E9%98%B3%E4%BA%BA
+sh1331 书史会要 · 卷六 · 王逸民相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E9%80%B8%E6%B0%91%E6%B0%B8%E5%BA%B7%E5%AF%BC%E6%B1%9F%E4%BA%BA
+sh1345 书史会要 · 卷六 · 徐清相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BE%90%E6%B0%8F%E6%B8%85%E5%AD%97%E9%9D%99%E4%B9%8B%E8%93%AC%E8%8E%B1
+sh1346 书史会要 · 卷六 · 王朝云相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%9C%9D%E4%BA%91%E5%AD%97%E5%AD%90%E9%9C%9E%E5%A7%93%E7%8E%8B%E6%B0%8F
+sh1347 书史会要 · 卷六 · 王英英相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%8B%B1%E8%8B%B1%E5%A7%93%E7%8E%8B%E6%B0%8F%E6%A5%9A%E5%B7%9E%E5%AE%98
+sh1362 书史会要 · 卷六 · 赵构相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%AB%98%E5%AE%97%E8%AE%B3%E6%9E%84%E5%BE%BD%E5%AE%97%E7%AC%AC%E4%B9%9D
+sh1365 书史会要 · 卷六 · 赵扩相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%AE%81%E5%AE%97%E8%AE%B3%E6%89%A9%E5%85%89%E5%AE%97%E9%95%BF%E5%AD%90
+sh1393 书史会要 · 卷六 · 单炜相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%8D%95%E7%82%9C%E5%AD%97%E7%82%B3%E6%96%87%E5%8F%B7%E5%AE%9A%E6%96%8B
+sh1396 书史会要 · 卷六 · 胡珵相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%83%A1%E7%8F%B5%E5%AD%97%E5%BE%B7%E8%BE%89%E4%B9%A6%E5%AD%A6%E9%92%9F
+sh1398 书史会要 · 卷六 · 范成大相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%8C%83%E6%88%90%E5%A4%A7%E5%AD%97%E8%87%B3%E8%83%BD%E5%8F%B7%E7%9F%B3
+sh1403 书史会要 · 卷六 · 谢谔相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%B0%A2%E8%B0%94%E5%AD%97%E6%98%8C%E5%9B%BD%E5%8F%B7%E8%89%AF%E6%96%8B
+sh1405 书史会要 · 卷六 · 甘叔异相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%94%98%E5%8F%94%E5%BC%82%E5%AD%97%E5%90%8C%E5%8F%94%E8%B1%AB%E7%AB%A0
+sh1446 书史会要 · 卷六 · 杨镇相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%9D%A8%E9%95%87%E5%AD%97%E5%AD%90%E4%BB%81%E5%8F%B7%E4%B8%AD%E6%96%8B
+sh1460 书史会要 · 卷六 · 魏宋直相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%AD%8F%E5%AE%8B%E7%9B%B4%E5%8F%B7%E9%A2%95%E5%B3%B0%E5%B1%B1%E4%BA%BA
+sh1473 书史会要 · 卷六 · 省肇相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%87%8A%E7%9C%81%E8%82%87%E3%80%88%E4%B8%80%E4%BD%9C%E5%BE%B3%E3%80%89
+sh1491 书史会要 · 卷七 · 姚燧相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%A7%9A%E7%87%A7%E5%AD%97%E7%AB%AF%E5%A4%AB%E5%8F%B7%E7%89%A7%E6%9A%97
+sh1497 书史会要 · 卷七 · 周驰相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%91%A8%E9%A9%B0%E5%AD%97%E6%99%AF%E8%BF%9C%E8%81%8A%E5%9F%8E%E4%BA%BA
+sh1499 书史会要 · 卷七 · 周仁荣相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%91%A8%E4%BB%81%E8%8D%A3%E5%AD%97%E6%9C%AC%E5%BF%83%E5%A4%A9%E5%8F%B0
+sh1513 书史会要 · 卷七 · 余应桂相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E4%BD%99%E5%BA%94%E6%A1%82%E5%AD%97%E4%B8%80%E6%9E%9D%E5%8F%B7%E8%8D%AA
+sh1515 书史会要 · 卷七 · 白珽相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%99%BD%E7%8F%BD%E5%AD%97%E5%BB%B7%E7%8E%89%E5%8F%B7%E6%B9%9B%E6%B8%8A
+sh1517 书史会要 · 卷七 · 张孔孙相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BC%A0%E5%AD%94%E5%AD%99%E5%AD%97%E6%A2%A6%E5%A4%AB%E6%B5%8E%E5%8D%97
+sh1520 书史会要 · 卷七 · 欧阳玄相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%AC%A7%E9%98%B3%E7%8E%84%E5%AD%97%E5%8E%9F%E5%8A%9F%E5%8F%B7%E5%9C%AD
+sh1521 书史会要 · 卷七 · 黄溍相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%BB%84%E6%BA%8D%E5%AD%97%E6%BA%8D%E5%8D%BF%E5%A9%BA%E4%B9%8B%E4%B9%89
+sh1522 书史会要 · 卷七 · 张翥相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BC%A0%E7%BF%A5%E5%AD%97%E4%BB%B2%E4%B8%BE%E5%8F%B7%E8%9C%95%E5%BA%B5
+sh1529 书史会要 · 卷七 · 张德琪相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BC%A0%E5%BE%B7%E7%90%AA%E5%AD%97%E5%BB%B7%E7%8E%89%E7%87%95%E4%BA%BA
+sh1534 书史会要 · 卷七 · 傅若金相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%82%85%E8%8B%A5%E9%87%91%E5%AD%97%E6%B1%9D%E7%A0%BA%E6%96%B0%E5%96%BB
+sh1535 书史会要 · 卷七 · 苏天爵相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%8B%8F%E5%A4%A9%E7%88%B5%E5%AD%97%E4%BC%AF%E4%BF%AE%E8%B5%B5%E4%B9%8B
+sh1539 书史会要 · 卷七 · 班惟志相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8F%AD%E6%83%9F%E5%BF%97%E5%AD%97%E5%BD%A6%E5%8A%9F%E5%8F%B7%E6%81%95
+sh1540 书史会要 · 卷七 · 吴里相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%90%B4%E9%87%8C%E5%AD%97%E5%A4%84%E4%BB%81%E5%8F%B7%E9%80%B8%E6%B0%91
+sh1543 书史会要 · 卷七 · 宗椿相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%AE%97%E6%A4%BF%E5%AD%97%E5%AF%BF%E5%8D%BF%E5%B1%B1%E4%B8%9C%E4%BA%BA
+sh1545 书史会要 · 卷七 · 宣昭相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%AE%A3%E6%98%AD%E5%AD%97%E4%BC%AF%E4%8C%B9%E5%8F%B7%E8%89%AE%E6%96%8B
+sh1552 书史会要 · 卷七 · 王亩相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%90%B4%E7%82%B3%E5%AD%97%E5%BD%A6%E8%BE%89%E6%B1%B4%E4%BA%BA%E8%BA%AB
+sh1553 书史会要 · 卷七 · 鲜于去矜相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%B2%9C%E4%BA%8E%E5%8E%BB%E7%9F%9C%E5%AD%97%E5%BF%85%E4%BB%81%E5%8F%B7
+sh1554 书史会要 · 卷七 · 边武相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%BE%B9%E6%AD%A6%E5%AD%97%E4%BC%AF%E4%BA%AC%E9%99%87%E8%A5%BF%E4%BA%BA
+sh1555 书史会要 · 卷七 · 俞镇相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E4%BF%9E%E9%95%87%E5%AD%97%E4%BC%AF%E8%B4%9E%E5%98%89%E5%85%B4%E4%BA%BA
+sh1557 书史会要 · 卷七 · 林镛相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%9E%97%E9%95%9B%E5%AD%97%E5%8F%94%E5%A4%A7%E5%98%89%E5%85%B4%E4%BA%BA
+sh1564 书史会要 · 卷七 · 吴云相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%90%B4%E4%BA%91%E5%AD%97%E5%8F%8B%E9%9B%AA%E4%B9%89%E5%85%B4%E4%BA%BA
+sh1566 书史会要 · 卷七 · 陈达相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%99%88%E8%BE%BE%E5%AD%97%E5%85%83%E9%80%B9%E6%B0%B8%E5%98%89%E4%BA%BA
+sh1568 书史会要 · 卷七 · 朱振相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%9C%B1%E6%8C%AF%E5%AD%97%E8%89%AE%E7%8E%89%E7%95%AA%E6%98%9C%E4%BA%BA
+sh1570 书史会要 · 卷七 · 王默相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%9D%A8%E9%81%B5%E5%AD%97%E5%AE%97%E9%81%93%E6%B5%A6%E5%9F%8E%E4%BA%BA
+sh1572 书史会要 · 卷七 · 王余庆相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E9%A6%80%E5%BA%86%E5%AD%97%E5%8F%94%E5%96%84%E5%9B%9B%E6%98%8E
+sh1575 书史会要 · 卷七 · 邬进礼相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%82%AC%E8%BF%9B%E7%A4%BC%E5%AD%97%E8%A1%8C%E4%B9%89%E6%AD%A6%E6%9E%97
+sh1581 书史会要 · 卷七 · 曹永相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%9B%B9%E6%B0%B8%E5%AD%97%E4%B8%96%E9%95%BF%E6%AD%A3%E4%B9%A6%E5%AD%A6
+sh1589 书史会要 · 卷七 · 章弼相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%AB%A0%E5%BC%BC%E5%AD%97%E5%85%B1%E8%BE%B0%E6%9D%BE%E6%B1%9F%E4%BA%BA
+sh1590 书史会要 · 卷七 · 陈德永相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%99%88%E5%BE%B3%E6%B0%B8%E5%AD%97%E5%8F%94%E5%A4%8F%E9%BB%84%E5%B2%A9
+sh1601 书史会要 · 卷七 · 杜从训相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BC%A0%E7%BB%85%E5%AD%97%E5%A3%AB%E8%A1%8C%E5%B1%B1%E4%B8%9C%E4%BA%BA
+sh1605 书史会要 · 卷七 · 陈谦相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%99%88%E8%B0%A6%E5%AD%97%E4%BC%AF%E8%B0%A6%E5%A4%A9%E5%8F%B0%E4%BA%BA
+sh1626 书史会要 · 卷七 · 回回相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%9B%9E%E5%9B%9E%E5%AD%97%E5%AD%90%E6%B8%8A%E5%B7%99%E5%B7%99%E5%BC%9F
+sh1644 书史会要 · 卷七 · 张仲寿相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%9B%A0%E6%96%9C%E7%BA%B3%E5%AE%9E%E5%93%A9%E5%AD%97%E5%A4%84%E5%85%83
+sh1652 书史会要 · 卷七 · 丘处机相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%9C%9F%E4%BA%BA%E4%B8%98%E5%A4%84%E6%9C%BA%E5%AD%97%E9%80%9A%E5%AF%86
+sh1663 书史会要 · 卷七 · 祖瑛相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%87%8A%E7%A5%96%E7%91%9B%E5%AD%97%E7%9F%B3%E5%AE%A4%E5%90%B4%E6%B1%9F
+sh1669 书史会要 · 卷七 · 静慧相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%87%8A%E9%9D%99%E6%85%A7%E5%AD%97%E5%8F%A4%E6%98%8E%E6%9D%BE%E6%B1%9F
+sh1684 书史会要 · 卷八 · 完颜璟相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%AB%A0%E5%AE%97%E5%AE%8C%E9%A2%9C%E6%B0%8F%E8%AE%B3%E7%92%9F%E4%B8%B4
+sh1708 书史会要 · 卷八 · 张天锡相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BC%A0%E5%A4%A9%E9%94%A1%E5%AD%97%E5%90%9B%E7%94%A8%E5%8F%B7%E9%94%A6
+sh2426 书史会要 · 补遗 · 宋广相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%AE%8B%E5%B9%BF%E5%AD%97%E6%98%8C%E8%A3%94%E5%88%AB%E5%8F%B7%E4%B8%9C
+sh2476 书史会要 · 补遗 · 俞和相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E4%BF%9E%E5%92%8C%E5%AD%97%E5%AD%90%E4%B8%AD%E5%8F%B7%E7%B4%AB%E8%8A%9D
+sh2484 书史会要 · 补遗 · 张端相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BC%A0%E7%AB%AF%E5%AD%97%E5%B8%8C%E5%B0%B9%E6%B1%9F%E9%98%B4%E4%BA%BA
+sh2491 书史会要 · 补遗 · 张翌相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%90%B4%E5%BA%94%E5%AD%97%E5%85%81%E5%90%89%E6%94%BF%E5%92%8C%E4%BA%BA
+sh2497 书史会要 · 补遗 · 陈辉相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%99%88%E8%BE%89%E5%8F%B7%E5%AD%98%E5%BA%B5%E9%97%BD%E4%BA%BA%E4%B8%BE
+sh2503 书史会要 · 补遗 · 解缙相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%A7%A3%E7%BC%99%E5%AD%97%E5%A4%A7%E7%BB%85%E5%8F%B7%E6%98%A5%E9%9B%A8
+sh2504 书史会要 · 补遗 · 许鸣鹤相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%AE%B8%E9%B8%A3%E9%B9%A4%E5%AD%97%E6%9A%A8%E5%B9%BF%E6%B1%9F%E8%A5%BF
+sh2509 书史会要 · 补遗 · 滕用亨相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%BB%95%E7%94%A8%E4%BA%A8%E5%88%9D%E5%90%8D%E6%9D%83%E5%AD%97%E7%94%A8
+sh2559 书史会要 · 补遗 · 蔡珪相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%94%A1%E7%8F%AA%E5%AD%97%E5%BE%B3%E9%A6%A8%E5%85%B6%E5%85%88%E6%98%86
+sh2579 书史会要 · 补遗 · 陆闿相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%99%86%E9%97%BF%E5%AD%97%E4%BC%AF%E9%98%B3%E5%8F%B7%E5%8F%8B%E8%8F%8A
+sh2582 书史会要 · 补遗 · 刘珏相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%88%98%E7%8F%8F%E5%AD%97%E5%BB%B7%E7%BE%8E%E5%8F%B7%E5%AE%8C%E5%BA%B5
+sh2586 书史会要 · 补遗 · 晁东吴相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%83%91%E9%9B%8D%E8%A8%80%E5%9B%9B%E6%98%8E%E4%BA%BA%E4%B8%BE%E8%BF%9B
+sh2591 书史会要 · 补遗 · 叶盛相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%8F%B6%E7%9B%9B%E5%AD%97%E4%B8%8E%E4%B8%AD%E6%98%86%E5%B1%B1%E4%BA%BA
+sh2596 书史会要 · 补遗 · 胡子昂相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%83%A1%E5%AD%90%E6%98%82%E5%8F%B7%E7%AB%B9%E9%9B%AA%E6%97%B4%E6%B1%9F
+sh2622 书史会要 · 补遗 · 王兰相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E7%8E%8B%E5%85%B0%E5%AD%97%E5%9B%BD%E9%A6%A8%E5%8F%B7%E7%AD%A0%E5%8F%B0
+sh2626 书史会要 · 补遗 · 范鼎相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E8%8C%83%E9%BC%8E%E5%AD%97%E6%96%87%E9%93%89%E5%8F%B7%E6%A1%82%E6%A5%BC
+sh2627 书史会要 · 补遗 · 卢儒相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%8D%A2%E5%84%92%E5%AD%97%E4%B8%BA%E5%B7%B2%E5%8F%B7%E9%87%8D%E6%96%8B
+sh2629 书史会要 · 补遗 · 张弼相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BC%A0%E5%BC%BC%E5%AD%97%E6%B1%9D%E5%BC%BC%E5%8F%B7%E4%B8%9C%E6%B5%B7
+sh2638 书史会要 · 补遗 · 林俊相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E6%9E%97%E4%BF%8A%E5%AD%97%E8%A7%81%E7%B4%A0%E8%8E%86%E7%94%B0%E4%BA%BA
+sh2641 书史会要 · 补遗 · 俞荩相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E4%BF%9E%E8%8D%A9%E5%AD%97%E5%BB%B7%E8%87%A3%E6%A1%90%E5%BA%90%E4%BA%BA
+sh2645 书史会要 · 补遗 · 张骏相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E5%BC%A0%E9%AA%8F%E5%AD%97%E5%A4%A9%E9%AA%8F%E5%8F%B7%E5%8D%97%E5%B1%B1
+sh2646 书史会要 · 补遗 · 金琮相关记载 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=%E9%87%91%E7%90%AE%E5%AD%97%E5%85%83%E7%8E%89%E9%87%91%E9%99%B5%E4%BA%BA
+sh692 书史会要 · 卷五 · 代宗 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=代宗讳豫
+sh693 书史会要 · 卷五 · 德宗 https://zh.wikisource.org/zh-hans/書史㑹要_(四庫全書本)/全覽#:~:text=德宗讳适
+zj 张即之楷书待漏院记卷 https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/CI00000563
+wb 山东省情资料库 · 王羲之王献之志 https://shandong-chorography.org/database/zzmj/section/11/article/40/
+wa 王安石书风之变与书法争议新论 https://m.fx361.com/news/2025/0412/26769969.html
+wd 书画艺术学刊 · 第十七期 · 第14页 https://cart.ntua.edu.tw/uploads/root/%E6%88%90%E6%9E%9C%E7%99%BC%E8%A1%A8/%E5%87%BA%E7%89%88%E5%88%8A%E7%89%A9/%E6%9B%B8%E7%95%AB%E8%97%9D%E8%A1%93%E5%AD%B8%E5%88%8A/%E7%AC%AC%E5%8D%81%E4%B8%83%E8%BC%AF/11.%E6%B2%88%E7%A6%94%E6%9A%84-%E5%BD%B1%E9%9F%BF%E5%A5%9A%E5%8D%97%E8%96%B0%E7%AF%86%E6%9B%B8%E8%97%9D%E8%A1%93%E4%B9%8B%E6%8E%A2%E6%9E%90.pdf#page=14
 
 # 节点 时期与别名 简介
-@汉魏两晋
+@秦汉魏晋
+崔瑗 东汉·子玉 取法杜度。隶草承杜度笔势。张芝曾取法其书。
+杜度 东汉 崔瑗曾取法其书。张芝曾取法其书。皇象曾取法其书。
+崔寔 东汉·子真 与蔡邕的传称关系见书史记载。有从蔡邕得法之说。
+蔡邕 东汉·伯喈 蔡琰曾取法其书。任谊曾取法其书。
+蔡琰 东汉·文姬 取法蔡邕。书翰承家学。
+梁鹄 东汉·孟皇 取法师宜官。正隶承师宜官一路，尤擅大字。毛弘曾取法其书。
+师宜官 东汉 梁鹄曾取法其书。米芾曾取法其书。
+邯郸淳 曹魏·子叔 取法曹喜。取其隶书法。韦诞曾取法其书。
+曹喜 东汉 邯郸淳曾取法其书。
+毛弘 东汉 取法梁鹄。兼善古文隶书及章草。
+韦诞 曹魏·仲将 取法邯郸淳。擅八分章草飞白。取法张芝。
+曹操 东汉·孟德 欣赏梁鹄的书法。欣赏师宜官的书法。
+胡昭 曹魏·孔明 取法刘德升。行书同门叙述中与钟繇并列。
+刘德升 东汉·君嗣 胡昭曾取法其书。
+宋翼 曹魏 相传从钟繇学书，授法细节有传说色彩。
+皇象 东吴·休明 取法杜度。章草初学杜度。
+卫瓘 西晋·伯玉 取法卫觊。稿草融会两家笔法。取法张芝。
+卫觊 曹魏·伯儒 卫瓘曾取法其书。
+卫恒 西晋·巨山 与卫瓘的亲属关系见书史记载。父子皆工书，卫恒著四体书势。
+张翰 西晋·季鹰 取法张芝。书史称其法张索。取法索靖。
+索靖 西晋·幼安 张翰曾取法其书。
+王导 东晋·茂弘 取法钟繇。早年追摹，尤工行草。取法卫瓘。
+王恬 东晋·敬豫 与王导的亲属关系见书史记载。父子皆以书名，王恬尤善草字。
+王洽 东晋·敬和 与王导的亲属关系见书史记载。王洽为王导第三子。与王羲之的评析关系见书史记载。
+王邵 东晋·敬伦 取法王导。承父兄家学。
+王珉 东晋·季琰 与王洽的亲属关系见书史记载。父子皆善书，兄弟曾被时人比较。与王珣的评析关系见书史记载。
+王旷 东晋 与卫夫人的传称关系见书史记载。据书史所记蔡氏笔法传递路径。
+郗昙 东晋·重熙 与王羲之的论书关系见书史记载。两家论婚时谈及子女书艺。取法郗鉴。
+王徽之 东晋·子猷 与王羲之的亲属关系见书史记载。父子皆善书，徽之尤长行草。
+王廙 东晋·世将 取法张芝。草隶飞白兼采两家。取法卫瓘。
+王荟 东晋·敬文 与王导的亲属关系见书史记载。王导第六子，也以书艺著录。
+郗愔 东晋·方回 与郗鉴的亲属关系见书史记载。郗氏父子均以草书见称。郗超曾取法其书。
+郗鉴 东晋 郗昙曾取法其书。
+郗超 东晋·景兴 取法郗愔。草书承郗氏家学。
+郗俭之 东晋·处约 与郗昙的亲属关系见书史记载。父子均见书史，郗俭之尤长草书。
+庾冰 东晋 与庾亮的亲属关系见书史记载。兄弟均善书。
+庾亮 东晋 与王羲之的论书关系见书史记载。曾以章草答庾亮。
+庾翼 东晋·稚恭 与庾亮的亲属关系见书史记载。兄弟均有书名。与王羲之的评析关系见书史记载。
+庾怿 东晋·叔豫 取法钟繇。书法取径钟繇。
+江灌 东晋·道群 书史将江灌与张翼的才艺并论。
+张翼 东晋·君祖 取法钟繇。正书取钟，草书取王。取法王羲之。
+桓玄 东晋·敬通 取法王羲之。书宗右军。
+谢藻 东晋·叔文 取法钟繇。书法以钟繇为范。
+范汪 东晋·玄平 取法钟繇。
+范宁 东晋 与范汪的亲属关系见书史记载。父子均见书史。
+诸葛长民 东晋 取法王献之。书效王献之。
+李斯 秦 李阳冰曾取法其书。吴大澂曾取法其书。
+钟会 曹魏·士季 与钟繇的亲属关系见书史记载。钟繇之子，善八分书。
+王玄之 东晋 王羲之之子，书史称王氏诸子皆工草隶。
+王凝之 东晋 王羲之之子，书史称王氏诸子皆工草隶。
+王操之 东晋 王羲之之子，书史称王氏诸子皆工草隶。
+张昶 东汉 相传王羲之曾在游历中观摩张昶书迹。
 钟繇 曹魏·元常 王羲之正书取法的前辈，后世常以钟王并举。
 张芝 东汉·伯英 以草书知名，王羲之向他取法的是草书一路。
 卫夫人 东晋·卫铄 王羲之早年的书法老师。
@@ -295,8 +551,73 @@ t10 四家法书 https://theme.npm.edu.tw/selection/Article.aspx?sNo=04009129
 王珣 东晋·元琳 伯远帖的书写者，作品后来进入乾隆内府。
 陆机 晋·书家 本图收录《平复帖》。
 @南北朝
+萧思话 刘宋 曾向羊欣学书。初从羊欣学书。
+羊欣 刘宋·敬元 曾指点萧思话学书。取法王献之。书史以书裙故事说明其学王献之。
+谢灵运 刘宋 取法王献之。真草取径王献之。
+骆简 刘宋·正祖 取法王献之。书宗大令。
+庞秀之 刘宋 取法王羲之。书宗二王。取法王献之。
+裴松之 刘宋·世期 取法郗愔。参郗氏章法与羊欣笔意。取法羊欣。
+范晔 刘宋 取法羊欣。草隶师法羊欣。
+萧道成 南齐·齐高帝 顾宝光曾取法其书。
+王昙首 刘宋 王僧虔之父，父子皆有书名。
+王慈 南齐·伯宝 与王僧虔的亲属关系见书史记载。王慈善行书，时人以父子相较。
+张融 南齐·思光 取法王羲之。行草效二王。取法王献之。
+丘道护 南齐 取法王献之。承大令笔法。
+顾宝光 南齐 取法萧道成。书宗齐高帝。
+胡楷之 南齐 书评认为胡楷之与顾宝光书风相近。
+陶弘景 梁·通明 取法钟繇。以钟王为法。取法王羲之。
+萧子云 梁·景乔 取法王献之。先学大令，晚学钟繇。取法钟繇。
+萧特 梁·世达 与萧子云的亲属关系见书史记载。父子皆工草隶。
+阮研 梁·文机 取法王羲之。行草学王，隶书取钟。取法钟繇。
+萧乾 陈·思惕 取法萧子云。承叔父草隶笔法。
+赵文深 北周 取法王羲之。以右军为书法典范。
+王褒 北周 李渊曾取法其书。取法王羲之。王褒擅二王书，入北周后传播南朝书风。
+萧衍 梁·梁武帝 与王羲之的评析关系见书史记载。与韦诞的评析关系见书史记载。与钟会的评析关系见书史记载。
+袁昂 梁 曾品评阮研的书法笔势。
 王僧虔 南齐·书家 苏轼取法的南朝书家之一。
 @隋唐五代
+李豫 唐·唐代宗 工行书，《书史会要》将其笔力与唐太宗、唐玄宗相较。
+李适 唐·唐德宗 擅批答章奏，赐臣下诗文常由太子李诵书写。
+赵孝逸 隋 取法王献之。
+李渊 唐·唐高祖 取法王褒。书法取径王褒。
+魏徵 唐 与唐太宗的论书关系见书史记载。唐太宗请魏徵评字，魏徵指出戈法尤佳。
+李诵 唐·唐顺宗 曾向王伾学书。唐顺宗曾从王伾学书。与李适的亲属关系见书史记载。
+王伾 唐 曾指点李诵学书。
+李元昌 唐 取法王羲之。书宗二王。取法王献之。
+李阳冰 唐·少温 取法李斯。从峄山碑体会小篆笔法。王寿卿曾取法其书。
+徐峤之 唐·惟岳 与徐师道的亲属关系见书史记载。徐氏三代书家中的父子。曾指点徐浩学书。
+徐师道 唐 徐峤之之父，徐浩的祖父，徐氏三代皆以书名。
+陆希声 唐 与陆柬之的亲属关系见书史记载。陆氏书家先辈，记家学源流。与陆景融的亲属关系见书史记载。
+陆景融 唐 陆希声的四世祖，以行楷见称。
+赵模 唐 取法王羲之。从摹习二王入手。取法王献之。
+欧阳通 唐 取法欧阳询。幼年丧父，依母教临仿父亲遗迹。
+韩滉 唐·太冲 取法张旭。得张旭笔法。
+张儆 唐 取法张旭。书学张旭。
+崔邈 唐 取法张旭。师法张旭。
+邬彤 唐 曾向张旭学书。长史笔法传至邬彤。曾指点怀素学书。
+皇甫闳 唐 取法徐浩。师法徐浩。
+张从申 唐 取法王献之。取法大令结字。
+王绍宗 唐·承烈 取法陆柬之。草隶师法陆柬之。唐推曾取法其书。
+张绍先 唐 取法王羲之。书宗二王。取法王献之。
+张怀瓘 唐 与张绍先的亲属关系见书史记载。父子皆工书，张怀瓘曾自述家学。
+褚冀 唐 取法虞世南。楷书取径虞世南。与张旭的评析关系见书史记载。
+张说 唐·道济 取法卫夫人。书取卫夫人婉美之风。
+李璆 唐 取法钟繇。真行取法钟繇。李渐曾取法其书。
+贾耽 唐 取法虞世南。正书宗虞世南。
+李渐 唐 取法李璆。师法李璆。
+薛涛 唐 行书被评为深得王羲之笔法。
+鱼又玄 唐 书评认为其行书有王羲之笔意。
+亚栖 唐 取法张旭。草书得张颠笔意。
+景云 唐 取法张旭。早年学张颠。
+文楚 唐 取法智永。由智永入手学草书。
+湛然 唐 取法钟繇。师法钟繇。
+高闲 唐 黄庭坚曾取法其书。
+张稔 唐 取法钟繇。早年学钟繇，壮年转摹王献之。取法王献之。
+唐推 唐 取法王绍宗。书师王绍宗。
+晓峦 五代 取法张芝。草书取法张芝。
+应之 五代 取法柳公权。南唐僧人，行书本于柳法。
+沈传师 唐 书评认为蔡京早年书风与沈传师相近。
+苏灵芝 唐 黄庭坚指出文彦博与苏灵芝书风相近，文彦博不认同。
 智永 陈隋·法极 以真草千字文著称。《旧唐书》记他擅长王羲之书法。
 虞世南 唐·伯施 从智永学书，以孔子庙堂碑等传世。
 欧阳询 唐·信本 取法二王，楷书结构险劲，后世称欧体。
@@ -321,7 +642,89 @@ t10 四家法书 https://theme.npm.edu.tw/selection/Article.aspx?sNo=04009129
 陆柬之 唐·书家 本图收录《文赋》。
 薛曜 唐·书家 薛曜和薛稷的笔法都与瘦金书的形成有关。
 李旦 唐·相王 参与孔子庙堂碑重刻。
-@宋元
+@宋金元
+李建中 北宋·德中 取法王羲之。书效右军。
+周越 北宋 黄庭坚曾取法其书。
+苏舜元 北宋 黄庭坚曾取法其书。
+苏舜钦 北宋 黄庭坚曾取法其书。
+王子韶 北宋·圣美 取法褚遂良。兼取两家，晚年自变。取法颜真卿。
+钱惟治 北宋·和世 欣赏王羲之的书法。酷爱二王书。欣赏王献之的书法。
+钱勰 北宋·穆父 取法欧阳询。正书师法欧阳率更。与王献之的评析关系见书史记载。
+孙思皓 北宋 取法欧阳询。学欧书得其体。
+郑文宝 北宋 取法徐铉。篆书师法徐铉。
+徐铉 北宋·鼎臣 郑文宝曾取法其书。与李阳冰的评析关系见书史记载。
+王寿卿 北宋 取法李阳冰。篆书得李阳冰笔意。
+韩琦 北宋·稚圭 取法颜真卿。取法颜鲁公。
+唐询 北宋·彦猷 取法欧阳询。学欧书而近其体。
+王安石 北宋 取法沈辽。王安石得清劲，曾巩学其楷法。与杨凝式的评析关系见书史记载。
+沈辽 北宋 王安石曾取法其书。曾巩曾取法其书。
+曾巩 北宋 取法沈辽。王安石得清劲，曾巩学其楷法。
+雷简夫 北宋 曾临习乐毅论书迹。少年学王右军乐毅论。
+黄伯思 北宋·长睿 取法欧阳询。初仿欧虞，后学钟王。取法虞世南。
+陈昱 北宋 曾向米芾学书。学米书后获米芾指点提笔法。
+黄公孝 北宋 取法王羲之。书师王右军。
+宗翼 北宋 取法欧阳询。研习唐人楷法。取法虞世南。
+任谊 北宋·才仲 取法蔡邕。书学蔡邕。
+王逸民 北宋 取法黄庭坚。书学山谷。
+徐清 北宋 取法黄庭坚。书效黄庭坚。
+王朝云 北宋 取法苏轼。学苏轼楷书。
+王英英 北宋 曾向蔡襄学书。蔡襄教以笔法。取法颜真卿。
+赵扩 南宋 取法赵构。宋宁宗学高宗书。
+单炜 南宋·炳文 取法王羲之。书得二王法度。取法王献之。
+胡珵 南宋·德辉 取法钟繇。书学钟繇。
+范成大 南宋·至能 取法黄庭坚。兼宗黄米两家。取法米芾。
+甘叔异 南宋·同叔 取法米芾。行书学米，草书学黄。取法黄庭坚。
+魏宋直 南宋 取法米芾。书宗米芾。
+姚燧 元·端夫 取法张旭。草书宗颠张醉素。取法怀素。
+周驰 元·景远 取法王羲之。行草取径二王。取法王献之。
+周仁荣 元·本心 取法欧阳询。书宗欧阳率更。
+余应桂 元·一枝 取法欧阳询。师法欧阳率更。
+白珽 元·廷玉 取法米芾。学米元章书。
+黄溍 元·溍卿 取法薛稷。取法薛晋公。
+张翥 元·仲举 取法钟繇。书学钟元常。
+张德琪 元·廷玉 取法张旭。学张长史书。
+傅若金 元·汝砺 取法欧阳询。书学欧阳率更。
+苏天爵 元·伯修 取法赵孟頫。书学赵魏公。
+吴里 元·处仁 取法鲜于枢。草书取法鲜于太常。
+宗椿 元·寿卿 取法王庭筠。学王黄华书，工大字。
+王庭筠 金·黄华 宗椿曾取法其书。张孔孙曾取法其书。班惟志曾取法其书。
+宣昭 元·伯䌹 取法欧阳询。正书师欧阳率更。边定曾取法其书。
+王亩 元·季野 取法王羲之。师法二王。取法王献之。
+鲜于去矜 元·必仁 取法鲜于枢。子孙沿袭鲜于家学。
+鲜于端 元·文肃 取法鲜于枢。子孙沿袭鲜于家学。
+边武 元·伯京 取法鲜于枢。行草专学鲜于太常。
+边定 元 取法宣昭。正书学宣昭。与边武的亲属关系见书史记载。
+俞镇 元·伯贞 取法李邕。行草师李北海。
+董复 元·君复 取法鲜于枢。书学鲜于太常。
+林镛 元·叔大 取法虞世南。正书取虞法。
+吴云 元·友雪 取法虞世南。书师虞永兴。
+陈达 元·元逹 取法王羲之。真草师法二王。取法王献之。
+朱振 元·艮玉 取法赵孟頫。真书师赵魏公。
+王默 元·伯静 取法赵孟頫。学赵魏公，行笔快。
+王余庆 元 取法康里巎巎。学正斋书。
+邬进礼 元·行义 取法赵孟頫。书师赵魏公。
+曹永 元·世长 取法钟繇。正书学钟，行草学二王。取法王羲之。
+揭云 元 取法智永。正书取法智永。
+章弼 元·共辰 取法赵孟頫。真行草篆均学赵魏公。
+杜从训 元·义方 取法苏轼。书效苏黄。取法黄庭坚。
+陈谦 元·伯谦 取法虞世南。正书师虞永兴。
+回回 元·子渊 取法颜真卿。书宗颜鲁公。
+丘处机 金·通密 取法黄庭坚。行草宗黄山谷。
+祖瑛 元·石室 取法赵孟頫。书学赵魏公。
+静慧 元·古明 取法虞世南。师法虞永兴。
+完颜璟 金·金章宗 取法赵佶。金章宗取法宋徽宗瘦金书。
+张天锡 金·君用 取法柳公权。真书取柳法。
+蔡京 北宋·元长 与沈传师的评析关系见书史记载。与王羲之的评析关系见书史记载。与蔡襄的评析关系见书史记载。
+蔡卞 北宋·元度 与蔡京的亲属关系见书史记载。兄弟同年登科，皆擅大字。取法颜真卿。
+文彦博 北宋·宽夫 与苏灵芝的评析关系见书史记载。与黄庭坚的论书关系见书史记载。当面讨论其书风与苏灵芝的异同。
+刘松年 北宋·荣祖 取法米芾。书学米芾，指刘泾之子。
+谢谔 南宋·昌国 书风近苏轼而有变化。
+杨镇 南宋·子仁 取法张即之。书学张即之。
+省肇 南宋 取法柳公权。师法柳公权。
+张孔孙 元·梦夫 取法王庭筠。书宗王黄华。
+班惟志 元·彦功 取法王羲之。早宗二王，晚学王黄华。取法王献之。
+陈德永 元 取法李邕。书宗李北海。
+张仲寿 元·希静 取法王羲之。行草宗二王。取法王献之。
 米芾 北宋·元章 早期取法二王和颜真卿。中秋帖是否由他临写，另列为推断。
 赵构 南宋·宋高宗 赵孟頫取法的宋代书家之一。
 赵孟頫 元·子昂·松雪道人 取法魏晋以来多家，北上途中反复研读兰亭序。
@@ -357,6 +760,24 @@ t10 四家法书 https://theme.npm.edu.tw/selection/Article.aspx?sNo=04009129
 欧阳玄 元·书家 本图收录《春晖堂记卷》。
 周伯琦 元·书家 本图收录《宫学国史二箴》。
 @明清
+宋广 明·昌裔 取法张旭。草书宗张旭怀素。取法怀素。
+张端 明·希尹 取法柳公权。取法柳诚悬。
+张翌 明·文翔 取法颜真卿。书法颜清臣。
+陈辉 明 取法怀素。草书宗怀素。
+许鸣鹤 明·暨广 曾向詹希原学书。并受业于詹孟举门下。
+詹希原 明·孟举 曾指点许鸣鹤学书。曾指点解缙学书。
+滕用亨 明 取法虞世南。正书宗虞永兴。
+蔡珪 明·徳馨 曾临习苏轼书迹。喜临东坡法帖。
+陆闿 明·伯阳 与钟繇的评析关系见书史记载。与王羲之的评析关系见书史记载。
+刘珏 明·廷美 取法李邕。行草师李邕。
+晁东吴 明·叔泰 曾临习赵孟頫书迹。曾临赵松雪书。
+叶盛 明·与中 取法苏轼。行楷得苏文忠笔法。
+胡子昂 明 取法赵孟頫。书宗赵文敏。
+王兰 明·国馨 取法钟繇。书宗钟王。取法王羲之。
+范鼎 明·文铉 取法怀素。草书宗怀素。
+卢儒 明·为已 取法颜真卿。楷书宗颜清臣。
+林俊 明·见素 取法苏轼。书宗苏米。取法米芾。
+俞荩 明·廷臣 时人认为其书得朱熹笔法。
 文徵明 明·衡山 从李应祯学书，五律诗轴可见后人对其书风来源的分析。
 李应祯 明·书家 文徵明学书的重要老师。
 弘历 清·乾隆 将三件晋人名下的书迹珍藏于三希堂，自己也临习王书。
@@ -1106,3 +1527,320 @@ t10 四家法书 https://theme.npm.edu.tw/selection/Article.aspx?sNo=04009129
 怀素 张骏·贫交行轴 评析 231236 故宫藏品说明认为这件草书宗法怀素。
 老子道德经卷 翁方纲 题藏 228328 翁方纲鉴藏鲜于枢此卷，并在卷后作跋。
 张旭 黄庭坚 评析 241546 黄庭坚对张旭的草书评价很高。
+杜度 崔瑗 取法 sh181 隶草承杜度笔势。
+蔡邕 崔寔 传称 sh182 有从蔡邕得法之说。
+杜度 张芝 取法 sh184 早年章草取法两家。
+崔瑗 张芝 取法 sh184 早年章草取法两家。
+蔡邕 蔡琰 取法 sh236 书翰承家学。
+师宜官 梁鹄 取法 sh247 正隶承师宜官一路，尤擅大字。
+曹喜 邯郸淳 取法 sh252 取其隶书法。
+梁鹄 毛弘 取法 sh254 兼善古文隶书及章草。
+邯郸淳 韦诞 取法 sh183 擅八分章草飞白。
+张芝 韦诞 取法 sh183 擅八分章草飞白。
+梁鹄 曹操 鉴赏 sh241 史载曹操喜两家书。
+师宜官 曹操 鉴赏 sh241 史载曹操喜两家书。
+胡昭 钟繇 传称 sh245 书史记其先后从学，早期资料有异说。
+刘德升 钟繇 传称 sh245 书史记其先后从学，早期资料有异说。
+刘德升 胡昭 取法 sh248 行书同门叙述中与钟繇并列。
+钟繇 宋翼 取法 sh251 史载宋翼学钟书，授法细节有传说色彩。
+杜度 皇象 取法 sh276 章草初学杜度。
+卫觊 卫瓘 取法 sh297 稿草融会两家笔法。
+张芝 卫瓘 取法 sh297 稿草融会两家笔法。
+卫瓘 卫恒 亲属 sh298 父子皆工书，卫恒著四体书势。
+张芝 张翰 取法 sh381 书史称其法张索。
+索靖 张翰 取法 sh381 书史称其法张索。
+钟繇 王导 取法 sh324 早年追摹，尤工行草。
+卫瓘 王导 取法 sh324 早年追摹，尤工行草。
+王导 王恬 亲属 sh325 父子皆以书名，王恬尤善草字。
+王导 王洽 亲属 sh326 王洽为王导第三子。
+王羲之 王洽 评析 sh326 王僧虔把两人的变古之功并论。
+王导 王邵 取法 sh327 承父兄家学。
+王洽 王珣 亲属 sh328 父子皆善书，兄弟曾被时人比较。
+王洽 王珉 亲属 sh328 父子皆善书，兄弟曾被时人比较。
+王珣 王珉 评析 sh329 时人以兄弟书名相较。
+卫夫人 王旷 传称 sh330 据书史所记蔡氏笔法传递路径。
+王旷 王羲之 传称 sh330 相传由父亲传授蔡氏书法。
+王羲之 郗昙 论书 sh332 两家论婚时谈及子女书艺。
+王羲之 王徽之 亲属 sh333 父子皆善书，徽之尤长行草。
+张芝 王廙 取法 sh338 草隶飞白兼采两家。
+卫瓘 王廙 取法 sh338 草隶飞白兼采两家。
+王导 王荟 亲属 sh339 王导第六子，也以书艺著录。
+郗鉴 郗愔 亲属 sh350 郗氏父子均以草书见称。
+郗愔 郗超 取法 sh351 草书承郗氏家学。
+郗鉴 郗昙 取法 sh352 书兼父兄之法。
+郗愔 郗昙 取法 sh352 书兼父兄之法。
+郗昙 郗俭之 亲属 sh353 父子均见书史，郗俭之尤长草书。
+庾亮 庾冰 亲属 sh355 兄弟均善书。
+庾亮 庾翼 亲属 sh356 兄弟均有书名。
+王羲之 庾翼 评析 sh356 庾翼曾与王羲之争胜。
+钟繇 庾怿 取法 sh354 书法取径钟繇。
+张翼 江灌 评析 sh358 书史并论二人才艺。
+钟繇 张翼 取法 sh359 正书取钟，草书取王。
+王羲之 张翼 取法 sh359 正书取钟，草书取王。
+王羲之 桓玄 取法 sh362 书宗右军。
+钟繇 谢藻 取法 sh386 书法以钟繇为范。
+钟繇 范汪 取法 sh400 取法钟繇。
+范汪 范宁 亲属 sh401 父子均见书史。
+王献之 诸葛长民 取法 sh401 书效王献之。
+羊欣 萧思话 师承 sh478 初从羊欣学书。
+王献之 羊欣 取法 sh480 书史以书裙故事说明其学王献之。
+王献之 谢灵运 取法 sh481 真草取径王献之。
+王献之 骆简 取法 sh491 书宗大令。
+王羲之 庞秀之 取法 sh492 书宗二王。
+王献之 庞秀之 取法 sh492 书宗二王。
+郗愔 裴松之 取法 sh494 参郗氏章法与羊欣笔意。
+羊欣 裴松之 取法 sh494 参郗氏章法与羊欣笔意。
+羊欣 范晔 取法 sh501 草隶师法羊欣。
+萧道成 王僧虔 论书 sh519 史载君臣论书争胜。
+王昙首 王僧虔 亲属 sh526 王氏父子，书学世传。
+王羲之 王僧虔 取法 sh526 早年法右军而尚古直。
+王僧虔 王慈 亲属 sh527 王慈善行书，时人以父子相较。
+王羲之 张融 取法 sh531 行草效二王。
+王献之 张融 取法 sh531 行草效二王。
+王献之 丘道护 取法 sh534 承大令笔法。
+萧道成 顾宝光 取法 sh539 书宗齐高帝。
+顾宝光 胡楷之 评析 sh540 评家认为二人书风相近。
+钟繇 陶弘景 取法 sh562 以钟王为法。
+王羲之 陶弘景 取法 sh562 以钟王为法。
+王献之 萧子云 取法 sh564 先学大令，晚学钟繇。
+钟繇 萧子云 取法 sh564 先学大令，晚学钟繇。
+萧子云 萧特 亲属 sh565 父子皆工草隶。
+王羲之 阮研 取法 sh567 行草学王，隶书取钟。
+钟繇 阮研 取法 sh567 行草学王，隶书取钟。
+萧子云 萧乾 取法 sh612 承叔父草隶笔法。
+王羲之 赵文深 取法 sh660 以右军为书法典范。
+王献之 赵孝逸 取法 sh666 取法王献之。
+王褒 李渊 取法 sh686 书法取径王褒。
+王羲之 唐太宗 临摹 sh687 临摹内府所购王书。
+虞世南 唐太宗 师承 sh687 曾向虞世南学书并讨论戈法。
+唐太宗 魏徵 论书 sh687 唐太宗请魏徵评字，魏徵指出戈法尤佳。
+王伾 李诵 师承 sh694 唐顺宗曾从王伾学书。
+王羲之 李元昌 取法 sh696 书宗二王。
+王献之 李元昌 取法 sh696 书宗二王。
+李斯 李阳冰 取法 sh704 从峄山碑体会小篆笔法。
+虞世南 褚遂良 取法 sh707 先师虞世南，晚追右军正书。
+王羲之 褚遂良 取法 sh707 先师虞世南，晚追右军正书。
+徐师道 徐峤之 亲属 sh715 徐氏三代书家中的父子。
+徐峤之 徐浩 师承 sh716 早年从父亲受笔法。
+陆柬之 陆希声 亲属 sh731 陆氏书家先辈，记家学源流。
+陆景融 陆希声 亲属 sh731 陆氏书家先辈，记家学源流。
+王羲之 赵模 取法 sh734 从摹习二王入手。
+王献之 赵模 取法 sh734 从摹习二王入手。
+欧阳询 欧阳通 取法 sh740 幼年丧父，依母教临仿父亲遗迹。
+张旭 韩滉 取法 sh796 得张旭笔法。
+张旭 张儆 取法 sh800 书学张旭。
+张旭 崔邈 取法 sh804 师法张旭。
+张旭 邬彤 师承 sh805 长史笔法传至邬彤。
+邬彤 怀素 师承 sh805 书史记怀素从邬彤受法。
+徐浩 皇甫闳 取法 sh807 师法徐浩。
+王献之 张从申 取法 sh837 取法大令结字。
+陆柬之 王绍宗 取法 sh856 草隶师法陆柬之。
+王羲之 张绍先 取法 sh874 书宗二王。
+王献之 张绍先 取法 sh874 书宗二王。
+张绍先 张怀瓘 亲属 sh874 父子皆工书，张怀瓘曾自述家学。
+虞世南 褚冀 取法 sh881 楷书取径虞世南。
+张旭 褚冀 评析 sh881 楷书被评近于张旭。
+卫夫人 张说 取法 sh977 书取卫夫人婉美之风。
+钟繇 李璆 取法 sh986 真行取法钟繇。
+虞世南 贾耽 取法 sh988 正书宗虞世南。
+李璆 李渐 取法 sh1011 师法李璆。
+王羲之 薛涛 评析 sh1046 行书被评得右军之法。
+王羲之 鱼又玄 评析 sh1050 行书被评得右军笔意。
+张旭 亚栖 取法 sh1052 草书得张颠笔意。
+王羲之 怀仁 取法 sh1057 学习王书，后集字刻碑。
+张旭 景云 取法 sh1060 早年学张颠。
+智永 文楚 取法 sh1063 由智永入手学草书。
+钟繇 湛然 取法 sh1066 师法钟繇。
+王羲之 李建中 取法 sh1147 书效右军。
+周越 黄庭坚 取法 sh1155 早年以周越为师。
+苏舜元 黄庭坚 取法 sh1155 观苏氏兄弟书迹悟古人笔意。
+苏舜钦 黄庭坚 取法 sh1155 观苏氏兄弟书迹悟古人笔意。
+怀素 黄庭坚 取法 sh1155 晚得三家墨迹，领会草书笔法。
+高闲 黄庭坚 取法 sh1155 晚得三家墨迹，领会草书笔法。
+苏轼 黄庭坚 论书 sh1155 苏轼为黄庭坚临写颜书十余纸。
+颜真卿 黄庭坚 取法 sh1155 自述喜颜书，时时揣摩。
+褚遂良 王子韶 取法 sh1158 兼取两家，晚年自变。
+颜真卿 王子韶 取法 sh1158 兼取两家，晚年自变。
+王羲之 钱惟治 鉴赏 sh1166 酷爱二王书。
+王献之 钱惟治 鉴赏 sh1166 酷爱二王书。
+欧阳询 钱勰 取法 sh1171 正书师法欧阳率更。
+欧阳询 孙思皓 取法 sh1180 学欧书得其体。
+徐铉 郑文宝 取法 sh1187 篆书师法徐铉。
+李阳冰 王寿卿 取法 sh1196 篆书得李阳冰笔意。
+王寿卿 黄庭坚 鉴赏 sh1196 赞赏王寿卿篆书。
+颜真卿 韩琦 取法 sh1202 取法颜鲁公。
+乐毅论 范仲淹 评析 sh1212 书史评其书得乐毅论笔意。
+欧阳询 唐询 取法 sh1218 学欧书而近其体。
+沈辽 王安石 取法 sh1243 王安石得清劲，曾巩学其楷法。
+沈辽 曾巩 取法 sh1243 王安石得清劲，曾巩学其楷法。
+乐毅论 雷简夫 临摹 sh1259 少年学王右军乐毅论。
+欧阳询 黄伯思 取法 sh1265 初仿欧虞，后学钟王。
+虞世南 黄伯思 取法 sh1265 初仿欧虞，后学钟王。
+钟繇 黄伯思 取法 sh1265 初仿欧虞，后学钟王。
+王羲之 黄伯思 取法 sh1265 初仿欧虞，后学钟王。
+米芾 陈昱 师承 sh1267 学米书后获米芾指点提笔法。
+王羲之 黄公孝 取法 sh1285 书师王右军。
+欧阳询 宗翼 取法 sh1326 研习唐人楷法。
+虞世南 宗翼 取法 sh1326 研习唐人楷法。
+柳公权 宗翼 取法 sh1326 研习唐人楷法。
+蔡邕 任谊 取法 sh1330 书学蔡邕。
+黄庭坚 王逸民 取法 sh1331 书学山谷。
+黄庭坚 徐清 取法 sh1345 书效黄庭坚。
+苏轼 王朝云 取法 sh1346 学苏轼楷书。
+蔡襄 王英英 师承 sh1347 蔡襄教以笔法。
+颜真卿 王英英 取法 sh1347 学颜鲁公书。
+米芾 赵构 取法 sh1362 早年学米书。
+赵构 赵扩 取法 sh1365 宋宁宗学高宗书。
+王羲之 单炜 取法 sh1393 书得二王法度。
+王献之 单炜 取法 sh1393 书得二王法度。
+钟繇 胡珵 取法 sh1396 书学钟繇。
+黄庭坚 范成大 取法 sh1398 兼宗黄米两家。
+米芾 范成大 取法 sh1398 兼宗黄米两家。
+米芾 甘叔异 取法 sh1405 行书学米，草书学黄。
+黄庭坚 甘叔异 取法 sh1405 行书学米，草书学黄。
+米芾 魏宋直 取法 sh1460 书宗米芾。
+张旭 姚燧 取法 sh1491 草书宗颠张醉素。
+怀素 姚燧 取法 sh1491 草书宗颠张醉素。
+王羲之 周驰 取法 sh1497 行草取径二王。
+王献之 周驰 取法 sh1497 行草取径二王。
+欧阳询 周仁荣 取法 sh1499 书宗欧阳率更。
+欧阳询 余应桂 取法 sh1513 师法欧阳率更。
+米芾 白珽 取法 sh1515 学米元章书。
+苏轼 欧阳玄 评析 sh1520 书风被评似苏文忠。
+薛稷 黄溍 取法 sh1521 取法薛晋公。
+钟繇 张翥 取法 sh1522 书学钟元常。
+张旭 张德琪 取法 sh1529 学张长史书。
+欧阳询 傅若金 取法 sh1534 书学欧阳率更。
+赵孟頫 苏天爵 取法 sh1535 书学赵魏公。
+鲜于枢 吴里 取法 sh1540 草书取法鲜于太常。
+王庭筠 宗椿 取法 sh1543 学王黄华书，工大字。
+欧阳询 宣昭 取法 sh1545 正书师欧阳率更。
+王羲之 王亩 取法 sh1552 师法二王。
+王献之 王亩 取法 sh1552 师法二王。
+鲜于枢 鲜于去矜 取法 sh1553 子孙沿袭鲜于家学。
+鲜于枢 鲜于端 取法 sh1553 子孙沿袭鲜于家学。
+鲜于枢 边武 取法 sh1554 行草专学鲜于太常。
+宣昭 边定 取法 sh1554 正书学宣昭。
+边武 边定 亲属 sh1554 父子各有取法。
+李邕 俞镇 取法 sh1555 行草师李北海。
+鲜于枢 董复 取法 sh1555 书学鲜于太常。
+虞世南 林镛 取法 sh1557 正书取虞法。
+虞世南 吴云 取法 sh1564 书师虞永兴。
+王羲之 陈达 取法 sh1566 真草师法二王。
+王献之 陈达 取法 sh1566 真草师法二王。
+赵孟頫 朱振 取法 sh1568 真书师赵魏公。
+赵孟頫 王默 取法 sh1570 学赵魏公，行笔快。
+康里巎巎 王余庆 取法 sh1572 学正斋书。
+赵孟頫 邬进礼 取法 sh1575 书师赵魏公。
+钟繇 曹永 取法 sh1581 正书学钟，行草学二王。
+王羲之 曹永 取法 sh1581 正书学钟，行草学二王。
+王献之 曹永 取法 sh1581 正书学钟，行草学二王。
+智永 揭云 取法 sh1581 正书取法智永。
+赵孟頫 章弼 取法 sh1589 真行草篆均学赵魏公。
+苏轼 杜从训 取法 sh1601 书效苏黄。
+黄庭坚 杜从训 取法 sh1601 书效苏黄。
+虞世南 陈谦 取法 sh1605 正书师虞永兴。
+颜真卿 回回 取法 sh1626 书宗颜鲁公。
+黄庭坚 丘处机 取法 sh1652 行草宗黄山谷。
+赵孟頫 祖瑛 取法 sh1663 书学赵魏公。
+虞世南 静慧 取法 sh1669 师法虞永兴。
+赵佶 完颜璟 取法 sh1684 金章宗取法宋徽宗瘦金书。
+柳公权 张天锡 取法 sh1708 真书取柳法。
+张旭 宋广 取法 sh2426 草书宗张旭怀素。
+怀素 宋广 取法 sh2426 草书宗张旭怀素。
+宋克 宋广 评析 sh2426 同列明初三宋，书史比较其章草。
+赵孟頫 俞和 取法 sh2476 真行草皆学赵文敏。
+柳公权 张端 取法 sh2484 取法柳诚悬。
+颜真卿 张翌 取法 sh2491 书法颜清臣。
+怀素 陈辉 取法 sh2497 草书宗怀素。
+赵孟頫 解缙 取法 sh2503 书法赵魏公。
+自叙帖 解缙 评析 sh2503 书史认为草书从怀素自叙帖流出。
+詹希原 许鸣鹤 师承 sh2504 并受业于詹孟举门下。
+詹希原 解缙 师承 sh2504 并受业于詹孟举门下。
+虞世南 滕用亨 取法 sh2509 正书宗虞永兴。
+苏轼 蔡珪 临摹 sh2559 喜临东坡法帖。
+钟繇 陆闿 评析 sh2579 杨士奇称其书法钟王。
+王羲之 陆闿 评析 sh2579 杨士奇称其书法钟王。
+李邕 刘珏 取法 sh2582 行草师李邕。
+赵孟頫 晁东吴 临摹 sh2586 曾临赵松雪书。
+苏轼 叶盛 取法 sh2591 行楷得苏文忠笔法。
+赵孟頫 胡子昂 取法 sh2596 书宗赵文敏。
+钟繇 王兰 取法 sh2622 书宗钟王。
+王羲之 王兰 取法 sh2622 书宗钟王。
+怀素 范鼎 取法 sh2626 草书宗怀素。
+颜真卿 卢儒 取法 sh2627 楷书宗颜清臣。
+怀素 张弼 取法 sh2629 草书宗怀素。
+宋广 张弼 评析 sh2629 书评认为其草书仍有宋广影响。
+苏轼 林俊 取法 sh2638 书宗苏米。
+米芾 林俊 取法 sh2638 书宗苏米。
+朱熹 俞荩 评析 sh2641 时人评为得晦翁笔法。
+怀素 张骏 取法 sh2645 草书宗怀素。
+赵孟頫 金琮 取法 sh2646 书宗赵文敏。
+钟繇 钟会 亲属 sh246 钟繇之子，善八分书。
+蔡邕 钟繇 传称 sh245 后世有钟繇求蔡邕笔法的传说。
+王羲之 王玄之 亲属 sh331 史载王氏诸子皆工草隶。
+王羲之 王凝之 亲属 sh331 史载王氏诸子皆工草隶。
+王羲之 王操之 亲属 sh331 史载王氏诸子皆工草隶。
+王羲之 庾亮 论书 sh331 曾以章草答庾亮。
+李斯 王羲之 传称 sh331 传记叙述王羲之游历时观摩前人书迹。
+曹喜 王羲之 传称 sh331 传记叙述王羲之游历时观摩前人书迹。
+梁鹄 王羲之 传称 sh331 传记叙述王羲之游历时观摩前人书迹。
+蔡邕 王羲之 传称 sh331 传记叙述王羲之游历时观摩前人书迹。
+张昶 王羲之 传称 sh331 传记叙述王羲之游历时观摩前人书迹。
+王羲之 萧衍 评析 sh331 梁武帝曾评论王羲之书势。
+韦诞 萧衍 评析 sh183 梁武帝以龙虎比其笔势。
+钟会 萧衍 评析 sh246 梁武帝曾评钟会书意。
+阮研 袁昂 评析 sh567 袁昂品评阮研书势。
+欧阳询 虞世南 评析 sh705 书论比较欧书外露筋骨与虞书内含刚柔。
+魏徵 褚遂良 论书 sh707 魏徵称其书得右军体势，向太宗推荐。
+唐太宗 褚遂良 论书 sh707 太宗召其侍书，令辨王书真伪。
+钟繇 张稔 取法 sh774 早年学钟繇，壮年转摹王献之。
+王献之 张稔 取法 sh774 早年学钟繇，壮年转摹王献之。
+王羲之 张稔 评析 sh774 晚年被评有王羲之风度。
+王绍宗 唐推 取法 sh857 书师王绍宗。
+张芝 晓峦 取法 sh1101 草书取法张芝。
+柳公权 应之 取法 sh1111 南唐僧人，行书本于柳法。
+李阳冰 徐铉 评析 sh1143 评家认为徐铉继承李阳冰篆法。
+沈传师 蔡京 评析 sh1149 早年近沈传师，后来得右军笔意。
+王羲之 蔡京 评析 sh1149 早年近沈传师，后来得右军笔意。
+蔡襄 蔡京 评析 sh1149 书史比较二蔡书艺。
+蔡京 蔡卞 亲属 sh1150 兄弟同年登科，皆擅大字。
+颜真卿 蔡卞 取法 sh1150 初学颜体行书。
+师宜官 米芾 取法 sh1151 隶书取法师宜官。
+王献之 钱勰 评析 sh1171 草书被评近王大令。
+苏灵芝 文彦博 评析 sh1201 黄庭坚指出二人书风相近，文彦博不认同。
+黄庭坚 文彦博 论书 sh1201 当面讨论其书风与苏灵芝的异同。
+米芾 刘松年 取法 sh1330 书学米芾，指刘泾之子。
+苏轼 谢谔 评析 sh1403 书风近东坡而有变化。
+张即之 杨镇 取法 sh1446 书学张即之。
+柳公权 省肇 取法 sh1473 师法柳公权。
+王庭筠 张孔孙 取法 sh1517 书宗王黄华。
+王羲之 班惟志 取法 sh1539 早宗二王，晚学王黄华。
+王献之 班惟志 取法 sh1539 早宗二王，晚学王黄华。
+王庭筠 班惟志 取法 sh1539 早宗二王，晚学王黄华。
+李邕 陈德永 取法 sh1590 书宗李北海。
+王羲之 张仲寿 取法 sh1644 行草宗二王。
+王献之 张仲寿 取法 sh1644 行草宗二王。
+虞世南 陆柬之 师承 sh729 陆柬之少时向舅父虞世南学书。
+王羲之 陆柬之 评析 sh729 书评以二王衡量其晚年行书成就。
+王献之 陆柬之 评析 sh729 书评以二王衡量其晚年行书成就。
+王羲之 陆希声 传称 sh731 陆希声自述五字执笔法可上溯二王及二李。
+王献之 陆希声 传称 sh731 陆希声自述五字执笔法可上溯二王及二李。
+李斯 陆希声 传称 sh731 陆希声自述五字执笔法可上溯二王及二李。
+李阳冰 陆希声 传称 sh731 陆希声自述五字执笔法可上溯二王及二李。
+乐毅论 王献之 传称 sh332 书史记王羲之书此篇给王献之学习。
+唐太宗 李豫 评析 sh692 书史认为代宗行书可观，笔力逊于太宗。
+李豫 李适 亲属 sh693 德宗为代宗长子，父子皆以翰墨见载。
+李适 李诵 亲属 sh694 顺宗为德宗长子，常代父书写赐予臣下的诗文。
+米芾 张即之 取法 zj 张即之学米芾书法。
+欧阳询 张即之 取法 zj 张即之兼取欧体楷法。
+褚遂良 张即之 取法 zj 张即之曾取法褚遂良。
+颜真卿 张即之 取法 zj 张即之从颜书中吸取笔法。
+王羲之 王褒 取法 wb 王褒擅二王书，入北周后传播南朝书风。
+王献之 王褒 取法 wb 王褒兼习王献之书。
+萧子云 王褒 亲属 wb 王褒是萧子云的外甥。
+王安石 苏轼 评析 wa 苏轼称许荆公书法自然，又提醒后学不可轻易仿效。
+杨凝式 王安石 评析 wa 米芾认为王安石取法杨凝式。
+邓石如 吴大澂 取法 wd 吴大澂早年从邓石如篆法入手，后来转向古籀。
+李斯 吴大澂 取法 wd 习篆上溯二李，兼取秦篆。
+李阳冰 吴大澂 取法 wd 习篆上溯二李，兼取唐篆。

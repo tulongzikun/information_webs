@@ -10,8 +10,8 @@ sources={}
 for line in refs:
     key,desc=line.split(' ',1)
     sources[key]=desc.rsplit(' ',1)
-groups = dict(汉魏两晋='#edbb75',南北朝='#cab4ee',隋唐五代='#7fcfc4',宋元='#abbdf8',明清='#e9a3ac',作品='#f08060')
-colors = dict(师承='#7be0bd',取法='#efc36c',创作='#fa8974',临摹='#93c1ff',传拓='#c6a8fa',题藏='#c9d69b',传称='#ed94cc',评析='#6cd1e6')
+groups = dict(秦汉魏晋='#edbb75',南北朝='#cab4ee',隋唐五代='#7fcfc4',宋金元='#abbdf8',明清='#e9a3ac',作品='#f08060')
+colors = dict(师承='#7be0bd',取法='#efc36c',创作='#fa8974',临摹='#93c1ff',传拓='#c6a8fa',题藏='#c9d69b',传称='#ed94cc',评析='#6cd1e6',亲属='#c5a7ff',论书='#ffac95',鉴赏='#a5cc8b')
 nodes = {}
 edges = []
 adj = {}
